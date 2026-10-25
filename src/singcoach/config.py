@@ -60,6 +60,22 @@ class EvaluateConfig:
 
 
 @dataclass(frozen=True)
+class ReferenceFreeConfig:
+    scoop_min_note_sec: float
+    scoop_onset_ms: float
+    scoop_threshold_cents: float
+    attack_onset_ms: float
+    stability_skip_ms: float
+    settle_tol_cents: float
+    vibrato_min_note_sec: float
+    vibrato_frame_length: int
+    vibrato_rate_min_hz: float
+    vibrato_rate_max_hz: float
+    vibrato_min_extent_cents: float
+    dynamics_frame_length: int
+
+
+@dataclass(frozen=True)
 class LLMConfig:
     provider: str          # "ollama"（ローカル）/ "anthropic"（クラウド）
     model: str
@@ -76,6 +92,7 @@ class Config:
     diagnose_range: RangeConfig
     diagnose_break: BreakConfig
     evaluate: EvaluateConfig
+    reference_free: ReferenceFreeConfig
     llm: LLMConfig
     raw: dict[str, Any]  # meta.json に残す設定スナップショット
 
@@ -102,8 +119,10 @@ def _build(data: dict[str, Any]) -> Config:
     rng = RangeConfig(**data["diagnose"]["range"])
     brk = BreakConfig(**data["diagnose"]["break"])
     ev_raw = dict(data["evaluate"])
+    rf_raw = ev_raw.pop("reference_free")  # ネストした小節は別 dataclass に分ける
     ev_raw["pitch_bands_cents"] = tuple(ev_raw["pitch_bands_cents"])
     evaluate = EvaluateConfig(**ev_raw)
+    reference_free = ReferenceFreeConfig(**rf_raw)
     llm = LLMConfig(**data["llm"])
     return Config(
         audio=audio,
@@ -111,6 +130,7 @@ def _build(data: dict[str, Any]) -> Config:
         diagnose_range=rng,
         diagnose_break=brk,
         evaluate=evaluate,
+        reference_free=reference_free,
         llm=llm,
         raw=data,
     )
