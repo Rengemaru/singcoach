@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "diagnose_range",
+  "type": "object",
+  "required": ["test", "lowest_stable", "highest_stable", "span_semitones", "stable_notes"],
+  "additionalProperties": false,
+  "properties": {
+    "test": { "const": "range" },
+    "lowest_stable": { "$ref": "#/$defs/segment" },
+    "highest_stable": { "$ref": "#/$defs/segment" },
+    "span_semitones": { "type": "number" },
+    "stable_notes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/segment" },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "segment": {
+      "type": "object",
+      "required": ["start_s", "end_s", "median_midi", "std_cents", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "start_s": { "type": "number" },
+        "end_s": { "type": "number" },
+        "median_midi": { "type": "number" },
+        "std_cents": { "type": "number" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "session": {
+    "id": "2026-10-25_001",
+    "recorded_at": "2026-10-25T20:15:00+09:00",
+    "mode": "cover",
+    "song": {
+      "title": "曲名",
+      "artist": "アーティスト名",
+      "key_offset_semitones": -2,
+      "key_offset_source": "user_input",
+      "tempo_ratio": 1.0
+    },
+    "recording": {
+      "environment": "karaoke",
+      "mic": "own_dynamic_mic_close",
+      "separation": { "applied": true, "model": "mel_band_roformer" },
+      "dereverb_applied": true,
+      "estimated_vocal_to_bleed_db": 14.2
+    }
+  },
+  "reliability": {
+    "overall": 0.78,
+    "voiced_frame_coverage": 0.86,
+    "low_confidence_segments": ["seg_04"],
+    "warnings": ["seg_04: 伴奏の音量が大きく、ピッチ推定の信頼度が低い"]
+  },
+  "summary": {
+    "pitch": {
+      "mean_abs_cents": 31.5,
+      "median_signed_cents": -12.0,
+      "within_25c_ratio": 0.58,
+      "within_50c_ratio": 0.84,
+      "scoop_ratio": 0.41,
+      "by_register": [
+        { "range": "C3-B3", "median_signed_cents": -3.1, "mean_abs_cents": 22.4, "n_notes": 34 },
+        { "range": "C4-B4", "median_signed_cents": -9.8, "mean_abs_cents": 28.7, "n_notes": 61 },
+        { "range": "C5-",   "median_signed_cents": -38.6, "mean_abs_cents": 46.2, "n_notes": 12 }
+      ]
+    },
+    "expression": {
+      "vibrato_on_long_notes_ratio": 0.22,
+      "ref_vibrato_on_long_notes_ratio": 0.65,
+      "vibrato_rate_hz_mean": 6.8,
+      "vibrato_extent_cents_mean": 38.0,
+      "dynamics_range_db": 9.5,
+      "ref_dynamics_range_db": 15.3,
+      "dynamics_contour_corr": 0.52
+    },
+    "rhythm": {
+      "onset_dev_ms_mean": 18.0,
+      "onset_dev_ms_std": 42.0,
+      "tendency": "slightly_late"
+    },
+    "voice_quality": {
+      "hnr_db_mean": 14.1,
+      "jitter_local_pct": 0.9,
+      "shimmer_local_pct": 4.8,
+      "singer_formant_band_ratio_db": -18.3,
+      "comparable_baseline": "karaoke_own_mic"
+    }
+  },
+  "segments": [
+    {
+      "id": "seg_03",
+      "label": "サビ1",
+      "start_s": 62.4,
+      "end_s": 78.9,
+      "lyric": null,
+      "confidence": 0.91,
+      "pitch_mean_abs_cents": 39.8,
+      "notable_notes": [
+        {
+          "t": 63.1, "target": "D5", "dur_s": 0.82,
+          "mean_cents": -41.0, "attack_cents": -120.0, "settle_ms": 210,
+          "stability_std_cents": 18.5, "onset_dev_ms": 35, "vibrato": null
+        },
+        {
+          "t": 66.0, "target": "B4", "dur_s": 1.45,
+          "mean_cents": -8.0, "attack_cents": -35.0, "settle_ms": 90,
+          "stability_std_cents": 9.2, "onset_dev_ms": 12,
+          "vibrato": { "rate_hz": 6.5, "extent_cents": 42.0 }
+        }
+      ]
+    },
+    {
+      "id": "seg_04",
+      "label": "間奏後Bメロ",
+      "start_s": 95.0,
+      "end_s": 108.2,
+      "lyric": null,
+      "confidence": 0.42,
+      "pitch_mean_abs_cents": 58.3,
+      "notable_notes": []
+    }
+  ],
+  "history": {
+    "same_environment_sessions": 5,
+    "trend": {
+      "pitch.mean_abs_cents": [41.2, 38.0, 35.4, 33.9, 31.5],
+      "pitch.by_register.C5-.median_signed_cents": [-52.0, -47.5, -44.1, -40.2, -38.6]
+    }
+  }
+}

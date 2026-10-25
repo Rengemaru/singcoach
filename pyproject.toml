@@ -1,0 +1,70 @@
+[project]
+name = "singcoach"
+version = "0.1.0"
+description = "歌唱を録音から計測し、数値に基づいたフィードバックを返す個人用ツール"
+requires-python = ">=3.12,<3.13"
+# いずれも基本設計書 §4 の技術スタックに含まれるもの。
+dependencies = [
+    "librosa>=0.10",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "praat-parselmouth>=0.4",
+    "soundfile>=0.12",
+    "sounddevice>=0.4",
+    "typer>=0.12",      # CLI（基本設計書 §4）
+    "jsonschema>=4.0",  # 評価 JSON のスキーマ検証（IT-04）
+]
+
+[project.scripts]
+singcoach = "singcoach.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "types-jsonschema>=4.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/singcoach"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Typer は引数の既定値に typer.Option(...) を置くのが正道（B008 は誤検知）
+"src/singcoach/cli.py" = ["B008"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+# 型スタブを持たない音声系ライブラリは missing import を無視する
+[[tool.mypy.overrides]]
+module = [
+    "librosa.*",
+    "parselmouth.*",
+    "soundfile.*",
+    "sounddevice.*",
+    "matplotlib.*",
+    "scipy.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# slow（性能）と live（実 API）は既定で除外する
+addopts = "-m 'not slow and not live'"
+markers = [
+    "slow: 性能テスト（M5 で手動実行）",
+    "live: LLM の実 API を呼ぶテスト",
+]

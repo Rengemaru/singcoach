@@ -1,0 +1,36 @@
+[audio]
+sr = 22050
+hop = 256
+
+[pitch]
+method = "pyin"          # フェーズ2以降 "torchcrepe" / "rmvpe"
+fmin_note = "C2"
+fmax_note = "C6"
+frame_length = 2048
+
+[diagnose.range]
+stable_tol_semitones = 0.5   # ±50 セント
+stable_min_sec = 0.3
+
+[diagnose.break]
+jump_semitones_per_frame = 0.8
+gap_min_sec = 0.03
+gap_max_sec = 0.5
+drop_db = 20.0               # 周囲の中央値からの音量低下
+rms_frame_length = 512       # 途切れ検出用の短窓（約23ms）
+local_window_sec = 0.5
+merge_within_sec = 0.15
+hnr_window_sec = 0.2
+octave_error_tolerance_cents = 150
+
+[evaluate]
+min_confidence = 0.6
+pitch_bands_cents = [10, 25, 50]   # 暫定。OPEN-04
+notable_notes_per_segment = 5
+
+[llm]
+provider = "anthropic"
+model = "claude-sonnet-5-5"        # 品質をさらに上げたい場合は "claude-opus-5-5"
+max_tokens = 4000
+temperature = 0.3
+history_sessions = 5

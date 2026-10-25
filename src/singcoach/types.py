@@ -1,0 +1,74 @@
+"""モジュール間でやり取りするデータ型（詳細設計書 §1.3）。
+
+すべて frozen dataclass。ピッチは MIDI ノート番号（float、無声は NaN）、
+音程差はセント、タイミングは ms（プラス＝遅れ）で統一する。
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Literal
+
+import numpy as np
+import numpy.typing as npt
+
+# numpy 配列を含む dataclass は eq=False にする。
+# frozen の既定（eq=True）だと __eq__ が要素ごとに == を取り、
+# 配列比較が bool にならずエラーになるため。
+
+
+@dataclass(frozen=True, eq=False)
+class Audio:
+    samples: npt.NDArray[np.float32]  # shape (n,), -1.0〜1.0
+    sr: int
+    source: Path | None
+
+    @property
+    def duration_s(self) -> float:
+        return len(self.samples) / self.sr
+
+
+@dataclass(frozen=True, eq=False)
+class PitchTrack:
+    times: npt.NDArray[np.float64]  # 秒
+    midi: npt.NDArray[np.float64]  # NaN = 無声
+    voiced_prob: npt.NDArray[np.float64]
+    hop: int
+    method: str  # "pyin" | "torchcrepe" | "rmvpe"
+
+
+@dataclass(frozen=True)
+class StableSegment:
+    start_s: float
+    end_s: float
+    median_midi: float
+    std_cents: float
+
+
+@dataclass(frozen=True)
+class BreakEvent:
+    time_s: float
+    type: Literal["jump", "gap"]
+    direction: Literal["up", "down"]
+    from_midi: float
+    to_midi: float
+    jump_cents: int
+    gap_ms: int | None
+    hnr_before_db: float | None
+    hnr_after_db: float | None
+    octave_error_suspected: bool  # |jump_cents| が 1200±許容 のとき True
+
+
+@dataclass(frozen=True)
+class RangeResult:
+    lowest: StableSegment
+    highest: StableSegment
+    span_semitones: float
+    stable_notes: tuple[StableSegment, ...]
+
+
+@dataclass(frozen=True)
+class BreakResult:
+    roughness_cents: float | None
+    events: tuple[BreakEvent, ...]
