@@ -43,6 +43,8 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.ruff.lint.per-file-ignores]
 # Typer は引数の既定値に typer.Option(...) を置くのが正道（B008 は誤検知）
 "src/singcoach/cli.py" = ["B008"]
+# PDF生成スクリプトは図のラベルに長い日本語文字列を含むため E501 を許容
+"docs/diagrams/make_pdfs.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
