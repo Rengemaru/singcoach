@@ -101,12 +101,15 @@ pitch_bands_cents = [10, 25, 50]   # 暫定。OPEN-04
 notable_notes_per_segment = 5
 
 [llm]
-provider = "anthropic"
-model = "claude-sonnet-5-5"        # 品質をさらに上げたい場合は "claude-opus-5-5"
+provider = "ollama"               # "ollama"（ローカル）/ "anthropic"（クラウド）
+model = "qwen2.5:14b"             # anthropic のときは "claude-sonnet-5-5" など
+base_url = "http://localhost:11434/v1"   # ollama の OpenAI 互換エンドポイント
 max_tokens = 4000
 temperature = 0.3
 history_sessions = 5
 ```
+
+> フェーズ2は LLM をローカル先行にする（Ollama + qwen2.5:14b）。`FeedbackClient` でクラウド（Anthropic）に差し替え可能（§4.5）。
 
 ユーザー上書きは `~/.config/singcoach/config.toml` を読み、`default.toml` に深いマージをする。
 

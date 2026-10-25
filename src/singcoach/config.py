@@ -61,8 +61,9 @@ class EvaluateConfig:
 
 @dataclass(frozen=True)
 class LLMConfig:
-    provider: str
+    provider: str          # "ollama"（ローカル）/ "anthropic"（クラウド）
     model: str
+    base_url: str          # ollama の OpenAI 互換エンドポイント。anthropic では未使用
     max_tokens: int
     temperature: float
     history_sessions: int
