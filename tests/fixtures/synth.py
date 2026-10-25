@@ -156,3 +156,45 @@ def glide_with_jump_and_gap(
     hi = lo + int(gap_ms / 1000.0 * SR)
     sig[lo:hi] = 0.0
     return sig
+
+
+def scooped(
+    note: float,
+    attack_cents: float,
+    settle_ms: float,
+    sec: float = 1.0,
+    seed: int = 0,
+) -> Signal:
+    """低く入って目標音へ合わせる音（しゃくり）。
+
+    入りは note + attack_cents/100 半音から始まり、settle_ms で note へ直線的に
+    収束し、以後は note を保つ。attack_cents はマイナスで「低く入る」。
+    """
+    n = int(sec * SR)
+    curve = np.full(n, float(note))
+    settle = min(int(settle_ms / 1000.0 * SR), n)
+    if settle > 0:
+        curve[:settle] += np.linspace(attack_cents / 100.0, 0.0, settle)
+    return tone(curve, seed=seed)
+
+
+def with_accompaniment(voice: Signal, level_db: float, seed: int = 0) -> Signal:
+    """ボーカルに伴奏代わりの低音和音を混ぜる。
+
+    level_db はボーカル RMS に対する伴奏の相対レベル（プラスで伴奏が大きい）。
+    信頼度・分離のテスト用。
+    """
+    rng = np.random.default_rng(seed + 7)
+    n = len(voice)
+    t = np.arange(n) / SR
+    acc = np.zeros(n)
+    for m in (36, 43, 48, 52):  # 低音中心の和音（C/G/C/E）
+        acc += np.sin(2 * np.pi * float(librosa.midi_to_hz(m)) * t)
+    acc += 0.01 * rng.standard_normal(n)
+    acc /= np.max(np.abs(acc))
+
+    v_rms = float(np.sqrt(np.mean(voice.astype(np.float64) ** 2))) + 1e-9
+    a_rms = float(np.sqrt(np.mean(acc**2))) + 1e-9
+    gain = (v_rms / a_rms) * (10.0 ** (level_db / 20.0))
+    mixed = voice.astype(np.float64) + gain * acc
+    return (0.9 * mixed / np.max(np.abs(mixed))).astype(np.float32)
