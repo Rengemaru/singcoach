@@ -57,6 +57,9 @@ class EvaluateConfig:
     min_confidence: float
     pitch_bands_cents: tuple[int, ...]
     notable_notes_per_segment: int
+    phrase_gap_sec: float
+    clip_threshold: float
+    octave_tol_cents: float
 
 
 @dataclass(frozen=True)

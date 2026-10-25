@@ -27,6 +27,9 @@ octave_error_tolerance_cents = 150
 min_confidence = 0.6
 pitch_bands_cents = [10, 25, 50]   # 暫定。OPEN-04
 notable_notes_per_segment = 5
+phrase_gap_sec = 0.4               # これ以上の無声でフレーズを区切る
+clip_threshold = 0.99             # これ以上の振幅はクリッピング扱い
+octave_tol_cents = 150            # 信頼度で見るオクターブ誤りの許容
 
 [evaluate.reference_free]
 scoop_min_note_sec = 0.3
