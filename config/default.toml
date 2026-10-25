@@ -28,6 +28,20 @@ min_confidence = 0.6
 pitch_bands_cents = [10, 25, 50]   # 暫定。OPEN-04
 notable_notes_per_segment = 5
 
+[evaluate.reference_free]
+scoop_min_note_sec = 0.3
+scoop_onset_ms = 100
+scoop_threshold_cents = 50
+attack_onset_ms = 60             # attack_cents を測る入りの窓
+stability_skip_ms = 100          # 安定部から除く入りの時間
+settle_tol_cents = 25
+vibrato_min_note_sec = 0.5
+vibrato_frame_length = 1024      # ビブラート再解析の短窓（本線2048だと振幅が減衰するため）
+vibrato_rate_min_hz = 4.0
+vibrato_rate_max_hz = 8.0
+vibrato_min_extent_cents = 15
+dynamics_frame_length = 2048
+
 [llm]
 provider = "ollama"               # "ollama"（ローカル）/ "anthropic"（クラウド）
 model = "qwen2.5:14b"             # anthropic のときは "claude-sonnet-5-5" など

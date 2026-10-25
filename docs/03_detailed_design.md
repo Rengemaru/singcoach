@@ -195,6 +195,8 @@ class PitchExtractor(Protocol):
 | `attack_cents` / `settle_ms` | 入り直後のずれ / 安定部の ±25 セントに入るまでの時間 |
 | `stability_std_cents` | 安定部（入り 100ms を除く）の標準偏差。ビブラート区間は除外 |
 | ビブラート | 0.5 秒以上の音で、ピッチ残差の 4〜8Hz 帯にピークがあれば検出。`rate_hz`、`extent_cents`（ピーク間の半分） |
+
+> 注（実装で判明）: 本線のピッチ（frame_length=2048）は約93msの窓で、6Hz前後のビブラートの振幅を半分近くまで減衰させる（40c→約20c）。そのため `extent_cents` は対象区間を短窓（`vibrato_frame_length=1024`）で**再解析**して求める。rate は本線でも正確。torchcrepe/RMVPE は引き続き保留。
 | `dynamics_range_db` | フレーズごとの RMS（dB）の 95 パーセンタイル − 5 パーセンタイル |
 | 換声点の挙動 | 3.5 の跳び・途切れ検出を曲全体に適用 |
 
