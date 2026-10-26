@@ -8,6 +8,7 @@ from singcoach.llm.feedback import (
     FeedbackResult,
     compact_for_llm,
     generate_feedback,
+    has_expected_format,
     validate_numbers,
 )
 
@@ -18,6 +19,7 @@ __all__ = [
     "LocalClient",
     "compact_for_llm",
     "generate_feedback",
+    "has_expected_format",
     "make_client",
     "validate_numbers",
 ]

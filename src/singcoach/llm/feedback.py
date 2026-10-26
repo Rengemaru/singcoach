@@ -24,6 +24,15 @@ MAX_ATTEMPTS = 3
 _NUM_UNIT = re.compile(r"(-?\d+(?:\.\d+)?)\s*(c|セント|ms|dB|Hz)")
 _MATCH_TOL = 0.5
 
+# 応答がこの見出しを含まなければ、規定フォーマットを外したとみなす。
+# 「改善した点」は履歴がある時だけなので必須にしない。
+_REQUIRED_HEADINGS = ("総評", "優先課題", "評価対象外")
+
+
+def has_expected_format(text: str) -> bool:
+    """応答が規定の見出し構成を含むか。"""
+    return all(h in text for h in _REQUIRED_HEADINGS)
+
 
 @dataclass(frozen=True)
 class FeedbackResult:
