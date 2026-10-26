@@ -32,6 +32,8 @@ clip_threshold = 0.99             # これ以上の振幅はクリッピング�
 octave_tol_cents = 150            # 信頼度で見るオクターブ誤りの許容
 
 [evaluate.reference_free]
+note_tol_semitones = 0.5         # 安定音としてまとめる揺れ幅
+note_min_sec = 0.2               # 音符とみなす最短の長さ
 scoop_min_note_sec = 0.3
 scoop_onset_ms = 100
 scoop_threshold_cents = 50
