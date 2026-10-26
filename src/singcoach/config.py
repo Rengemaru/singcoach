@@ -78,6 +78,7 @@ class ReferenceFreeConfig:
     vibrato_rate_max_hz: float
     vibrato_min_extent_cents: float
     dynamics_frame_length: int
+    dynamics_floor_db: float
 
 
 @dataclass(frozen=True)
