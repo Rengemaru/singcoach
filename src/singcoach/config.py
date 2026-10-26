@@ -88,6 +88,7 @@ class LLMConfig:
     max_tokens: int
     temperature: float
     history_sessions: int
+    max_notable_per_segment: int   # LLM へ渡す評価JSONの間引き上限
 
 
 @dataclass(frozen=True)

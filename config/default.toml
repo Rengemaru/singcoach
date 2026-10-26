@@ -54,3 +54,4 @@ base_url = "http://localhost:11434/v1"   # ollama の OpenAI 互換エンドポ�
 max_tokens = 4000
 temperature = 0.3
 history_sessions = 5
+max_notable_per_segment = 2        # LLM へ渡す評価JSONの notable_notes 上限（間引き）
