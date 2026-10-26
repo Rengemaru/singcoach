@@ -64,6 +64,8 @@ class EvaluateConfig:
 
 @dataclass(frozen=True)
 class ReferenceFreeConfig:
+    note_tol_semitones: float
+    note_min_sec: float
     scoop_min_note_sec: float
     scoop_onset_ms: float
     scoop_threshold_cents: float

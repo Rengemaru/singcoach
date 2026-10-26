@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "evaluation",
+  "type": "object",
+  "required": ["schema_version", "session", "reliability", "summary", "segments", "history"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string" },
+    "session": { "type": "object" },
+    "reliability": {
+      "type": "object",
+      "required": ["overall", "voiced_frame_coverage", "low_confidence_segments", "warnings"],
+      "properties": {
+        "overall": { "type": "number" },
+        "voiced_frame_coverage": { "type": "number" },
+        "low_confidence_segments": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["pitch", "expression", "rhythm", "voice_quality"],
+      "properties": {
+        "pitch": {
+          "type": "object",
+          "required": ["mean_abs_cents", "median_signed_cents", "within_25c_ratio",
+            "within_50c_ratio", "scoop_ratio", "by_register"],
+          "properties": {
+            "mean_abs_cents": { "type": ["number", "null"] },
+            "median_signed_cents": { "type": ["number", "null"] },
+            "within_25c_ratio": { "type": ["number", "null"] },
+            "within_50c_ratio": { "type": ["number", "null"] },
+            "scoop_ratio": { "type": ["number", "null"] },
+            "by_register": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["range", "median_signed_cents", "mean_abs_cents", "n_notes"],
+                "properties": {
+                  "range": { "type": "string" },
+                  "median_signed_cents": { "type": "number" },
+                  "mean_abs_cents": { "type": "number" },
+                  "n_notes": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "expression": { "type": "object" },
+        "rhythm": { "type": ["object", "null"] },
+        "voice_quality": { "type": "object" }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "start_s", "end_s", "confidence", "notable_notes"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": ["string", "null"] },
+          "start_s": { "type": "number" },
+          "end_s": { "type": "number" },
+          "lyric": { "type": ["string", "null"] },
+          "confidence": { "type": "number" },
+          "pitch_mean_abs_cents": { "type": ["number", "null"] },
+          "notable_notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["t", "target", "dur_s", "mean_cents"],
+              "properties": {
+                "t": { "type": "number" },
+                "target": { "type": "string" },
+                "dur_s": { "type": "number" },
+                "mean_cents": { "type": "number" },
+                "attack_cents": { "type": ["number", "null"] },
+                "settle_ms": { "type": ["number", "null"] },
+                "stability_std_cents": { "type": ["number", "null"] },
+                "onset_dev_ms": { "type": ["number", "null"] },
+                "vibrato": { "type": ["object", "null"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "history": { "type": "object" }
+  }
+}
