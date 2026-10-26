@@ -279,7 +279,11 @@ def feedback(
 
     try:
         result = generate_feedback(
-            evaluation, summary, llm_cfg, request_path=session / "llm_request.json"
+            evaluation,
+            summary,
+            llm_cfg,
+            request_path=session / "llm_request.json",
+            min_confidence=cfg.evaluate.min_confidence,
         )
         md = render_feedback(evaluation, result)
         note = f"（警告 {len(result.warnings)} 件）" if result.warnings else ""
