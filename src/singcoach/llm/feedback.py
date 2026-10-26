@@ -138,15 +138,24 @@ def generate_feedback(
     client: FeedbackClient | None = None,
     request_path: Path | None = None,
     retry_base_sec: float = 0.5,
+    min_confidence: float = 0.6,
 ) -> FeedbackResult:
-    """評価JSON＋履歴要約からフィードバック文を生成する。失敗時は LLMUnavailableError。"""
+    """評価JSON＋履歴要約からフィードバック文を生成する。失敗時は LLMUnavailableError。
+
+    LLM へは間引いた軽量版を渡す（小型モデルの書式崩れ対策）。数値照合は元のフル版で行う。
+    """
     client = client or make_client(cfg)
     system = PROMPT_PATH.read_text()
-    user = build_user_message(evaluation, history_summary)
+    compact = compact_for_llm(
+        evaluation,
+        max_notable_per_segment=cfg.max_notable_per_segment,
+        min_confidence=min_confidence,
+    )
+    user = build_user_message(compact, history_summary)
 
     if request_path is not None:
         _save_request(request_path, system, user, cfg)
 
     text = _call_with_retry(client, system, user, retry_base_sec)
-    warnings = validate_numbers(text, evaluation)
+    warnings = validate_numbers(text, evaluation)   # 根拠はフル版と照合
     return FeedbackResult(text=text, warnings=tuple(warnings))
