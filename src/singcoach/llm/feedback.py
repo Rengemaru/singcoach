@@ -148,10 +148,12 @@ def generate_feedback(
     request_path: Path | None = None,
     retry_base_sec: float = 0.5,
     min_confidence: float = 0.6,
+    format_retry: bool = True,
 ) -> FeedbackResult:
     """評価JSON＋履歴要約からフィードバック文を生成する。失敗時は LLMUnavailableError。
 
     LLM へは間引いた軽量版を渡す（小型モデルの書式崩れ対策）。数値照合は元のフル版で行う。
+    通常は 1 回の呼び出し（NFR-06）。規定フォーマットを外したときのみ最大 1 回だけ再生成する。
     """
     client = client or make_client(cfg)
     system = PROMPT_PATH.read_text()
@@ -166,5 +168,22 @@ def generate_feedback(
         _save_request(request_path, system, user, cfg)
 
     text = _call_with_retry(client, system, user, retry_base_sec)
+
+    if format_retry and not has_expected_format(text):
+        # 見出し構成を明示してもう一度だけ生成を試す
+        retry_user = (
+            user
+            + "\n\n注意: 必ず「### 総評」「### 優先課題（最大3つ）」「### 評価対象外」"
+            "の見出しを含む構成で出力してください。"
+        )
+        try:
+            candidate = client.generate(system, retry_user)
+            if has_expected_format(candidate):
+                text = candidate
+        except Exception:  # 再生成の失敗は致命的ではない。元の応答を使う
+            pass
+
     warnings = validate_numbers(text, evaluation)   # 根拠はフル版と照合
+    if format_retry and not has_expected_format(text):
+        warnings.append("出力が規定フォーマットを外しています（内容は参考程度に）")
     return FeedbackResult(text=text, warnings=tuple(warnings))
