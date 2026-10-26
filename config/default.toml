@@ -46,6 +46,7 @@ vibrato_rate_min_hz = 4.0
 vibrato_rate_max_hz = 8.0
 vibrato_min_extent_cents = 15
 dynamics_frame_length = 2048
+dynamics_floor_db = -40.0        # これ未満（ピーク比）のフレームは無音として除外
 
 [llm]
 provider = "ollama"               # "ollama"（ローカル）/ "anthropic"（クラウド）
