@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 import sys
@@ -13,13 +14,23 @@ from typing import Any
 import jsonschema
 import typer
 
+from singcoach import store
 from singcoach.config import Config, load_cli_config
 from singcoach.diagnose import breaks
 from singcoach.diagnose import range as range_mod
-from singcoach.errors import NoStableNotesError, SchemaValidationError, SingcoachError
+from singcoach.errors import (
+    LLMUnavailableError,
+    NoStableNotesError,
+    SchemaValidationError,
+    SingcoachError,
+)
+from singcoach.evaluate.reference_free import build_evaluation
 from singcoach.features.pitch import extract_pitch
 from singcoach.io import load, record
+from singcoach.llm import generate_feedback
+from singcoach.report.markdown import render_fallback, render_feedback
 from singcoach.report.plot import plot_pitch
+from singcoach.store import SessionRecord
 from singcoach.types import Audio, PitchTrack
 
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schemas"
@@ -178,6 +189,124 @@ def diagnose_break(
                 "ピッチ推定の誤りの可能性があるので、録音で確認してください。"
             )
     print(f"\n結果: {session_dir}/")
+
+
+def _history_summary(conn: Any, environment: str, limit: int) -> str:
+    """同一環境の主要指標の推移を短いテキストにまとめる（LLM に渡す）。"""
+    metrics = ["pitch.mean_abs_cents", "pitch.within_25c_ratio", "expression.dynamics_range_db"]
+    lines: list[str] = []
+    for name in metrics:
+        series = [v for _, v in store.trend(conn, name, environment)][-limit:]
+        if series:
+            lines.append(f"- {name}: {series}")
+    if not lines:
+        return "（同一環境の履歴なし）"
+    return f"録音環境={environment} の推移（古い→新しい）:\n" + "\n".join(lines)
+
+
+@app.command("analyze")
+def analyze(
+    file: Path = typer.Argument(..., help="解析する音声ファイル（分離済みボーカル推奨）"),
+    env: str = typer.Option("home", "--env", help="録音環境 karaoke|car|home"),
+    mode: str = typer.Option("free", "--mode", help="cover|free"),
+    out: Path = typer.Option(Path("sessions"), "--out"),
+    db: Path = typer.Option(store.DEFAULT_DB_PATH, "--db"),
+    config: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """基準なし評価: 評価JSONを作り、グラフと履歴DBに保存する。"""
+    cfg = load_cli_config(config)
+    audio = load(file, cfg.audio.sr)
+    track = extract_pitch(audio, cfg.pitch)
+
+    now = datetime.now()
+    sid = f"{now:%Y%m%d_%H%M%S}_analyze"
+    recorded_at = now.isoformat()
+    session_dir = out / sid
+    session_dir.mkdir(parents=True, exist_ok=True)
+    session: dict[str, Any] = {
+        "id": sid,
+        "recorded_at": recorded_at,
+        "mode": mode,
+        "song": None,
+        "recording": {"environment": env, "mic": None, "separation": {"applied": False}},
+    }
+    evaluation = build_evaluation(audio, track, cfg, session=session)
+    _validate(evaluation, "evaluation.schema.json")
+
+    (session_dir / "evaluation.json").write_text(
+        json.dumps(evaluation, ensure_ascii=False, indent=2)
+    )
+    plot_pitch(track, session_dir / "pitch.png", "ピッチ曲線")
+
+    conn = store.connect(db)
+    store.save_session(
+        conn,
+        SessionRecord(
+            id=sid,
+            recorded_at=recorded_at,
+            mode=mode,
+            environment=env,
+            song_title=None,
+            evaluation_path=str(session_dir / "evaluation.json"),
+            reliability=evaluation["reliability"]["overall"],
+        ),
+        store.flatten_metrics(evaluation),
+    )
+
+    pitch = evaluation["summary"]["pitch"]
+    print("\n=== 基準なし評価 ===")
+    print(f"音程 平均絶対ズレ : {pitch['mean_abs_cents']} セント（最寄り半音から）")
+    print(f"25セント以内の割合: {pitch['within_25c_ratio']}")
+    print(f"総合信頼度        : {evaluation['reliability']['overall']}")
+    print(f"\n結果: {session_dir}/  （feedback で講評を生成できます）")
+
+
+@app.command("feedback")
+def feedback(
+    session: Path = typer.Argument(..., help="analyze が作ったセッションのディレクトリ"),
+    provider: str | None = typer.Option(None, "--provider", help="ollama|anthropic"),
+    db: Path = typer.Option(store.DEFAULT_DB_PATH, "--db"),
+    config: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """評価JSON＋履歴要約を LLM に渡し、Markdown のフィードバックを出す。"""
+    cfg = load_cli_config(config)
+    llm_cfg = dataclasses.replace(cfg.llm, provider=provider) if provider else cfg.llm
+
+    evaluation = json.loads((session / "evaluation.json").read_text())
+    env = evaluation["session"]["recording"]["environment"]
+    conn = store.connect(db)
+    summary = _history_summary(conn, env, cfg.llm.history_sessions)
+
+    try:
+        result = generate_feedback(
+            evaluation, summary, llm_cfg, request_path=session / "llm_request.json"
+        )
+        md = render_feedback(evaluation, result)
+        note = f"（警告 {len(result.warnings)} 件）" if result.warnings else ""
+        print(f"フィードバックを生成しました{note}")
+    except LLMUnavailableError as exc:
+        md = render_fallback(evaluation)
+        print(f"LLM を利用できなかったため、計測値だけのレポートを出しました: {exc}")
+
+    (session / "feedback.md").write_text(md)
+    print(f"結果: {session / 'feedback.md'}")
+
+
+@app.command("history")
+def history(
+    metric: str = typer.Option("pitch.mean_abs_cents", "--metric"),
+    env: str = typer.Option("home", "--env"),
+    db: Path = typer.Option(store.DEFAULT_DB_PATH, "--db"),
+) -> None:
+    """指標の推移を録音環境別に表示する。"""
+    conn = store.connect(db)
+    rows = store.trend(conn, metric, env)
+    print(f"\n=== {metric} の推移（環境={env}）===")
+    if not rows:
+        print("データがありません。")
+        return
+    for recorded_at, value in rows:
+        print(f"  {recorded_at}  {value}")
 
 
 def main() -> None:
