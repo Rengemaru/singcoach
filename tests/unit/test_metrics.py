@@ -56,3 +56,17 @@ def test_dynamics_range_positive() -> None:
     sig = np.concatenate([quiet, loud]).astype(np.float32)
     audio = Audio(samples=sig, sr=SR, source=None)
     assert dynamics_range_db(audio, cfg.reference_free, cfg.audio.hop) > 0
+
+
+def test_dynamics_excludes_silence() -> None:
+    """#24: 無音・休符を挟んでも dynamics が過大にならない（声のラウド差のみ）。"""
+    cfg = load_config()
+    loud = synth.tone(np.full(int(0.5 * SR), 60.0))
+    silence = np.zeros(int(0.5 * SR), dtype=np.float32)
+    quiet = 0.3 * synth.tone(np.full(int(0.5 * SR), 60.0))
+    sig = np.concatenate([loud, silence, quiet]).astype(np.float32)
+    audio = Audio(samples=sig, sr=SR, source=None)
+
+    dr = dynamics_range_db(audio, cfg.reference_free, cfg.audio.hop)
+    # 無音(-inf dB)に引っ張られず、ラウド差（約10dB台）に収まる
+    assert 0 < dr < 30
