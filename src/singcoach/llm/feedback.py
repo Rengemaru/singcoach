@@ -64,6 +64,40 @@ def validate_numbers(text: str, evaluation: dict[str, Any]) -> list[str]:
     return warnings
 
 
+def compact_for_llm(
+    evaluation: dict[str, Any],
+    *,
+    max_notable_per_segment: int,
+    min_confidence: float,
+) -> dict[str, Any]:
+    """LLM に渡す軽量版。要点（summary/reliability/history）は残し、区間は信頼できる
+    ものだけ、notable_notes は上限まで。低信頼の区間は件数だけ伝える（入力を小さく保つ）。"""
+    session = evaluation.get("session", {})
+    segments = evaluation.get("segments", [])
+    kept = [
+        {**seg, "notable_notes": seg.get("notable_notes", [])[:max_notable_per_segment]}
+        for seg in segments
+        if seg.get("confidence", 0.0) >= min_confidence
+    ]
+    return {
+        "schema_version": evaluation.get("schema_version"),
+        "session": {
+            "id": session.get("id"),
+            "recorded_at": session.get("recorded_at"),
+            "mode": session.get("mode"),
+            "environment": session.get("recording", {}).get("environment"),
+        },
+        "reliability": evaluation.get("reliability"),
+        "summary": evaluation.get("summary"),
+        "history": evaluation.get("history"),
+        "segments": kept,
+        "segments_total": len(segments),
+        "segments_low_confidence": sum(
+            1 for s in segments if s.get("confidence", 0.0) < min_confidence
+        ),
+    }
+
+
 def build_user_message(evaluation: dict[str, Any], history_summary: str) -> str:
     return (
         "# 評価JSON\n```json\n"
