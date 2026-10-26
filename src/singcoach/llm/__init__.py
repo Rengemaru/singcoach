@@ -4,13 +4,19 @@
 """
 
 from singcoach.llm.clients import AnthropicClient, FeedbackClient, LocalClient, make_client
-from singcoach.llm.feedback import FeedbackResult, generate_feedback, validate_numbers
+from singcoach.llm.feedback import (
+    FeedbackResult,
+    compact_for_llm,
+    generate_feedback,
+    validate_numbers,
+)
 
 __all__ = [
     "AnthropicClient",
     "FeedbackClient",
     "FeedbackResult",
     "LocalClient",
+    "compact_for_llm",
     "generate_feedback",
     "make_client",
     "validate_numbers",
