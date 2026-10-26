@@ -102,9 +102,16 @@ def detect_vibrato(
 
 
 def dynamics_range_db(audio: Audio, cfg: ReferenceFreeConfig, hop: int) -> float:
-    """音量の起伏: RMS(dB) の 95 − 5 パーセンタイル。"""
+    """音量の起伏: RMS(dB) の 95 − 5 パーセンタイル。
+
+    無音・休符（ピーク比で floor 未満）は除外する。歌声のラウド差を測りたいのに、
+    曲間の無音まで含めると差が過大になるため（例: 73.9dB）。
+    """
     rms = librosa.feature.rms(
         y=audio.samples, frame_length=cfg.dynamics_frame_length, hop_length=hop
     )[0]
     db = librosa.amplitude_to_db(rms, ref=np.max)
-    return round(float(np.percentile(db, 95) - np.percentile(db, 5)), 1)
+    voiced = db[db >= cfg.dynamics_floor_db]
+    if voiced.size < 2:
+        return 0.0
+    return round(float(np.percentile(voiced, 95) - np.percentile(voiced, 5)), 1)
