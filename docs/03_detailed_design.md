@@ -236,9 +236,11 @@ CREATE INDEX idx_metrics_name ON metrics(name);
 - マイグレーションは `PRAGMA user_version` で管理する
 
 ### 4.5 `llm`
-- `FeedbackClient` プロトコルで抽象化し、`AnthropicClient` を実装する（Gemini は後で追加可能）
+- `FeedbackClient` プロトコルで抽象化し、`LocalClient`（Ollama の OpenAI 互換）と `AnthropicClient` を実装する（provider 設定で切替。Gemini は後で追加可能）
 - 入力: システムプロンプト（`prompts/feedback_system.md`）＋ ユーザーメッセージ（評価 JSON ＋ 履歴要約）
+- **入力の間引き（実装で追加）:** 小型ローカルモデルの書式崩れ対策として、LLM へは `compact_for_llm` で軽量化した評価 JSON を渡す（要点の summary / reliability / history は残し、区間は信頼できるものだけ・`notable_notes` を上限まで）。数値照合は元のフル評価 JSON と行う
 - **応答の検証:** 応答中の数値（`-?\d+(\.\d+)?` に単位 c / セント / ms / dB / Hz が続くもの）を抽出し、評価 JSON 内の値と照合する。一致しない数値があれば警告をレポート末尾に付ける（応答は破棄しない）
+- **フォーマットの担保（実装で追加）:** 応答が規定の見出し（総評 / 優先課題 / 評価対象外）を欠く場合は最大 1 回だけ再生成する。NFR-06 は「通常 1 回、形式を外したときのみ +1 回まで」と運用する
 - API エラーは 3 回まで指数バックオフで再試行。失敗時は評価 JSON とグラフだけでレポートを出す
 - 送信内容を `sessions/<id>/llm_request.json` に保存する（NFR-01 の監査用。音声が含まれていないことを確認できる）
 
