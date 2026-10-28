@@ -43,6 +43,13 @@ uv run singcoach diagnose break --file path/to/take.m4a
 
 前提: `brew install ffmpeg`（m4a の読み込みに必要）
 
+## Git・作業の進め方
+
+- **1 Issue = 1 ブランチ = 1 PR。** ブランチ名は `phaseN/<issue番号>-<短い名前>`（例 `phase3/29-config`）。
+- **1 変更 = 1 コミット。** 実装・設計書の同期・テストなど、論理的に分けられるものは別コミットにする。相互依存で分けると壊れるもの（例: 設定の toml と dataclass）は同じコミットにまとめてよい。
+- main へは PR 経由でマージする。コミット粒度を残すため **squash せず**（rebase / merge）マージする。
+- コミット・PR は指示があったときだけ作る。
+
 ## コーディング規約
 
 - Python 3.12、型ヒント必須、`mypy --strict` を通す
