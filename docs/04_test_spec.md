@@ -1,7 +1,7 @@
 # テスト仕様書 — singcoach
 
-- バージョン: 0.1
-- 最終更新: 2026-10-26
+- バージョン: 0.2
+- 最終更新: 2026-10-27
 - 関連文書: [要件定義書](01_requirements.md) / [詳細設計書](03_detailed_design.md)
 
 ---
@@ -36,6 +36,11 @@
 | `vibrato(note, rate_hz, extent_cents, sec)` | ビブラート付きの持続音 | フェーズ2 |
 | `scooped(note, attack_cents, settle_ms)` | 低く入って合わせる音 | フェーズ2 |
 | `with_accompaniment(voice, level_db)` | 伴奏代わりの和音を混ぜる | 信頼度・分離 |
+| `reference_pair(notes, dur=0.8, gap=0.2)` | 原曲と、同じ音符列に対応する歌唱の素材ペア | フェーズ3 基準あり |
+| `shift_cents(take, cents)` | 歌唱に一定のセント差を与える | ピッチずれ |
+| `delay_onsets(take, ms)` | 発音を一定 ms 遅らせる | リズム |
+| `octave_down(take)` | 1 オクターブ下げる | オクターブ補正 |
+| `insert_interlude(take, at_s, sec)` | 間奏（無音・和音）を挿入し尺を変える | 時間合わせ |
 
 ---
 
@@ -98,7 +103,42 @@ LLM の実 API を叩くテストは `@pytest.mark.live` を付け、既定で�
 
 ---
 
-## 5. 実声キャリブレーション（層 B）
+## 5. テストケース（フェーズ3・基準あり評価）
+
+分離を伴うテストは重いので `@pytest.mark.slow`。ペア素材はすべてシード固定で生成する。
+
+### 5.1 単体テスト
+
+| ID | 対象 | 入力 | 期待結果 | 要件 |
+|---|---|---|---|---|
+| UT-SEP-01 | `preprocess.separate` | `with_accompaniment(voice, +6dB)` を分離 | 分離後ボーカルのピッチ推定が、分離前より原曲ピッチ曲線に近づく（誤差が減る）（`@pytest.mark.slow`） | FR-AN-02 |
+| UT-SEP-02 | 分離キャッシュ | 同じ入力・同じ設定で 2 回呼ぶ | 2 回目は再分離せずキャッシュを返し、出力が完全一致 | FR-AN-02, NFR-02 |
+| UT-OCT-01 | `preprocess.octave` | `octave_down` した歌唱と基準 | 補正量 -12 半音と判定、補正後の中央セント差 ≈ 0 | FR-AN-03 |
+| UT-OCT-02 | `preprocess.octave` | 同オクターブの歌唱 | 補正量 0 | FR-AN-03 |
+| UT-AL-01 | `preprocess.align` | `insert_interlude` で尺を変えたペア | ワープパスが単調、整合コストが閾値内、対応時刻の誤差が ±1 フレーム程度 | FR-AN-04 |
+| UT-AL-02 | `preprocess.align` | 構成が大きく食い違うペア | `reliable=False`、該当区間が評価対象外に入る | FR-AN-04, NFR-05 |
+| UT-AL-03 | 時刻写像 | 既知の線形タイムストレッチ | `warp` が既知の対応を ±1 フレームで復元 | FR-AN-04 |
+| UT-REF-01 | `reference` | 合成原曲を登録 | `references/<id>/` にピッチ・音符列・クロマ・メタが保存され、再登録で上書きされる | FR-IN-03 |
+| UT-RB-01 | `evaluate.reference_based` | `shift_cents(take, -30)` | `median_signed_cents` ≈ -30、`mean_abs_cents` ≈ 30 | FR-AN-06 |
+| UT-RB-02 | `evaluate.reference_based` | 高音域だけ -50c ずらした歌唱 | `by_register` の高音域 median が他域より低い | FR-AN-06 |
+| UT-RB-03 | `evaluate.reference_based` | `delay_onsets(take, +40ms)` | `rhythm.onset_dev_ms_mean` ≈ +40、`tendency` が遅れ系 | FR-AN-07 |
+
+### 5.2 結合テスト
+
+| ID | 内容 | 期待結果 | 要件 |
+|---|---|---|---|
+| IT-RB-01 | `reference add <合成原曲>` → `analyze <歌唱> --song <id>` | 終了コード 0、評価 JSON がスキーマ適合、基準ありフィールド（`median_signed_cents` / `by_register` / `rhythm` / `song` / `recording.separation`）が実値で埋まる | FR-IN-03, FR-AN-06 |
+| IT-RB-02 | 分離キャッシュ済みで 2 回 `analyze --song` | 評価 JSON の計測値が完全一致 | NFR-02 |
+
+### 5.3 性能テスト
+
+| ID | 内容 | 期待結果 |
+|---|---|---|
+| PT-02 | 5 分の合成音で `analyze --song`（分離を除く整合＋評価） | M5 Mac で 60 秒以内（`@pytest.mark.slow`）。分離は性能目標外（NFR-03） |
+
+---
+
+## 6. 実声キャリブレーション（層 B）
 
 しきい値の調整前後に実施し、`docs/calibration_log.md` に記録する。
 
@@ -112,7 +152,7 @@ LLM の実 API を叩くテストは `@pytest.mark.live` を付け、既定で�
 
 ---
 
-## 6. 評価の妥当性確認（層 C）
+## 7. 評価の妥当性確認（層 C）
 
 | ID | 手順 | 合格の目安 |
 |---|---|---|
@@ -122,16 +162,23 @@ LLM の実 API を叩くテストは `@pytest.mark.live` を付け、既定で�
 
 ---
 
-## 7. 要件とテストの対応
+## 8. 要件とテストの対応
 
 | 要件 | テスト |
 |---|---|
 | FR-IN-01 | UT-IO-01〜03 |
+| FR-IN-03 | UT-REF-01, IT-RB-01 |
 | FR-AN-01 | UT-PT-01, 02 |
+| FR-AN-02 | UT-SEP-01, 02 |
+| FR-AN-03 | UT-OCT-01, 02 |
+| FR-AN-04 | UT-AL-01〜03 |
+| FR-AN-06 | UT-RB-01, 02, IT-RB-01 |
+| FR-AN-07 | UT-RB-03 |
 | FR-DG-01 | UT-RG-01〜03, IT-01 |
 | FR-DG-02 | UT-BR-01〜08, IT-02 |
 | FR-DG-03 | UT-BR-09 |
 | FR-DG-04 | UT-BR-10 |
 | FR-FB-01 | IT-04 |
-| NFR-02 | IT-03, IT-05 |
+| NFR-02 | IT-03, IT-05, UT-SEP-02, IT-RB-02 |
 | NFR-04 | UT-CF-01 |
+| NFR-05 | UT-AL-02 |
