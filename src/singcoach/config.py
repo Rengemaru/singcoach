@@ -82,6 +82,37 @@ class ReferenceFreeConfig:
 
 
 @dataclass(frozen=True)
+class SeparateConfig:
+    model: str
+    two_stems: str
+    shifts: int            # 0 = 乱数シフト平均なし（決定性のため既定 0）
+    overlap: float
+    segment_sec: int       # 0 = モデル既定のセグメント長
+    device: str
+    cache_dir: str         # 分離結果のキャッシュ先（同一入力の再分離を避け NFR-02 を担保）
+
+
+@dataclass(frozen=True)
+class AlignConfig:
+    feature: str
+    metric: str
+    chroma_source: str     # "vocals" | "mix"。両系列を同種に揃える（OPEN-P3-01）
+    global_constraints: bool
+    band_rad: float
+    subseq: bool
+    hop: int               # 時間合わせ専用のホップ。ms 精度に効く（OPEN-P3-03）
+    cost_threshold: float
+    max_slope_frames: int
+
+
+@dataclass(frozen=True)
+class ReferenceConfig:
+    dir: str
+    note_min_sec: float
+    note_tol_semitones: float
+
+
+@dataclass(frozen=True)
 class LLMConfig:
     provider: str          # "ollama"（ローカル）/ "anthropic"（クラウド）
     model: str
@@ -100,6 +131,9 @@ class Config:
     diagnose_break: BreakConfig
     evaluate: EvaluateConfig
     reference_free: ReferenceFreeConfig
+    separate: SeparateConfig
+    align: AlignConfig
+    reference: ReferenceConfig
     llm: LLMConfig
     raw: dict[str, Any]  # meta.json に残す設定スナップショット
 
@@ -130,6 +164,9 @@ def _build(data: dict[str, Any]) -> Config:
     ev_raw["pitch_bands_cents"] = tuple(ev_raw["pitch_bands_cents"])
     evaluate = EvaluateConfig(**ev_raw)
     reference_free = ReferenceFreeConfig(**rf_raw)
+    separate = SeparateConfig(**data["separate"])
+    align = AlignConfig(**data["align"])
+    reference = ReferenceConfig(**data["reference"])
     llm = LLMConfig(**data["llm"])
     return Config(
         audio=audio,
@@ -138,6 +175,9 @@ def _build(data: dict[str, Any]) -> Config:
         diagnose_break=brk,
         evaluate=evaluate,
         reference_free=reference_free,
+        separate=separate,
+        align=align,
+        reference=reference,
         llm=llm,
         raw=data,
     )

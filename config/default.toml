@@ -48,6 +48,31 @@ vibrato_min_extent_cents = 15
 dynamics_frame_length = 2048
 dynamics_floor_db = -40.0        # これ未満（ピーク比）のフレームは無音として除外
 
+[separate]
+model = "htdemucs"               # Demucs の既定モデル（第一候補。採否は ADR で確定）
+two_stems = "vocals"             # ボーカル／伴奏の 2 分割
+shifts = 0                       # 乱数シフト平均は決定性のため無効（NFR-02）
+overlap = 0.25                   # セグメント境界の重なり
+segment_sec = 0                  # 0 = モデル既定のセグメント長
+device = "mps"                   # M5。利用不可の環境では "cpu" に上書き
+cache_dir = "references/.separate_cache"  # 分離結果 wav のキャッシュ（決定性担保）
+
+[align]
+feature = "chroma_cqt"           # 時間合わせの特徴量
+metric = "cosine"                # DTW の距離尺度
+chroma_source = "vocals"         # "vocals" | "mix"。両系列を同種に揃える（OPEN-P3-01）
+global_constraints = true        # サコエ・チバ バンドを使う
+band_rad = 0.25                  # バンド半径（min(N,M) に対する比）
+subseq = false                   # 部分一致（曲の一部だけ歌う場合は true）
+hop = 256                        # 時間合わせ用ホップ。ms 精度に影響（OPEN-P3-03）
+cost_threshold = 0.5             # 正規化整合コストがこれ超で整合失敗（暫定。OPEN-P3-02）
+max_slope_frames = 50            # 片側停止とみなすパスの連続フレーム数（暫定）
+
+[reference]
+dir = "references"               # 基準データの保存先（曲ID ごとのサブディレクトリ）
+note_min_sec = 0.1               # 音符とみなす最短の長さ
+note_tol_semitones = 0.5         # 同一音符としてまとめる揺れ幅
+
 [llm]
 provider = "ollama"               # "ollama"（ローカル）/ "anthropic"（クラウド）
 model = "qwen2.5:14b"             # anthropic のときは "claude-sonnet-5-5" など
