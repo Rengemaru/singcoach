@@ -42,3 +42,26 @@ def test_llm_provider_override(tmp_path: Path) -> None:
     assert cfg.llm.model == "claude-sonnet-5-5"
     assert cfg.llm.base_url == base.llm.base_url       # 触っていない項目は既定値
     assert cfg.llm.history_sessions == base.llm.history_sessions
+
+
+def test_phase3_sections_have_defaults() -> None:
+    """フェーズ3の設定（分離・時間合わせ・原曲登録）が既定値で読み込める。"""
+    cfg = load_config()
+    assert cfg.separate.model == "htdemucs"
+    assert cfg.separate.shifts == 0            # 決定性のため乱数シフトは無効
+    assert cfg.align.feature == "chroma_cqt"
+    assert cfg.align.chroma_source in {"vocals", "mix"}
+    assert cfg.reference.dir == "references"
+
+
+def test_align_override_changes_only_one_item(tmp_path: Path) -> None:
+    """[align] の 1 項目だけ上書きしても、他項目・他セクションは既定値のまま。"""
+    base = load_config()
+    override = tmp_path / "user.toml"
+    override.write_text("[align]\nband_rad = 0.1\n")
+
+    cfg = load_config(override)
+
+    assert cfg.align.band_rad == 0.1
+    assert cfg.align.feature == base.align.feature     # 同セクションの他項目は不変
+    assert cfg.separate.model == base.separate.model   # 別セクションも不変
