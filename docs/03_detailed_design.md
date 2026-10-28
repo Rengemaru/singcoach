@@ -100,6 +100,32 @@ min_confidence = 0.6
 pitch_bands_cents = [10, 25, 50]   # 暫定。OPEN-04
 notable_notes_per_segment = 5
 
+# --- フェーズ3（基準あり評価の前処理）。詳細は §5 と specs/phase3_reference.md ---
+[separate]                         # 音源分離（FR-AN-02）
+model = "htdemucs"                 # 第一候補。採否は ADR で確定
+two_stems = "vocals"
+shifts = 0                         # 決定性のため乱数シフト平均なし（NFR-02）
+overlap = 0.25
+segment_sec = 0                    # 0 = モデル既定
+device = "mps"                     # 利用不可なら "cpu"
+cache_dir = "references/.separate_cache"  # 分離結果をキャッシュして再分離を避ける
+
+[align]                            # 時間合わせ（FR-AN-04）
+feature = "chroma_cqt"
+metric = "cosine"
+chroma_source = "vocals"           # "vocals" | "mix"。両系列を揃える（OPEN-P3-01）
+global_constraints = true
+band_rad = 0.25
+subseq = false
+hop = 256                          # ms 精度に影響（OPEN-P3-03）
+cost_threshold = 0.5               # 整合失敗の判定（暫定。OPEN-P3-02）
+max_slope_frames = 50
+
+[reference]                        # 原曲登録（FR-IN-03）
+dir = "references"
+note_min_sec = 0.1
+note_tol_semitones = 0.5
+
 [llm]
 provider = "ollama"               # "ollama"（ローカル）/ "anthropic"（クラウド）
 model = "qwen2.5:14b"             # anthropic のときは "claude-sonnet-5-5" など
