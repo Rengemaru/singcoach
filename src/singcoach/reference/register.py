@@ -18,6 +18,7 @@ import numpy as np
 
 from singcoach.config import Config, ReferenceConfig
 from singcoach.errors import SingcoachError
+from singcoach.features.metrics import onset_times
 from singcoach.features.pitch import extract_pitch
 from singcoach.io.audio import load
 from singcoach.preprocess.separate import Separator, separate_vocals
@@ -96,6 +97,8 @@ def register_reference(
     vocals = separate_vocals(audio, cfg.separate, separator=separator)
     pitch = extract_pitch(vocals, cfg.pitch)
     notes = notes_from_pitch(pitch, cfg.reference)
+    rb = cfg.reference_based
+    onsets = onset_times(vocals, rb.onset_rms_frame_length, rb.onset_rms_floor_ratio, cfg.audio.hop)
     chroma = librosa.feature.chroma_cqt(y=vocals.samples, sr=vocals.sr, hop_length=cfg.align.hop)
 
     chroma_path = out_dir / "chroma.npy"
@@ -117,6 +120,7 @@ def register_reference(
             "pitch_hop": cfg.pitch.hop,
             "pitch_method": pitch.method,
             "chroma_hop": cfg.align.hop,
+            "onsets_s": list(onsets),
             "registered_at": datetime.now(UTC).isoformat(timespec="seconds"),
         },
     )
@@ -127,6 +131,7 @@ def register_reference(
         artist=artist,
         pitch=pitch,
         notes=notes,
+        onsets_s=onsets,
         chroma_path=chroma_path,
     )
 
@@ -157,6 +162,7 @@ def load_reference(sid: str, cfg: ReferenceConfig) -> Reference:
         artist=str(meta["artist"]),
         pitch=pitch,
         notes=notes,
+        onsets_s=tuple(meta.get("onsets_s", [])),
         chroma_path=out_dir / "chroma.npy",
     )
 

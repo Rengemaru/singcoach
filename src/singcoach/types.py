@@ -106,4 +106,5 @@ class Reference:
     artist: str
     pitch: PitchTrack
     notes: tuple[NoteEvent, ...]
+    onsets_s: tuple[float, ...]  # RMS 由来の発音 onset（リズム評価用。NoteEvent と同方式で揃える）
     chroma_path: Path  # 事前計算クロマ（.npy）の保存先
