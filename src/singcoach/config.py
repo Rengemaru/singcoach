@@ -82,25 +82,33 @@ class ReferenceFreeConfig:
 
 
 @dataclass(frozen=True)
+class ReferenceBasedConfig:
+    onset_match_window_ms: float  # 基準 onset から利用者 onset を探す許容窓
+    onset_tendency_tol_ms: float  # |平均ずれ| がこれ以内なら「ほぼ合っている」
+    onset_rms_frame_length: int  # onset 検出用の短窓 RMS 長
+    onset_rms_floor_ratio: float  # ピーク RMS に対する発音判定の比
+
+
+@dataclass(frozen=True)
 class SeparateConfig:
     model: str
     two_stems: str
-    shifts: int            # 0 = 乱数シフト平均なし（決定性のため既定 0）
+    shifts: int  # 0 = 乱数シフト平均なし（決定性のため既定 0）
     overlap: float
-    segment_sec: int       # 0 = モデル既定のセグメント長
+    segment_sec: int  # 0 = モデル既定のセグメント長
     device: str
-    cache_dir: str         # 分離結果のキャッシュ先（同一入力の再分離を避け NFR-02 を担保）
+    cache_dir: str  # 分離結果のキャッシュ先（同一入力の再分離を避け NFR-02 を担保）
 
 
 @dataclass(frozen=True)
 class AlignConfig:
     feature: str
     metric: str
-    chroma_source: str     # "vocals" | "mix"。両系列を同種に揃える（OPEN-P3-01）
+    chroma_source: str  # "vocals" | "mix"。両系列を同種に揃える（OPEN-P3-01）
     global_constraints: bool
     band_rad: float
     subseq: bool
-    hop: int               # 時間合わせ専用のホップ。ms 精度に効く（OPEN-P3-03）
+    hop: int  # 時間合わせ専用のホップ。ms 精度に効く（OPEN-P3-03）
     cost_threshold: float
     max_slope_frames: int
 
@@ -114,13 +122,13 @@ class ReferenceConfig:
 
 @dataclass(frozen=True)
 class LLMConfig:
-    provider: str          # "ollama"（ローカル）/ "anthropic"（クラウド）
+    provider: str  # "ollama"（ローカル）/ "anthropic"（クラウド）
     model: str
-    base_url: str          # ollama の OpenAI 互換エンドポイント。anthropic では未使用
+    base_url: str  # ollama の OpenAI 互換エンドポイント。anthropic では未使用
     max_tokens: int
     temperature: float
     history_sessions: int
-    max_notable_per_segment: int   # LLM へ渡す評価JSONの間引き上限
+    max_notable_per_segment: int  # LLM へ渡す評価JSONの間引き上限
 
 
 @dataclass(frozen=True)
@@ -131,6 +139,7 @@ class Config:
     diagnose_break: BreakConfig
     evaluate: EvaluateConfig
     reference_free: ReferenceFreeConfig
+    reference_based: ReferenceBasedConfig
     separate: SeparateConfig
     align: AlignConfig
     reference: ReferenceConfig
@@ -161,9 +170,11 @@ def _build(data: dict[str, Any]) -> Config:
     brk = BreakConfig(**data["diagnose"]["break"])
     ev_raw = dict(data["evaluate"])
     rf_raw = ev_raw.pop("reference_free")  # ネストした小節は別 dataclass に分ける
+    rb_raw = ev_raw.pop("reference_based")
     ev_raw["pitch_bands_cents"] = tuple(ev_raw["pitch_bands_cents"])
     evaluate = EvaluateConfig(**ev_raw)
     reference_free = ReferenceFreeConfig(**rf_raw)
+    reference_based = ReferenceBasedConfig(**rb_raw)
     separate = SeparateConfig(**data["separate"])
     align = AlignConfig(**data["align"])
     reference = ReferenceConfig(**data["reference"])
@@ -175,6 +186,7 @@ def _build(data: dict[str, Any]) -> Config:
         diagnose_break=brk,
         evaluate=evaluate,
         reference_free=reference_free,
+        reference_based=reference_based,
         separate=separate,
         align=align,
         reference=reference,
