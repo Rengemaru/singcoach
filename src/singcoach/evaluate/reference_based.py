@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 
@@ -167,3 +168,64 @@ def _aggregate(comps: list[NoteComparison], cfg: Config) -> ReferenceEvaluation:
         onset_tendency=tendency,
         comparisons=tuple(comps),
     )
+
+
+def _tempo_ratio(alignment: Alignment) -> float | None:
+    """利用者／原曲の全体尺の比（1.0 で同テンポ、>1 で利用者が長い=遅い）。"""
+    if alignment.warp_ref_s.size == 0 or alignment.warp_ref_s[-1] <= 0:
+        return None
+    return round(float(alignment.warp_user_s[-1] / alignment.warp_ref_s[-1]), 3)
+
+
+def integrate_reference(
+    evaluation: dict[str, Any],
+    ref_eval: ReferenceEvaluation,
+    reference: Reference,
+    alignment: Alignment,
+    key_offset_semitones: int,
+    *,
+    separation_applied: bool,
+) -> dict[str, Any]:
+    """基準なし評価 JSON に基準ありの計測値を埋めて返す（FR-AN-06, FR-AN-07）。
+
+    原曲比較のある項目（pitch の基準比較・by_register・rhythm）を実値にし、
+    session.song と recording.separation、整合失敗の警告（NFR-05）を記録する。
+    基準なし評価との後方互換のため、呼ばれなければ各フィールドは null のまま。
+    """
+    pitch = evaluation["summary"]["pitch"]
+    pitch["mean_abs_cents"] = ref_eval.mean_abs_cents
+    pitch["median_signed_cents"] = ref_eval.median_signed_cents
+    pitch["within_25c_ratio"] = ref_eval.within_25c_ratio
+    pitch["within_50c_ratio"] = ref_eval.within_50c_ratio
+    pitch["by_register"] = [
+        {
+            "range": r.range,
+            "median_signed_cents": r.median_signed_cents,
+            "mean_abs_cents": r.mean_abs_cents,
+            "n_notes": r.n_notes,
+        }
+        for r in ref_eval.by_register
+    ]
+
+    evaluation["summary"]["rhythm"] = {
+        "onset_dev_ms_mean": ref_eval.onset_dev_ms_mean,
+        "tendency": ref_eval.onset_tendency,
+    }
+
+    evaluation["session"]["song"] = {
+        "song_id": reference.song_id,
+        "title": reference.title,
+        "artist": reference.artist,
+        "key_offset_semitones": key_offset_semitones,
+        "key_offset_source": "auto",
+        "tempo_ratio": _tempo_ratio(alignment),
+    }
+    evaluation["session"]["recording"]["separation"] = {"applied": separation_applied}
+
+    if not alignment.reliable:
+        # 整合に失敗した録音は評価対象外である旨を必ず出す（NFR-05）。
+        evaluation["reliability"]["warnings"].append(
+            "時間合わせの信頼度が低く、基準ありの音程・リズムは参考値です"
+        )
+
+    return evaluation
