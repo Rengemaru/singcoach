@@ -48,6 +48,12 @@ vibrato_min_extent_cents = 15
 dynamics_frame_length = 2048
 dynamics_floor_db = -40.0        # これ未満（ピーク比）のフレームは無音として除外
 
+[evaluate.reference_based]
+onset_match_window_ms = 150      # 基準音符の onset から利用者 onset を探す許容窓
+onset_tendency_tol_ms = 15       # |平均ずれ| がこれ以内なら「ほぼ合っている」
+onset_rms_frame_length = 512     # onset 検出用の短窓 RMS（約23ms。pyin 窓だと先頭無音が埋もれる）
+onset_rms_floor_ratio = 0.15     # ピーク RMS に対するこの比を超えたら発音中とみなす
+
 [separate]
 model = "htdemucs"               # Demucs の既定モデル（第一候補。採否は ADR で確定）
 two_stems = "vocals"             # ボーカル／伴奏の 2 分割
