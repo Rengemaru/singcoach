@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import jsonschema
+import numpy as np
 import typer
 
 from singcoach import store
@@ -24,10 +25,18 @@ from singcoach.errors import (
     SchemaValidationError,
     SingcoachError,
 )
+from singcoach.evaluate.reference_based import (
+    evaluate_reference_based,
+    integrate_reference,
+)
 from singcoach.evaluate.reference_free import build_evaluation
 from singcoach.features.pitch import extract_pitch
 from singcoach.io import load, record
 from singcoach.llm import generate_feedback
+from singcoach.preprocess.align import align_to_reference
+from singcoach.preprocess.octave import estimate_key_offset_semitones
+from singcoach.preprocess.separate import separate_vocals
+from singcoach.reference import list_references, load_reference, register_reference
 from singcoach.report.markdown import render_fallback, render_feedback
 from singcoach.report.plot import plot_pitch
 from singcoach.store import SessionRecord
@@ -42,6 +51,8 @@ app = typer.Typer(
 )
 diagnose_app = typer.Typer(help="診断（音域・換声点）。", no_args_is_help=True)
 app.add_typer(diagnose_app, name="diagnose")
+reference_app = typer.Typer(help="原曲の基準データ（登録・一覧）。", no_args_is_help=True)
+app.add_typer(reference_app, name="reference")
 
 
 def _file_sha256(path: Path) -> str:
@@ -204,19 +215,57 @@ def _history_summary(conn: Any, environment: str, limit: int) -> str:
     return f"録音環境={environment} の推移（古い→新しい）:\n" + "\n".join(lines)
 
 
+@reference_app.command("add")
+def reference_add(
+    audio: Path = typer.Argument(..., help="原曲音源ファイル"),
+    title: str = typer.Option(..., "--title", help="曲名"),
+    artist: str = typer.Option(..., "--artist", help="アーティスト名"),
+    config: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """原曲を登録して基準データ（ピッチ・音符列・クロマ）を作る（FR-IN-03）。"""
+    cfg = load_cli_config(config)
+    ref = register_reference(audio, title, artist, cfg)
+    print(f"登録しました: {ref.song_id}（音符 {len(ref.notes)} / onset {len(ref.onsets_s)}）")
+    print(f"保存先: {Path(cfg.reference.dir) / ref.song_id}/")
+
+
+@reference_app.command("list")
+def reference_list(
+    config: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """登録済みの曲 ID を一覧する。"""
+    cfg = load_cli_config(config)
+    ids = list_references(cfg.reference)
+    if not ids:
+        print("登録済みの曲はありません。reference add で追加してください。")
+        return
+    print("登録済みの曲:")
+    for sid in ids:
+        print(f"  {sid}")
+
+
 @app.command("analyze")
 def analyze(
-    file: Path = typer.Argument(..., help="解析する音声ファイル（分離済みボーカル推奨）"),
+    file: Path = typer.Argument(..., help="解析する音声ファイル"),
+    song: str | None = typer.Option(
+        None, "--song", help="基準あり評価に使う曲ID（reference list）"
+    ),
     env: str = typer.Option("home", "--env", help="録音環境 karaoke|car|home"),
     mode: str = typer.Option("free", "--mode", help="cover|free"),
+    separate: bool | None = typer.Option(
+        None, "--separate/--no-separate", help="分離の明示指定。既定は --env karaoke のとき ON"
+    ),
     out: Path = typer.Option(Path("sessions"), "--out"),
     db: Path = typer.Option(store.DEFAULT_DB_PATH, "--db"),
     config: Path | None = typer.Option(None, "--config"),
 ) -> None:
-    """基準なし評価: 評価JSONを作り、グラフと履歴DBに保存する。"""
+    """評価JSONを作り、グラフと履歴DBに保存する。--song 指定で基準あり評価。"""
     cfg = load_cli_config(config)
     audio = load(file, cfg.audio.sr)
-    track = extract_pitch(audio, cfg.pitch)
+    # 分離は --env karaoke のとき既定 ON。--separate/--no-separate で明示上書き。
+    separate_applied = separate if separate is not None else (env == "karaoke")
+    proc = separate_vocals(audio, cfg.separate) if separate_applied else audio
+    track = extract_pitch(proc, cfg.pitch)
 
     now = datetime.now()
     sid = f"{now:%Y%m%d_%H%M%S}_analyze"
@@ -228,11 +277,27 @@ def analyze(
         "recorded_at": recorded_at,
         "mode": mode,
         "song": None,
-        "recording": {"environment": env, "mic": None, "separation": {"applied": False}},
+        "recording": {
+            "environment": env,
+            "mic": None,
+            "separation": {"applied": separate_applied},
+        },
     }
-    evaluation = build_evaluation(audio, track, cfg, session=session)
-    _validate(evaluation, "evaluation.schema.json")
+    evaluation = build_evaluation(proc, track, cfg, session=session)
 
+    song_title: str | None = None
+    if song is not None:
+        reference = load_reference(song, cfg.reference)
+        song_title = reference.title
+        ref_chroma = np.load(reference.chroma_path)
+        alignment = align_to_reference(ref_chroma, proc, cfg.align)
+        offset = estimate_key_offset_semitones(track, reference.pitch)
+        ref_eval = evaluate_reference_based(proc, track, reference, alignment, offset, cfg)
+        evaluation = integrate_reference(
+            evaluation, ref_eval, reference, alignment, offset, separation_applied=separate_applied
+        )
+
+    _validate(evaluation, "evaluation.schema.json")
     (session_dir / "evaluation.json").write_text(
         json.dumps(evaluation, ensure_ascii=False, indent=2)
     )
@@ -246,17 +311,41 @@ def analyze(
             recorded_at=recorded_at,
             mode=mode,
             environment=env,
-            song_title=None,
+            song_title=song_title,
             evaluation_path=str(session_dir / "evaluation.json"),
             reliability=evaluation["reliability"]["overall"],
         ),
         store.flatten_metrics(evaluation),
     )
 
+    _print_analyze_summary(evaluation, session_dir, with_reference=song is not None)
+
+
+def _print_analyze_summary(
+    evaluation: dict[str, Any], session_dir: Path, *, with_reference: bool
+) -> None:
     pitch = evaluation["summary"]["pitch"]
-    print("\n=== 基準なし評価 ===")
-    print(f"音程 平均絶対ズレ : {pitch['mean_abs_cents']} セント（最寄り半音から）")
-    print(f"25セント以内の割合: {pitch['within_25c_ratio']}")
+    if with_reference:
+        song = evaluation["session"]["song"]
+        rhythm = evaluation["summary"]["rhythm"]
+        print(f"\n=== 基準あり評価: {song['title']} / {song['artist']} ===")
+        print(f"オクターブ補正    : {song['key_offset_semitones']} 半音（自動判定）")
+        print(
+            f"ピッチ 平均絶対ずれ: {pitch['mean_abs_cents']}c / "
+            f"中央値 {pitch['median_signed_cents']}c"
+        )
+        for r in pitch["by_register"]:
+            print(f"  音域 {r['range']}: 中央値 {r['median_signed_cents']}c（{r['n_notes']}音）")
+        if rhythm is not None:
+            print(
+                f"リズム            : 平均 {rhythm['onset_dev_ms_mean']}ms（{rhythm['tendency']}）"
+            )
+    else:
+        print("\n=== 基準なし評価 ===")
+        print(f"音程 平均絶対ズレ : {pitch['mean_abs_cents']} セント（最寄り半音から）")
+        print(f"25セント以内の割合: {pitch['within_25c_ratio']}")
+    for w in evaluation["reliability"]["warnings"]:
+        print(f"⚠ {w}")
     print(f"総合信頼度        : {evaluation['reliability']['overall']}")
     print(f"\n結果: {session_dir}/  （feedback で講評を生成できます）")
 
