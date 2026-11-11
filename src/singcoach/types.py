@@ -86,3 +86,24 @@ class Alignment:
     warp_user_s: npt.NDArray[np.float64]  # 対応する利用者時刻
     cost_normalized: float  # パス長で正規化した整合コスト
     reliable: bool  # 失敗検知の結果
+
+
+@dataclass(frozen=True)
+class NoteEvent:
+    """基準（原曲）の音符。音符化したピッチ曲線の 1 音（詳細設計書 §5 reference）。"""
+
+    onset_s: float
+    offset_s: float
+    midi: float  # 基準の音高（MIDI）
+
+
+@dataclass(frozen=True, eq=False)
+class Reference:
+    """曲ごとの基準データ（詳細設計書 §5 reference / FR-IN-03）。"""
+
+    song_id: str  # "タイトル_アーティスト" のスラッグ
+    title: str
+    artist: str
+    pitch: PitchTrack
+    notes: tuple[NoteEvent, ...]
+    chroma_path: Path  # 事前計算クロマ（.npy）の保存先
