@@ -72,3 +72,17 @@ class RangeResult:
 class BreakResult:
     roughness_cents: float | None
     events: tuple[BreakEvent, ...]
+
+
+@dataclass(frozen=True, eq=False)
+class Alignment:
+    """原曲と利用者録音の時間対応（詳細設計書 §5 preprocess.align）。
+
+    warp_ref_s / warp_user_s は昇順のワープパス上の対応時刻（秒）。
+    `np.interp(t, warp_ref_s, warp_user_s)` で原曲時刻→利用者時刻の単調写像になる。
+    """
+
+    warp_ref_s: npt.NDArray[np.float64]  # 昇順の原曲時刻
+    warp_user_s: npt.NDArray[np.float64]  # 対応する利用者時刻
+    cost_normalized: float  # パス長で正規化した整合コスト
+    reliable: bool  # 失敗検知の結果
