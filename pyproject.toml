@@ -13,6 +13,8 @@ dependencies = [
     "sounddevice>=0.4",
     "typer>=0.12",      # CLI（基本設計書 §4）
     "jsonschema>=4.0",  # 評価 JSON のスキーマ検証（IT-04）
+    "demucs>=4.1,<5",   # 音源分離（ADR 0001 で採用。torch/torchaudio を推移的に導入）
+    "torch>=2.3",       # numpy 2.x 対応ビルドを明示（demucs 既定の torch 2.2 は numpy1 ABI）
 ]
 
 [project.scripts]
@@ -25,6 +27,12 @@ dev = [
     "mypy>=1.11",
     "types-jsonschema>=4.0",
 ]
+
+# 本ツールは M5 Mac（Apple Silicon）専用（要件定義 §2）。
+# demucs は x86 darwin に torch<2.3 を固定するため、解決対象を arm64 に限定して
+# numpy 2.x 対応の新しい torch を選べるようにする。
+[tool.uv]
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
 
 [build-system]
 requires = ["hatchling"]
@@ -59,6 +67,8 @@ module = [
     "sounddevice.*",
     "matplotlib.*",
     "scipy.*",
+    "demucs.*",
+    "torch.*",
 ]
 ignore_missing_imports = true
 
