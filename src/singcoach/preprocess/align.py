@@ -43,14 +43,35 @@ def _max_stall_run(indices: npt.NDArray[np.int_]) -> int:
 
 
 def align(ref: Audio, user: Audio, cfg: AlignConfig) -> Alignment:
-    """原曲 ref と利用者録音 user の時刻対応を DTW で求める。
+    """原曲 ref と利用者録音 user の時刻対応を DTW で求める。"""
+    return align_chroma(_chroma(ref, cfg), _chroma(user, cfg), ref.sr, user.sr, cfg)
+
+
+def align_to_reference(
+    ref_chroma: npt.NDArray[np.float64], user: Audio, cfg: AlignConfig
+) -> Alignment:
+    """登録時に保存した原曲クロマと利用者録音を時刻対応づける（analyze --song 用）。
+
+    analyze 時は原曲音声を持たず、基準データの事前計算クロマ（chroma.npy）だけを使う。
+    クロマは登録時に同じ `[align].hop` で作られているので、sr は利用者側に合わせる。
+    """
+    return align_chroma(
+        np.asarray(ref_chroma, dtype=np.float64), _chroma(user, cfg), user.sr, user.sr, cfg
+    )
+
+
+def align_chroma(
+    x: npt.NDArray[np.float64],
+    y: npt.NDArray[np.float64],
+    ref_sr: int,
+    user_sr: int,
+    cfg: AlignConfig,
+) -> Alignment:
+    """クロマ特徴どうしを DTW で対応づける。
 
     クロマのコスト行列を自前で作って NaN（無音フレーム同士の cosine）を最大コストに
     置換してから DTW にかける。無音は「対応なし」として高コストに倒れる。
     """
-    x = _chroma(ref, cfg)  # (12, N_ref)
-    y = _chroma(user, cfg)  # (12, N_user)
-
     # cosine は零ベクトル（無音フレーム）で NaN になるため、最大コスト 1.0 に置換する。
     cost = cdist(x.T, y.T, metric=cfg.metric)
     cost = np.nan_to_num(cost, nan=1.0)
@@ -67,8 +88,8 @@ def align(ref: Audio, user: Audio, cfg: AlignConfig) -> Alignment:
     ref_frames = wp_asc[:, 0]
     user_frames = wp_asc[:, 1]
 
-    warp_ref_s = librosa.frames_to_time(ref_frames, sr=ref.sr, hop_length=cfg.hop)
-    warp_user_s = librosa.frames_to_time(user_frames, sr=user.sr, hop_length=cfg.hop)
+    warp_ref_s = librosa.frames_to_time(ref_frames, sr=ref_sr, hop_length=cfg.hop)
+    warp_user_s = librosa.frames_to_time(user_frames, sr=user_sr, hop_length=cfg.hop)
 
     cost_normalized = float(acc[-1, -1] / len(wp_asc))
     stall = max(_max_stall_run(ref_frames), _max_stall_run(user_frames))
