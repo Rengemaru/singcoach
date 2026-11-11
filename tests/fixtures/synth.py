@@ -1,7 +1,7 @@
 """合成音フィクスチャ（テスト仕様書 §2）。
 
 正解が既知の音を作って計測ロジックを検証する。すべてシードを固定する（NFR-02）。
-フェーズ1で必要な関数のみ実装する。
+フェーズ3では基準あり評価のための素材（原曲／歌唱ペア・尺違い・オクターブ下）を追加。
 """
 
 from __future__ import annotations
@@ -176,6 +176,50 @@ def scooped(
     if settle > 0:
         curve[:settle] += np.linspace(attack_cents / 100.0, 0.0, settle)
     return tone(curve, seed=seed)
+
+
+def reference_pair(
+    notes: list[int],
+    dur: float = 0.6,
+    gap: float = 0.2,
+    seed: int = 0,
+) -> tuple[Signal, Signal]:
+    """同じ音符列に対応する「原曲／歌唱」の素材ペアを返す（基準あり評価のテスト用）。
+
+    既定では原曲と歌唱は同一（差分は `shift_cents` / `delay_onsets` / `octave_down` /
+    `insert_interlude` を歌唱側に適用して与える）。音符 i の発音時刻は
+    `i * (dur + gap)` 秒で決まるので、テスト側で正解の onset を計算できる。
+    """
+    ref = steps(notes, dur=dur, gap=gap, seed=seed)
+    take = steps(notes, dur=dur, gap=gap, seed=seed)
+    return ref, take
+
+
+def shift_cents(take: Signal, cents: float) -> Signal:
+    """歌唱全体に一定のセント差を与える（尺は保つ）。
+
+    位相ボコーダでピッチだけを動かす。マイナスで低く、プラスで高くなる。
+    """
+    shifted = librosa.effects.pitch_shift(take.astype(np.float64), sr=SR, n_steps=cents / 100.0)
+    return shifted.astype(np.float32)
+
+
+def octave_down(take: Signal) -> Signal:
+    """歌唱を 1 オクターブ下げる（オクターブ補正テスト用）。"""
+    return shift_cents(take, -1200.0)
+
+
+def delay_onsets(take: Signal, ms: float) -> Signal:
+    """発音を一定 ms 遅らせる（先頭に無音を足す。リズムずれテスト用）。"""
+    pad = np.zeros(int(ms / 1000.0 * SR), dtype=np.float32)
+    return np.concatenate([pad, take])
+
+
+def insert_interlude(take: Signal, at_s: float, sec: float) -> Signal:
+    """時刻 at_s に sec 秒の間奏（無音）を挿入して尺を変える（時間合わせテスト用）。"""
+    idx = int(at_s * SR)
+    interlude = np.zeros(int(sec * SR), dtype=np.float32)
+    return np.concatenate([take[:idx], interlude, take[idx:]])
 
 
 def with_accompaniment(voice: Signal, level_db: float, seed: int = 0) -> Signal:
