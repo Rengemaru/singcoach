@@ -19,3 +19,7 @@ class SchemaValidationError(SingcoachError):
 
 class LLMUnavailableError(SingcoachError):
     """LLM API の呼び出しに失敗した（フェーズ2以降）。"""
+
+
+class SeparationError(SingcoachError):
+    """音源分離に失敗した（demucs 未導入・モデル読み込み失敗など）。"""
