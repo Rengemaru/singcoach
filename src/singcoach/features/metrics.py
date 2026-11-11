@@ -16,6 +16,24 @@ from singcoach.config import PitchConfig, ReferenceFreeConfig
 from singcoach.types import Audio
 
 
+def onset_times(audio: Audio, frame_length: int, floor_ratio: float, hop: int) -> tuple[float, ...]:
+    """短窓 RMS の立ち上がりで発音 onset（秒）を検出する。
+
+    pyin の分析窓（約93ms）は先頭の短い無音を埋め、ピッチ由来の onset をずらすため、
+    リズム評価では途切れ検出と同じ短窓 RMS のエネルギー立ち上がりを onset とする。
+    基準側・利用者側を同じ関数で揃えることで方式差のバイアスを無くす。
+    """
+    rms = librosa.feature.rms(y=audio.samples, frame_length=frame_length, hop_length=hop)[0]
+    times = librosa.times_like(rms, sr=audio.sr, hop_length=hop)
+    peak = float(rms.max()) if rms.size else 0.0
+    above = rms >= floor_ratio * peak
+    onsets: list[float] = []
+    for i in range(len(above)):
+        if above[i] and (i == 0 or not above[i - 1]):
+            onsets.append(float(times[i]))
+    return tuple(onsets)
+
+
 @dataclass(frozen=True)
 class Vibrato:
     rate_hz: float
@@ -24,9 +42,9 @@ class Vibrato:
 
 @dataclass(frozen=True)
 class NoteMetrics:
-    attack_cents: float          # 入り直後のずれ（マイナス=低く入った）
-    settle_ms: float | None      # 安定部の ±tol に入るまでの時間
-    stability_std_cents: float   # 安定部の標準偏差（セント）
+    attack_cents: float  # 入り直後のずれ（マイナス=低く入った）
+    settle_ms: float | None  # 安定部の ±tol に入るまでの時間
+    stability_std_cents: float  # 安定部の標準偏差（セント）
 
 
 def note_metrics(
