@@ -1,0 +1,331 @@
+{
+  "date": "2026-11-12",
+  "index": "OpenAlex",
+  "new_candidates": 776,
+  "queries": [
+    {
+      "topic": "歌唱評価",
+      "query": "automatic singing assessment",
+      "fetched": 100,
+      "previous": 13,
+      "duplicate": 0,
+      "excluded": 35,
+      "added": 52,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "歌唱評価",
+      "query": "karaoke singing scoring",
+      "fetched": 100,
+      "previous": 14,
+      "duplicate": 0,
+      "excluded": 47,
+      "added": 39,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "歌唱評価",
+      "query": "singing quality evaluation",
+      "fetched": 100,
+      "previous": 4,
+      "duplicate": 9,
+      "excluded": 11,
+      "added": 76,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "歌唱評価",
+      "query": "sung pitch accuracy intonation",
+      "fetched": 100,
+      "previous": 4,
+      "duplicate": 1,
+      "excluded": 62,
+      "added": 33,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "歌唱評価",
+      "query": "カラオケ 歌唱 採点",
+      "fetched": 100,
+      "previous": 0,
+      "duplicate": 2,
+      "excluded": 91,
+      "added": 7,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "音高と音符",
+      "query": "singing voice fundamental frequency estimation",
+      "fetched": 100,
+      "previous": 9,
+      "duplicate": 3,
+      "excluded": 34,
+      "added": 54,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "音高と音符",
+      "query": "singing melody extraction",
+      "fetched": 100,
+      "previous": 23,
+      "duplicate": 6,
+      "excluded": 13,
+      "added": 58,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "音高と音符",
+      "query": "singing voice note transcription onset",
+      "fetched": 100,
+      "previous": 7,
+      "duplicate": 17,
+      "excluded": 39,
+      "added": 37,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "音高と音符",
+      "query": "vocal pitch tracking octave errors",
+      "fetched": 100,
+      "previous": 4,
+      "duplicate": 3,
+      "excluded": 66,
+      "added": 27,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "原曲との対応",
+      "query": "singing audio score alignment dynamic time warping",
+      "fetched": 100,
+      "previous": 6,
+      "duplicate": 7,
+      "excluded": 70,
+      "added": 17,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "原曲との対応",
+      "query": "karaoke singing synchronization reference melody",
+      "fetched": 100,
+      "previous": 6,
+      "duplicate": 7,
+      "excluded": 81,
+      "added": 6,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "原曲との対応",
+      "query": "sung performance note alignment",
+      "fetched": 100,
+      "previous": 1,
+      "duplicate": 2,
+      "excluded": 90,
+      "added": 7,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "原曲との対応",
+      "query": "music audio synchronization chroma dynamic time warping",
+      "fetched": 100,
+      "previous": 3,
+      "duplicate": 3,
+      "excluded": 94,
+      "added": 0,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "歌声分離",
+      "query": "singing voice separation accompaniment",
+      "fetched": 100,
+      "previous": 22,
+      "duplicate": 15,
+      "excluded": 2,
+      "added": 61,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "歌声分離",
+      "query": "vocal source separation singing pitch",
+      "fetched": 100,
+      "previous": 14,
+      "duplicate": 18,
+      "excluded": 42,
+      "added": 26,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "歌声分離",
+      "query": "karaoke vocal isolation music separation",
+      "fetched": 100,
+      "previous": 7,
+      "duplicate": 8,
+      "excluded": 70,
+      "added": 15,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "換声・音域・表現",
+      "query": "singing voice register transitions passaggio",
+      "fetched": 100,
+      "previous": 11,
+      "duplicate": 2,
+      "excluded": 58,
+      "added": 29,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "換声・音域・表現",
+      "query": "singing voice range profile phonation",
+      "fetched": 100,
+      "previous": 6,
+      "duplicate": 1,
+      "excluded": 63,
+      "added": 30,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "換声・音域・表現",
+      "query": "singing vibrato acoustic analysis",
+      "fetched": 100,
+      "previous": 2,
+      "duplicate": 6,
+      "excluded": 33,
+      "added": 59,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "換声・音域・表現",
+      "query": "singing vocal dynamics expression",
+      "fetched": 0,
+      "previous": 0,
+      "duplicate": 0,
+      "excluded": 0,
+      "added": 0,
+      "errors": [
+        "HTTP Error 503: Service Unavailable"
+      ]
+    },
+    {
+      "topic": "練習フィードバック",
+      "query": "singing pitch visual feedback vocal training",
+      "fetched": 100,
+      "previous": 21,
+      "duplicate": 13,
+      "excluded": 29,
+      "added": 37,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "練習フィードバック",
+      "query": "singing pedagogy technology feedback intonation",
+      "fetched": 100,
+      "previous": 8,
+      "duplicate": 7,
+      "excluded": 37,
+      "added": 48,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "練習フィードバック",
+      "query": "singing practice computer assisted coaching",
+      "fetched": 0,
+      "previous": 0,
+      "duplicate": 0,
+      "excluded": 0,
+      "added": 0,
+      "errors": [
+        "HTTP Error 503: Service Unavailable"
+      ]
+    },
+    {
+      "topic": "練習フィードバック",
+      "query": "歌唱 音程 練習 フィードバック",
+      "fetched": 100,
+      "previous": 0,
+      "duplicate": 2,
+      "excluded": 88,
+      "added": 10,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "データセット",
+      "query": "singing voice dataset pitch notes annotations",
+      "fetched": 100,
+      "previous": 7,
+      "duplicate": 26,
+      "excluded": 34,
+      "added": 33,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    },
+    {
+      "topic": "データセット",
+      "query": "karaoke singing quality dataset human ratings",
+      "fetched": 0,
+      "previous": 0,
+      "duplicate": 0,
+      "excluded": 0,
+      "added": 0,
+      "errors": [
+        "HTTP Error 503: Service Unavailable"
+      ]
+    },
+    {
+      "topic": "データセット",
+      "query": "singing voice f0 annotated corpus",
+      "fetched": 100,
+      "previous": 7,
+      "duplicate": 34,
+      "excluded": 44,
+      "added": 15,
+      "errors": [
+        "HTTP Error 401: Unauthorized"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,800 @@
+# singcoach 追加文献候補
+
+前回の一覧との重複を除いた、OpenAlex の自動選別結果。題名と利用できる抄録に含まれる語で、歌唱との関連とテーマへの関連を確認した。個別の人手審査、本文確認、改題した版の照合は未実施。
+
+## 歌唱評価（207件）
+
+- [Music Learning: Automatic Music Composition and Singing Voice Assessment](<https://doi.org/10.1007/978-3-662-55004-5_42>) — 2018 · Lorenzo J. Tardón, Isabel Barbancho ほか · book-chapter · 題名のみ
+- [Automatic Assessment of Singing Voice Pronunciation: A Case Study with Jingju Music](<https://doi.org/10.5281/zenodo.1490343>) — 2018 · Rong Gong · dissertation · 抄録あり
+- [Expert System for Automatic Classification and Quality Assessment of Singing Voices](<https://openalex.org/W1569409319>) — 2006 · Paweł Żwan · article · 題名のみ
+- [Training Better Embedding With Perturbed Data Augmentation for Automatic Singing Quality Assessment](<https://doi.org/10.1109/icassp49660.2025.10888711>) — 2025 · Po‐Wei Chen, Von‐Wun Soo · conference-paper · 抄録あり
+- [Automatic Assessment of Acoustic Parameters of the Singing Voice: Application to Professional Western Operatic and Jazz Singers](<https://doi.org/10.1016/j.jvoice.2014.09.014>) — 2015 · Claudia Manfredi, Davide Barbagallo ほか · article · 題名のみ
+- [Automatic Detection of Mispronounced Lyrics in Singing](<https://doi.org/10.1109/icmlc48188.2019.8949315>) — 2019 · Wei-Ho Tsai, Van-Thuan Tran ほか · conference-paper · 抄録あり
+- [Attributes of audio feature contours for automatic singing evaluation](<https://doi.org/10.1109/tsp.2013.6613986>) — 2013 · Tomasz Mąka · conference-paper · 抄録あり
+- [Fundamental frequency alignment vs. note-based melodic similarity for singing voice assessment](<https://doi.org/10.1109/icassp.2013.6637747>) — 2013 · Emilio Molina, Isabel Barbancho ほか · conference-paper · 抄録あり
+- [Singing and social inclusion](<https://doi.org/10.3389/fpsyg.2014.00803>) — 2014 · Graham Frederick Welch, Evangelos Himonides ほか · article · 抄録あり
+- [Evaluation Framework For Automatic Singing Transcription.](<https://doi.org/10.5281/zenodo.1417728>) — 2014 · Emilio Molina, Ana Maria Barbancho ほか · conference-paper · 抄録あり
+- [Automatic singing quality recognition employing artificial neural networks](<https://openalex.org/W1898026782>) — 2008 · Paweł Żwan · article · 抄録あり
+- [Automatic singing evaluating system based on acoustic features and rhythm](<https://doi.org/10.1109/icot.2014.6956625>) — 2014 · Chang-Hung Lin, Yuan-Shan Lee ほか · conference-paper · 抄録あり
+- [Tool for a real-time automatic assessment of vocal proficiency](<https://doi.org/10.1386/jmte_00034_1>) — 2021 · Eitan Ornoy, Shai Cohen · article · 抄録あり
+- [SingMOS-Pro: An Comprehensive Benchmark For Singing Quality Assessment](<https://doi.org/10.1109/icassp55912.2026.11460899>) — 2026 · Yuxun Tang, Lan Liu ほか · conference-paper · 抄録あり
+- [AnchorAlign++: A Count-Aware and Anchor-Driven Neural Framework for Joint Lyric–Note Transcription and Robust Singing Assessment](<https://doi.org/10.1109/ijcnn69854.2026.11729274>) — 2026 · Hu Wei, Hongfeng Gao · conference-paper · 抄録あり
+- [A Lightweight Interpretable Framework for Multidimensional Mandarin Singing Assessment and Diagnostic Practice Recommendation](<https://doi.org/10.1145/3845354.3845434>) — 2026 · 学海, Wenjun Li ほか · conference-paper · 抄録あり
+- [An HMM-based automatic singing transcription platform for a sight-singing tutor](<https://openalex.org/W122419138>) — 2008 · Willie Krige · dissertation · 抄録あり
+- [Assessment and classification of singing quality based on audio-visual features](<https://doi.org/10.1109/vcip.2017.8305078>) — 2017 · Mangona Bokshi, Fei Tao ほか · conference-paper · 抄録あり
+- [Listening Like a Judge: A Music-Aware Framework for Automatic Singing Performance Evaluation](<https://doi.org/10.21437/interspeech.2026-912>) — 2026 · Neelam Saini, S. K. Ghosh · conference-paper · 抄録あり
+- [Automatic Singing Performance Evaluation for Untrained Singers](<https://doi.org/10.1587/transinf.e92.d.1596>) — 2009 · Chuan Cao, Ming Li ほか · article · 抄録あり
+- [Rhythm in disguise: why singing may not hold the key to recovery from aphasia](<https://doi.org/10.1093/brain/awr240>) — 2011 · Benjamin Stahl, Sonja A. Kotz ほか · article · 抄録あり
+- [Listening Like a Judge: A Music-Aware Framework for Automatic Singing Performance Evaluation | Poster](<https://doi.org/10.5281/zenodo.23196409>) — 2026 · Neelam Saini, Sourav Kumar Ghosh · article · 抄録あり
+- [The application of voice singing timbre assessment criteria in objective evaluation software algorithms](<https://doi.org/10.70517/ijhsa464672>) — 2025 · 著者不明 · article · 抄録あり
+- [Research on the Construction of an Automatic Scoring Model for College Students' Singing Based on Convolutional Recurrent Neural Networks](<https://doi.org/10.1145/3766557.3766598>) — 2025 · Chengcheng Qi · conference-paper · 抄録あり
+- [Automatic Characterization of Flamenco Singing by Analyzing Audio Recordings](<https://doi.org/10.5281/zenodo.3754293>) — 2013 · Nadine Kroher · dissertation · 抄録あり
+- [Automatic Classification of Strain in the Singing Voice Using Machine Learning](<https://doi.org/10.1016/j.jvoice.2025.03.040>) — 2025 · Yuanyuan Liu, Mittapalle Kiran Reddy ほか · article · 抄録あり
+- [Moving to the Beat and Singing are Linked in Humans](<https://doi.org/10.3389/fnhum.2015.00663>) — 2015 · Simone Dalla Bella, Magdalena Berkowska ほか · article · 抄録あり
+- [Singing as a Therapeutic Technique to Improve Gait for People with Parkinson Disease](<https://doi.org/10.7936/8qzt-nf80>) — 2018 · Elinor C. Harrison · article · 抄録あり
+- [Workshop on Pitch Analysis for Singing](<https://openalex.org/W2228456050>) — 2014 · Pauline Larrouy-Maestri · conference-paper · 抄録あり
+- [An intelligent vocal singing quality assessment model based on adaptive convolution and temporal graph modeling](<https://doi.org/10.7717/peerj-cs.4090>) — 2026 · Li Sun, Adeel Ashraf Cheema · article · 抄録あり
+- [Multisensory integration of musical emotion perception in singing](<https://doi.org/10.1007/s00426-021-01637-9>) — 2022 · Elke B. Lange, Jens Fünderich ほか · article · 抄録あり
+- [Experience-Dependent Modulation of Feedback Integration during Singing: Role of the Right Anterior Insula](<https://doi.org/10.1523/jneurosci.4418-12.2013>) — 2013 · Boris Kleber, Anthony G. Zeitouni ほか · article · 抄録あり
+- [Singing to infants matters: Early singing interactions affect musical preferences and facilitate vocabulary building](<https://doi.org/10.1017/s0305000921000167>) — 2021 · Fabia Franco, Chiara Suttora ほか · article · 抄録あり
+- [LMM-Net: A Label-Masked Multi-Task Network with temporal-contour fusion for singing voice quality assessment](<https://doi.org/10.47679/ijasca.v5i2.268>) — 2026 · Long Gao · article · 抄録あり
+- [From classic to rap: Airborne transmission of different singing styles, with respect to risk assessment of a SARS-CoV-2 infection](<https://doi.org/10.1101/2021.03.25.21253694>) — 2021 · Bernhard Richter, Anna Veronika Hipp ほか · preprint · 抄録あり
+- [Singing-Tacotron](<https://doi.org/10.1145/3552466.3556534>) — 2022 · Tao Wang, Ruibo Fu ほか · conference-paper · 抄録あり
+- [Reliability Assessment of Singing Voice F0-Estimates Using Multiple Algorithms](<https://doi.org/10.1109/icassp39728.2021.9413372>) — 2021 · Sebastian Rosenzweig, Frank Scherbaum ほか · conference-paper · 抄録あり
+- [Automatic Prediction of Vocal Strain Scores in Singing Voice Using Audio and Electroglottographic Modalities](<https://doi.org/10.1044/2026_jslhr-25-01016>) — 2026 · Yuanyuan Liu, Okko Johannes Räsänen ほか · article · 抄録あり
+- [The significance of solo singing on the wellbeing of Finnish singing majors](<https://openalex.org/W2943729230>) — 2018 · Ong Tan, Kendrich Graemer · dissertation · 抄録あり
+- [Automatic SATB Singing Voice Classification Using Statistical Pseudo-Labelling and CNN-LSTM](<https://openalex.org/W7224981565>) — 2026 · Suwarno Suwarno, Leon Agustian Salim ほか · article · 抄録あり
+- [Evaluation of Singing Synthesis: Methodology and Case Study with Concatenative and Performative Systems](<https://doi.org/10.21437/interspeech.2016-1248>) — 2016 · Lionel Feugère, Christophe R. d’Alessandro ほか · conference-paper · 抄録あり
+- [Pitch-and-Spectrum-Aware Singing Quality Assessment with Bias Correction and Model Fusion](<https://doi.org/10.1109/slt61566.2024.10832260>) — 2024 · Yu-Fei Shi, Yang Ai ほか · conference-paper · 抄録あり
+- [Levels and indicators for assessment of singing voice of 6–8 year-old children](<https://doi.org/10.15823/p.2019.133.8>) — 2019 · Jeļena Davidova, Gaļina Zavadska ほか · article · 抄録あり
+- [FEATURES AND NUMBER OF GAUSSIAN MIXTURES SELECTION FOR SINGING VOICE CLASSIFICATION IN COMMERCIAL MUSIC PRODUCTION](<https://openalex.org/W4293273950>) — 2012 · Faiz Maazouzi, Bahi Halima · article · 抄録あり
+- [SD4GL: A Sight-Singing Practice Score Dataset for Score Generation with LLMS](<https://doi.org/10.1109/cste69562.2026.11649591>) — 2026 · Yiwen Chen, Donglin Wu ほか · conference-paper · 抄録あり
+- [Sounds of creativity: musical, creative, and language factors associated with singing and creative singing](<https://doi.org/10.1007/s00426-026-02346-x>) — 2026 · Christine Groß, Markus Christiner · article · 抄録あり
+- [Developmental Links Between Speech Perception in Noise, Singing, and Cortical Processing of Music in Children with Cochlear Implants](<https://doi.org/10.1525/mp.2018.36.2.156>) — 2018 · Ritva Torppa, Andrew Faulkner ほか · article · 抄録あり
+- [DIGITAL TOOLS IN THE STUDY OF ORTHOEPIC ASPECTS OF SINGING](<https://doi.org/10.31318/2522-4190.2025.143.342820>) — 2025 · Dmytro Kyrychek · article · 抄録あり
+- [Singing emotionally: a study of pre-production, production, and post-production facial expressions](<https://doi.org/10.3389/fpsyg.2014.00262>) — 2014 · Lena R. Quinto, William Forde Thompson ほか · article · 抄録あり
+- [Analysis Of Intonation Trajectories In Solo Singing.](<https://doi.org/10.5281/zenodo.1417168>) — 2015 · Jiajie Dai, Matthias Mauch ほか · conference-paper · 抄録あり
+- [Perceived vibrato and the singing power ratio explain overall evaluations in opera singing](<https://doi.org/10.3389/fpsyg.2025.1568982>) — 2025 · Haruka Kondo, Sotaro Kondoh ほか · article · 抄録あり
+- [MIT: A Way from Singing to Speaking in Patients with Non-Fluent Aphasia](<https://doi.org/10.19080/gjo.2018.17.555962>) — 2018 · Govathi Nikhila K · article · 抄録あり
+- [An automated singing evaluation method for Karaoke systems](<https://doi.org/10.1109/icassp.2011.5946974>) — 2011 · Wei-Ho Tsai, Hsin-Chieh Lee · conference-paper · 抄録あり
+- [Karaoke Around the World: Global Technology, Local Singing](<https://doi.org/10.1353/tech.1999.0132>) — 1999 · Edward Jay Pershey · article · 抄録あり
+- [Automatic Evaluation of Karaoke Singing Based on Pitch, Volume, and Rhythm Features](<https://doi.org/10.1109/tasl.2011.2174224>) — 2011 · Wei-Ho Tsai, Hsin-Chieh Lee · article · 抄録あり
+- [A KARAOKE System Singing Evaluation Method that More Closely Matches Human Evaluation](<https://doi.org/10.1541/ieejeiss.130.1042>) — 2010 · Hideyo Takeuchi, Masahiro Hoguro ほか · article · 抄録あり
+- [Karaoke callout](<https://doi.org/10.1145/1178723.1178743>) — 2006 · David A. Shamma, Bryan Pardo · conference-paper · 抄録あり
+- [Deep Autotuner: A Data-Driven Approach to Natural-Sounding Pitch Correction for Singing Voice in Karaoke Performances](<https://doi.org/10.48550/arxiv.1902.00956>) — 2019 · Sanna Wager, George Tzanetakis ほか · preprint · 抄録あり
+- [Development of Scoring Algorithm for Karaoke Computer Games](<https://openalex.org/W2139983606>) — 2012 · Dongping Qiu · dissertation · 抄録あり
+- [PERFORMANCE ANALYSIS AND SCORING OF THE SINGING VOICE](<https://openalex.org/W1533558875>) — 2009 · Óscar Mayor, Jordi Bonada ほか · article · 抄録あり
+- [KaraTuner: Towards End-to-End Natural Pitch Correction for Singing Voice in Karaoke](<https://doi.org/10.21437/interspeech.2022-939>) — 2022 · Xiaobin Zhuang, Huiran Yu ほか · conference-paper · 抄録あり
+- [Music Therapy Using Singing Training Improves Psychomotor Speed in Patients with Alzheimer's Disease: A Neuropsychological and fMRI Study](<https://doi.org/10.1159/000436960>) — 2015 · Masayuki Satoh, Toru Yuba ほか · article · 抄録あり
+- [An automatic singing skill evaluation method for unknown melodies using pitch interval accuracy and vibrato features](<https://doi.org/10.21437/interspeech.2006-474>) — 2006 · Tomoyasu Nakano, Masataka Goto ほか · conference-paper · 抄録あり
+- [Design and implementation of karaoke system based on Android platform](<https://doi.org/10.1109/compcomm.2017.8322989>) — 2017 · Juanjuan Cai, Yujie Tian ほか · conference-paper · 抄録あり
+- [A fundamental frequency tracking and note segmentation algorithm tailored for Karaoke autoscoring](<https://doi.org/10.1109/cisp.2010.5646692>) — 2010 · Di-Xi Li, Shiwei Tang ほか · conference-paper · 抄録あり
+- [The Impact of National Karaoke Software on the Academic Performance of Students Majoring in Popular Vocal Singing](<https://openalex.org/W7219475337>) — 2026 · Jingjia Tang · article · 抄録あり
+- [MYMELODY: AN AI-ENHANCED UNITY APPLICATION FOR VOCAL RANGE IDENTIFICATION, REAL-TIME NOTE TRACKING AND PERFORMANCE SCORING IN ACCESSIBLE SINGING EDUCATION](<https://doi.org/10.5121/csit.2026.160105>) — 2026 · Lily Chen, Moddwyn Andaya · conference-paper · 抄録あり
+- [Analyzing singing voice expressivity: Focus on singing voice musical dynamics](<https://openalex.org/W7110533389>) — 2025 · Narang, Jyoti · dissertation · 抄録あり
+- [Score and Lyrics-Free Singing Voice Generation](<https://doi.org/10.48550/arxiv.1912.11747>) — 2019 · Jen-Yu Liu, Chen, Yu-Hua ほか · preprint · 抄録あり
+- [Enhancing Singing Performances: Novel Method for Automatic Vocal Pitch Correction](<https://doi.org/10.1109/icosec58147.2023.10276251>) — 2023 · R Shashidhar, Aishwarya D S ほか · conference-paper · 抄録あり
+- [Singing video games may help improve pitch-matching accuracy](<https://doi.org/10.1080/14613808.2014.969218>) — 2014 · Andrew S. Paney · article · 抄録あり
+- [Analysis of English Pronunciation of Singing Voices Sung by Japanese Speakers](<https://doi.org/10.1109/iih-msp.2014.143>) — 2014 · Kazumichi Yoshida, Takashi Nose ほか · conference-paper · 抄録あり
+- [THE POTENTIALS OF UTILIZING KARAOKE ACTIVITIES TO ENHANCE STUDENTS' ENGLISH PRONUNCIATION](<https://doi.org/10.59266/houjs.2024.358>) — 2024 · Nguyen Thi Nam Pham Thi Duong · article · 抄録あり
+- [ANALYZING THE CUSTOMER PREFERENCES ON KARAOKE SERVICE IN MANADO (STUDY AT INUL VIZTA KTV AND DIVA KARAOKE)](<https://doi.org/10.35794/emba.4.1.2016.11561>) — 2016 · Monica Lembong · article · 抄録あり
+- [Utilizing a Karaoke App in Learning English Pronunciation: A Case Study of EFL College Students](<https://doi.org/10.47709/ijeal.v2i1.1432>) — 2022 · Hanna Maria Panggabean, Lika Silvia Batubara · article · 抄録あり
+- [Evaluation of singing voice by amateur singers from various aspects](<https://doi.org/10.1121/1.4969633>) — 2016 · Akinori Ito · conference-abstract · 抄録あり
+- [Karaoke as a Strategy to Improve English Learning Among High School Students](<https://doi.org/10.23857/dc.v12i4.5090>) — 2026 · Ramiro Gonzalo Benavides Guachichullca · article · 抄録あり
+- [Spotting Parodies: Detecting Alignment Collapse Between Lyrics and Singing Voice](<https://doi.org/10.23919/eusipco58844.2023.10290010>) — 2023 · Tomoki Ariga, Yosuke Higuchi ほか · conference-paper · 抄録あり
+- [The effects of using karaoke videotape of nursing care for cardiovascular disease patients on knowledge of nursing students, Faculty of Nursing, Prince of Songkla University,](<https://openalex.org/W1579602712>) — 2007 · Kantaporn Yodchai, Areewan Oumtanee ほか · article · 抄録あり
+- [Effectiveness of a Karaoke-Based Digital Therapeutic in Mild Cognitive Impairment: A Randomized, 12-Week Pilot Trial](<https://doi.org/10.30773/pi.2025.0367>) — 2025 · Sunghwan Kim, Sheng‐Min Wang ほか · article · 抄録あり
+- [Avatar Fusion Karaoke: Research and development on multi-user music play VR experience in the metaverse](<https://doi.org/10.1109/metacom57706.2023.00058>) — 2023 · Alexandre Berthault, Takuma Kato ほか · conference-paper · 抄録あり
+- [Note-Level Singing Melody Transcription for Time-Aligned Musical Score Generation](<https://doi.org/10.1109/taslpro.2025.3544064>) — 2025 · Leekyung Kim, Sungwook Jeon ほか · article · 抄録あり
+- [Baseline assessment of singing in English schools](<https://openalex.org/W1634151270>) — 2013 · Graham Frederick Welch, Julia Elsley · conference-paper · 抄録あり
+- [KaraSinger: Score-Free Singing Voice Synthesis with VQ-VAE using Mel-spectrograms](<https://doi.org/10.48550/arxiv.2110.04005>) — 2021 · Chien-Feng Liao, Jen-Yu Liu ほか · preprint · 抄録あり
+- [Mandarin Singing Voice Synthesis Based on Harmonic Plus Noise Model and Singing Expression Analysis](<https://doi.org/10.48550/arxiv.1502.04300>) — 2015 · Ju-Chiang Wang, Hung‐Yan Gu ほか · preprint · 抄録あり
+- [Singing for Lung Health—a systematic review of the literature and consensus statement](<https://doi.org/10.1038/npjpcrm.2016.80>) — 2016 · Adam P Lewis, Phoene Cave ほか · review · 抄録あり
+- [Prosodic modeling of nagauta singing and its evaluation](<https://doi.org/10.21437/speechprosody.2004-112>) — 2004 · Nobuaki Minematsu, Bungo Matsuoka ほか · conference-paper · 抄録あり
+- [Singing Voice Recognition for Music Information Retrieval](<https://openalex.org/W575757898>) — 2012 · Annamaria Mesaros · dissertation · 抄録あり
+- [A Pitch Extraction Method with High Frequency Resolution for Singing Evaluation](<https://doi.org/10.1541/ieejeiss.129.1889>) — 2009 · Hideyo Takeuchi, Masahiro Hoguro ほか · article · 抄録あり
+- [Dual Task Monophonic Singing Transcription](<https://doi.org/10.17743/jaes.2022.0040>) — 2022 · Markus Schwabe, Sebastian Murgul ほか · article · 抄録あり
+- [Libraskê: Development of a Karaoke-Inspired Serious Game to Support Engagement and Dissemination of Brazilian Sign Language](<https://doi.org/10.5753/sbgames.2025.9667>) — 2025 · Manuella Aschoff Cavalcanti Brandão Lima, Tiago Maritan Ugulino de Araújo ほか · conference-paper · 抄録あり
+- [Spectral Features and Pitch Histogram for Automatic Singing Quality Evaluation with CRNN](<https://openalex.org/W3131347419>) — 2020 · Lin Huang, Chitralekha Gupta ほか · conference-paper · 抄録あり
+- [Singing power ratio: Quantitative evaluation of singing voice quality](<https://doi.org/10.1016/s0892-1997(96)80003-8>) — 1996 · Koichi Omori, Ashutosh Kacker ほか · article · 題名のみ
+- [Perceptual evaluation of singing quality](<https://doi.org/10.1109/apsipa.2017.8282110>) — 2017 · Chitralekha Gupta, Haizhou Li ほか · conference-paper · 抄録あり
+- [Automatic Evaluation of Singing Quality without a Reference](<https://doi.org/10.23919/apsipa.2018.8659545>) — 2018 · Chitralekha Gupta, Haizhou Li ほか · conference-paper · 抄録あり
+- [Evaluating the Influence of Warmup on Singing Voice Quality Using Acoustic Measures](<https://doi.org/10.1016/j.jvoice.2004.02.008>) — 2004 · Ofer Amir, Noam Amir ほか · article · 題名のみ
+- [Assessing vowel quality for singing evaluation](<https://doi.org/10.1109/ncc.2012.6176860>) — 2012 · Mayank Vibhuti Jha, Preeti Rao · conference-paper · 抄録あり
+- [Automatic Leaderboard: Evaluation of Singing Quality Without a Standard Reference](<https://doi.org/10.1109/taslp.2019.2947737>) — 2019 · Chitralekha Gupta, Haizhou Li ほか · article · 抄録あり
+- [Does a ‘Singing Together Group’ improve the quality of life of people with a dementia and their carers? A pilot evaluation study](<https://doi.org/10.1177/1471301211422761>) — 2011 · Paul M. Camic, Caroline M. Williams ほか · article · 抄録あり
+- [Computer assessment of tremolo feature in the context of evaluation of singing quality](<https://doi.org/10.1109/spa.2015.7365152>) — 2015 · Edward Półrolniczak, Michał Kramarczyk · conference-paper · 抄録あり
+- [Quality evaluation standard research of vowel singing in vocal music](<https://doi.org/10.1109/iccasm.2010.5620041>) — 2010 · Fu Qi, Tigang Jiang · conference-paper · 抄録あり
+- [Singing-Voice Quality Evaluation: Supplementary Materials](<https://doi.org/10.5281/zenodo.23603863>) — 2026 · Long Gao · dataset · 題名のみ
+- [Evaluation method of singing pronunciation quality based on artificial intelligence technology](<https://doi.org/10.1016/j.procs.2023.11.060>) — 2023 · Hanzhang Tang · conference-paper · 抄録あり
+- [Construction of Evaluation Model for Singing Pronunciation Quality Based on Artificial Intelligence Algorithms](<https://doi.org/10.1007/978-3-031-38651-0_21>) — 2023 · Yaping Tang, Yunfei Gao ほか · conference-paper · 題名のみ
+- [Evaluation Singing Art Voice Quality Using Siamese Gated Recurrent Extreme Learning Networks](<https://doi.org/10.1109/icdsns65743.2025.11168495>) — 2025 · Yang Dong · conference-paper · 抄録あり
+- [Voice Quality Evaluation of Singing Art Based on 1DCNN Model](<https://doi.org/10.1155/2022/2074844>) — 2022 · Yang Liusong, Hui Du · article · 抄録あり
+- [Relating objective measurements to expert evaluation ofvoice quality in western classical singing: Critical perceptual parameters](<https://doi.org/10.1016/s0892-1997(98)80038-6>) — 1998 · Elizabeth Ekholm, Georgios C. Papagiannis ほか · article · 題名のみ
+- [Analysis of the sound attack in context of computer evaluation of the singing voice quality](<https://doi.org/10.15439/2015f240>) — 2015 · Edward Półrolniczak, Michał Kramarczyk · conference-paper · 抄録あり
+- [Siamese network contrastive learning model for the objective evaluation of singing sound quality](<https://doi.org/10.1504/ijict.2026.152862>) — 2026 · Xiaochen Liang · article · 抄録あり
+- [Evaluation of Support in Singing](<https://doi.org/10.1016/j.jvoice.2004.08.003>) — 2005 · Aatto Sonninen, Anne-Maria Laukkanen ほか · article · 題名のみ
+- [Development of predictive model of demo singers' work efficiency using adapted perceptual evaluation of singing quality framework in the music recording industry in China](<https://openalex.org/W7159548916>) — 2024 · Xuejie Huang · dissertation · 抄録あり
+- [Rethinking Voice Evaluation in Singing](<https://doi.org/10.4324/9781315085807-15>) — 2017 · António G Salgado · book-chapter · 抄録あり
+- [The physiology of singing and implications for ‘Singing for Lung Health’ as a therapy for individuals with chronic obstructive pulmonary disease](<https://doi.org/10.1136/bmjresp-2021-000996>) — 2021 · Adam P Lewis, Keir E. J. Philip ほか · review · 抄録あり
+- [Effects of singing classes on pulmonary function and quality of life of COPD patients](<https://doi.org/10.2147/copd.s4077>) — 2008 · José Antônio Baddini Martínez · article · 抄録あり
+- [The singing voice evaluation](<https://openalex.org/W2244069005>) — 2013 · Pauline Larrouy-Maestri, Dominique Morsomme · conference-paper · 抄録あり
+- [Singing and Social Identity in Young Children](<https://doi.org/10.3389/fpsyg.2022.823229>) — 2022 · Ioulia Papageorgi, Jo Saunders ほか · article · 抄録あり
+- [An Automatic Grading Method for Singing Evaluation](<https://doi.org/10.1007/978-3-642-25792-6_105>) — 2012 · Zeyu Jin, Jia Jia ほか · book-chapter · 題名のみ
+- [Singing teaching as a therapy for chronic respiratory disease - a randomised controlled trial and qualitative evaluation](<https://doi.org/10.1186/1471-2466-10-41>) — 2010 · Victoria M. Lord, Phoene Cave ほか · article · 抄録あり
+- [The Effect of Group Music Therapy on Mood, Speech, and Singing in Individuals with Parkinson's Disease -- A Feasibility Study](<https://doi.org/10.1093/jmt/49.3.278>) — 2012 · Cochavit Elefant, Felicity Anne Baker ほか · article · 抄録あり
+- [Perception, Evaluation and Communication of Singing Voices](<https://doi.org/10.1007/978-94-017-8851-9_12>) — 2014 · Helen F. Mitchell · book-chapter · 題名のみ
+- [Opencpop: A High-Quality Open Source Chinese Popular Song Corpus for Singing Voice Synthesis](<https://doi.org/10.21437/interspeech.2022-48>) — 2022 · Yu Wang, Xinsheng Wang ほか · conference-paper · 抄録あり
+- [Singing as an adjunct therapy for children and adults with cystic fibrosis](<https://doi.org/10.1002/14651858.cd008036.pub4>) — 2016 · Jung Yoon Irons, Peter Petocz ほか · review · 抄録あり
+- [Effectiveness and cost-effectiveness of community singing on mental health-related quality of life of older people: Randomised controlled trial](<https://doi.org/10.1192/bjp.bp.113.129908>) — 2015 · Simon Coulton, Stephen M. Clift ほか · article · 抄録あり
+- [Acoustic and perceptual assessment of vibrato quality of singing students](<https://doi.org/10.1016/j.bspc.2006.06.002>) — 2006 · Noam Amir, Orit Michaeli ほか · article · 題名のみ
+- [The interplay between vowels, pitch targets, and voice quality in singing](<https://doi.org/10.1121/10.0037557>) — 2025 · May Pik Yu Chan, Jianjing Kuang · conference-abstract · 抄録あり
+- [Singing for Lung Health: service evaluation of the British Lung Foundation programme](<https://doi.org/10.1177/1757913918774079>) — 2018 · Adam P Lewis, Phoene Cave ほか · article · 抄録あり
+- [A study on singing performance evaluation criteria for untrained singers](<https://doi.org/10.1109/icosp.2008.4697411>) — 2008 · Chuan Cao, Ming Li ほか · conference-paper · 抄録あり
+- [Singing for children and adults with bronchiectasis](<https://doi.org/10.1002/14651858.cd007729.pub2>) — 2010 · Jung Yoon Irons, Dianna Theadora Kenny ほか · review · 抄録あり
+- [Quality Enhancement of Overdub Singing Voice Recordings](<https://doi.org/10.5281/zenodo.5553906>) — 2021 · Benedikt Wimmer · dissertation · 抄録あり
+- [DiffSinger: Singing Voice Synthesis via Shallow Diffusion Mechanism](<https://doi.org/10.1609/aaai.v36i10.21350>) — 2022 · Jinglin Liu, Chengxi Li ほか · conference-paper · 抄録あり
+- [Dopamine neurons encode performance error in singing birds](<https://doi.org/10.1126/science.aah6837>) — 2016 · Vikram Gadagkar, Pavel A. Puzerey ほか · article · 抄録あり
+- [Evaluating the Singing Voices Objectivly Using BPNN](<https://doi.org/10.1109/icetce.2012.283>) — 2012 · Luo'e Lan, Zhong Chun-Liang ほか · conference-paper · 抄録あり
+- [The Role of Singing in Music Education](<https://openalex.org/W2804429838>) — 1993 · Marelie Schoning · dissertation · 抄録あり
+- [Descriptions and Evaluations of "Good Singing" in the Age of 'The Voice'](<https://doi.org/10.56307/vrxq8982>) — 2021 · Melissa Forbes, Amanda E. Krause ほか · article · 抄録あり
+- [Correlation of Teachers and Pupils in the Context of Singing in Primary School](<https://doi.org/10.15804/tner.2020.62.4.08>) — 2020 · Ivan Lešnik · article · 抄録あり
+- [SPED:A Sight-singing Dataset for Performance Evaluation](<https://doi.org/10.1109/icassp49660.2025.10889301>) — 2025 · Yan Zhang, Jie Luo ほか · conference-paper · 抄録あり
+- [Objective Evaluation of Artistic Voice of Singing Based on BPNN](<https://doi.org/10.1109/wgec.2009.19>) — 2009 · Xuejun Wu, Lan-e Luo ほか · conference-paper · 抄録あり
+- [Training the Vocal Expression of Emotions in Singing: Effects of Including Acoustic Research-Based Elements in the Regular Singing Training of Acting Students](<https://doi.org/10.1016/j.jvoice.2020.12.032>) — 2021 · Tua Hakanpää, Teija Waaramaa ほか · article · 抄録あり
+- [Evaluating Artistic Voice of Singing Objectivly Using BPNN](<https://doi.org/10.4028/www.scientific.net/amr.546-547.1240>) — 2012 · Xiao Wu Li, Hong Bo Ouyang · article · 抄録あり
+- [Determination of sonorous timbre in a singing quality computer assessment](<https://openalex.org/W1557619878>) — 2014 · Edward Półrolniczak · article · 抄録あり
+- [Discriminant analysis of the utterance state while singing](<https://doi.org/10.1109/isspit.2012.6621259>) — 2012 · Kentaro Hirayama, Katunobu Itou · conference-paper · 抄録あり
+- [Listener-Variance Modeling for Calibrating Synthetic Singing Quality Scores](<https://doi.org/10.66525/ijictt131>) — 2026 · Lars D. Dijkstra, Hannah Prins · article · 抄録あり
+- [Estimating articulatory gestures in singing using singing voice perception](<https://doi.org/10.1250/ast.e25.22>) — 2025 · Jun Takahashi, Itsuki Shishime ほか · article · 抄録あり
+- [SinTechSVS: A Singing Technique Controllable Singing Voice Synthesis System](<https://doi.org/10.1109/taslp.2024.3394769>) — 2024 · Junchuan Zhao, Low Qi Hong Chetwin ほか · article · 抄録あり
+- [Subjective evaluation of common singing skills using the rank ordering method](<https://openalex.org/W2133764290>) — 2006 · Tomoyasu Nakano, Masataka Goto ほか · article · 抄録あり
+- [Where is the beat : introducing 'AV-PhonemeBeatSync', a multimodal singing dataset aiming at understanding coarticulation and rhythm in singing](<https://doi.org/10.5281/zenodo.8381135>) — 2023 · Thomas Le Roux · dissertation · 抄録あり
+- [Exploring the Acoustic Characteristics that Determine Performance Quality in Opera Singing](<https://doi.org/10.61782/fa.2025.0392>) — 2025 · Haruka Kondo, Sotaro Kondoh ほか · conference-paper · 抄録あり
+- [XiaoiceSing: A High-Quality and Integrated Singing Voice Synthesis System](<https://doi.org/10.21437/interspeech.2020-1410>) — 2020 · Peiling Lu, Jie Wu ほか · conference-paper · 抄録あり
+- [THE SINGING CHURCH: AN ANALYSIS OF VOCAL DEVIATIONS IN CONGREGATIONAL SINGING - A STUDY OF HKBP CONGREGATIONAL SINGING TECHNIQUES](<https://doi.org/10.5281/zenodo.19343773>) — 2025 · Ruth Melody Misbow Siallagan, Mauly Purba ほか · article · 抄録あり
+- [Vocal activity informed singing voice separation with the iKala dataset](<https://doi.org/10.1109/icassp.2015.7178063>) — 2015 · Tak-Shing Chan, Tzu‐Chun Yeh ほか · conference-paper · 抄録あり
+- [What works for wellbeing? A systematic review of wellbeing outcomes for music and singing in adults](<https://doi.org/10.1177/1757913917740391>) — 2017 · Norma Daykin, Louise Mansfield ほか · review · 抄録あり
+- [SFQA: A Comprehensive Perceptual Quality Assessment Dataset for Singing Face Generation](<https://doi.org/10.1109/icassp55912.2026.11461545>) — 2026 · Zhilin Gao, Yunhao Li ほか · conference-paper · 抄録あり
+- [VietSing: A High-quality Vietnamese Singing Voice Corpus](<https://doi.org/10.1109/apsipaasc63619.2025.10849014>) — 2024 · Minh Vu, Zhou Wei ほか · conference-paper · 抄録あり
+- [Learning Singing From Speech](<https://doi.org/10.48550/arxiv.1912.10128>) — 2019 · Zhang, Liqiang, Chengzhu Yu ほか · preprint · 抄録あり
+- [NaturalSpeech 2: Latent Diffusion Models are Natural and Zero-Shot Speech and Singing Synthesizers](<https://doi.org/10.48550/arxiv.2304.09116>) — 2023 · Kai Shen, Zeqian Ju ほか · preprint · 抄録あり
+- [Researching the first year of the National Singing Programme Sing Up in England: An initial impact evaluation.](<https://doi.org/10.1037/h0094006>) — 2011 · Graham Frederick Welch, Evangelos Himonides ほか · article · 抄録あり
+- [Objective Singing-Voice Evaluation System for A Cappella Performances](<https://doi.org/10.1109/ur69537.2026.11626797>) — 2026 · Hibiki Takai, Yuya Hosoda ほか · conference-paper · 抄録あり
+- [Singing for adults with respiratory Illness: a systematic review and evaluation of a community programme](<https://openalex.org/W2945540840>) — 2018 · Charlotte Epsley · review · 抄録あり
+- [Singing for children and adults with cystic fibrosis](<https://doi.org/10.1002/14651858.cd008036.pub2>) — 2010 · Jung Yoon Irons, Dianna Theadora Kenny ほか · reference-entry · 抄録あり
+- [A tutorial on singing synthesis](<https://openalex.org/W4293323236>) — 2016 · Christophe R. d’Alessandro · conference-paper · 抄録あり
+- [Enhanced Virtual Singers Generation by Incorporating Singing Dynamics to Personalized Text-to-speech-to-singing](<https://doi.org/10.1109/icassp.2019.8682968>) — 2019 · Kantapon Kaewtip, Fernando Villavicencio ほか · conference-paper · 抄録あり
+- [Singing Pedagogy for Actors](<https://doi.org/10.4324/9781003393672-16>) — 2024 · Electa Behrens, Øystein Elle · book-chapter · 抄録あり
+- [Singing for Lung Health: Evaluation of the British Lung Foundation programme.](<https://doi.org/10.1183/13993003.congress-2018.pa1454>) — 2018 · Adam P Lewis, Phoene Cave ほか · conference-abstract · 抄録あり
+- [Audiovisual Singing Voice Separation](<https://doi.org/10.5334/tismir.108>) — 2021 · Bochen Li, Yuxuan Wang ほか · article · 抄録あり
+- [Effects of sight-singing and listening on singing performance of children aged 6-11](<https://openalex.org/W648517372>) — 2001 · Victoria Lee Siew. Lu · dissertation · 抄録あり
+- [Singing Voice](<https://doi.org/10.1044/leader.ftr.07132002.6>) — 2002 · Mary J. Sandage, Kate A. Emerich · article · 抄録あり
+- [Evaluating the feasibility of Preliminary Randomised Evaluation of Singing in Dementia (PRESIDE) in community group settings](<https://doi.org/10.1186/s40814-026-01886-8>) — 2026 · Linda O’Raw, Becky Dowson ほか · article · 抄録あり
+- [Intonation in unaccompanied singing: Accuracy, drift, and a model of reference pitch memory](<https://doi.org/10.1121/1.4881915>) — 2014 · Matthias Mauch, Klaus Frieler ほか · article · 抄録あり
+- [Effects of Different Auditory Monitoring Conditions on Vocal Intonation Accuracy](<https://doi.org/10.61782/fa.2025.0329>) — 2025 · Agnieszka Paula Pietrzak · conference-paper · 抄録あり
+- [Intonation in Singing](<https://doi.org/10.1093/oxfordhb/9780199660773.013.36>) — 2016 · Johan Sundberg · reference-entry · 抄録あり
+- [Speech Intonation and Melodic Contour Recognition in Children With Cochlear Implants and With Normal Hearing](<https://doi.org/10.1097/mao.0b013e318287c985>) — 2013 · Rachel L. See, Virginia D. Driscoll ほか · article · 抄録あり
+- [Musical Melody and Speech Intonation: Singing a Different Tune](<https://doi.org/10.1371/journal.pbio.1001372>) — 2012 · Robert J. Zatorre, Shari R. Baum · article · 抄録あり
+- [The Impact of Vowels on Pitch Finding and Intonation in the Movable-Do Solmization System](<https://openalex.org/W121453732>) — 2012 · Thomas Neuerburg · article · 抄録あり
+- [Effects of a singing program using self-voice monitoring on the intonation and pitch production change for children with cochlear implants](<https://doi.org/10.13064/ksss.2020.12.1.075>) — 2020 · Sung Keong Kim, Soo Ji Kim · article · 抄録あり
+- [Analysis of intonation in unison choir singing](<https://openalex.org/W2915654580>) — 2018 · Helena Cuesta, Emilia Gómez Gutiérrez ほか · conference-paper · 抄録あり
+- [The Evaluation of Vocal Pitch Accuracy](<https://doi.org/10.1525/mp.2014.32.1.1>) — 2014 · Pauline Larrouy-Maestri, David Magis ほか · article · 抄録あり
+- [Acquired and congenital disorders of sung performance: A review](<https://doi.org/10.2478/v10053-008-0068-2>) — 2009 · Magdalena Berkowska, Simone Dalla Bella · article · 抄録あり
+- [AN INVESTIGATION INTO BEGINNING STRING PLAYERS' INSTRUMENTAL INTONATION ACCURACY IN RELATIONSHIP TO STABILIZED TONAL MUSIC APTITUDE AND VOCAL INTONATION ACCURACY](<https://openalex.org/W2163762240>) — 2011 · Kathryn Mary Makos · dissertation · 抄録あり
+- [Intonational strategies in ensemble singing](<https://openalex.org/W124798793>) — 2002 · Jocelei Cirilo Soares Bohrer · dissertation · 抄録あり
+- [THE EFFECT OF SINGING AND SLIDING AS A MUSIC MEMORIZATION STRATEGY ON THE INTONATION SKILL OF COLLEGIATE TROMBONISTS](<https://openalex.org/W2265822018>) — 2007 · Gretchen Lee Hopper · article · 抄録あり
+- [Some observations on operatic singer’s intonation](<https://doi.org/10.14746/ism.2011.10.5>) — 2011 · Johan Sundberg · article · 抄録あり
+- [A Longitudinal Study of Intonation in an a cappella Singing Quintet](<https://doi.org/10.1016/j.jvoice.2018.07.015>) — 2018 · Sara D’Amario, David M. Howard ほか · article · 抄録あり
+- [The effect of singing on the intonation of middle school flute players.](<https://doi.org/10.18297/etd/925>) — 2012 · Ashley Mattingly · dissertation · 抄録あり
+- [The intonation of diatonic musical scales as a pedagogical method in the development of advanced relative pitch in solfège instruction](<https://doi.org/10.12975/rastmd.20261411>) — 2026 · Leutrina Pirevahyseni · article · 抄録あり
+- [Instruction Type: Effects on Pitch Accuracy in Female Collegiate Declared Voice Majors](<https://openalex.org/W135153827>) — 2014 · Betty Melinda Damon · article · 抄録あり
+- [Melodic Intonation Therapy: Back to Basics for Future Research](<https://doi.org/10.3389/fneur.2014.00007>) — 2014 · Anna Zumbansen, Isabelle Peretz ほか · review · 抄録あり
+- [A Study Of Intonation In Three-Part Singing Using The Automatic Music Performance Analysis And Comparison Toolkit (Ampact).](<https://doi.org/10.5281/zenodo.1416209>) — 2012 · Johanna Devaney, Michael Mandel ほか · conference-paper · 抄録あり
+- [VOCAL LEARNING TO ACHIEVE TONE ACCURACY IN READING CHORAL SCORES AT VOCAL EXTRACURRICULAR AT SMPN 8 DENPASAR](<https://doi.org/10.59997/melodious.v3i1.3157>) — 2024 · Yorico Christy Ririmasse, I Komang Darmayuda ほか · article · 抄録あり
+- [A comparison of the Kodaly method and the traditional method to determine pitch accuracy in grade 6 choral sight-singing](<https://doi.org/10.25148/etd.fi14032308>) — 2004 · Merissa Amkraut · dissertation · 抄録あり
+- [The effect of male timbre vocal modeling in falsetto and non-falsetto on the singing and pitch accuracy of second grade students](<https://openalex.org/W2738795492>) — 2002 · Douglas Adam Tranz · dissertation · 抄録あり
+- [Developing and testing an analysis system to assess singing-pitch accuracy of Chinese children](<https://doi.org/10.1080/09298215.2025.2561580>) — 2025 · Akipekka Alanko, Peixin Nie ほか · article · 抄録あり
+- [Some Considerations About Processing Singing Voice For Music Retrieval.](<https://doi.org/10.5281/zenodo.1416493>) — 2002 · Emanuele Pollastri · article · 抄録あり
+- [A Differentiable Cost Measure for Intonation Processing in Polyphonic Music](<https://doi.org/10.5281/zenodo.5624600>) — 2021 · Simon Schwär, Rosenzweig, Sebastian ほか · conference-paper · 抄録あり
+- [Intonation and timing in singing early music is unrelated to respiration synchronization](<https://doi.org/10.1038/s41598-026-39565-6>) — 2026 · Anton Schreiber, Klaus Frieler ほか · article · 抄録あり
+- [Enhancing choral intonation in unaccompanied tonal music: a curriculum and pedagogical approach to teach choirs to sing in just intonation](<https://doi.org/10.26021/3903>) — 2017 · Andrew Withington · dissertation · 抄録あり
+- [The effects of nonverbal behaviors exhibited by multiple conductors on the timbre, intonation, and perceptions of three university choirs, and assessed relationships between time spent in selected conductor behaviors and analysis of the choirs' performances](<https://openalex.org/W2133537825>) — 2014 · Melissa L. Grady · dissertation · 抄録あり
+- [Auditory‐motor mapping training: Testing an intonation‐based spoken language treatment for minimally verbal children with autism spectrum disorder](<https://doi.org/10.1111/nyas.14817>) — 2022 · Karen Virginia Chenausky, Andrea C. Norton ほか · article · 抄録あり
+- [Modelling note’s pitch and duration in trained professional singers](<https://doi.org/10.1186/s13636-024-00380-4>) — 2024 · Behnam Faghih, Amin Shoari Nejad ほか · article · 抄録あり
+- [STRATEGIES FOR DEVELOPING MUSICAL MEMORY AND INTONATIONAL HEARING IN YOUNGER SCHOOLCHILDREN BY MEANS OF SINGING](<https://doi.org/10.52058/2786-4952-2025-10(56)-86-94>) — 2025 · Ruslana Nizomiddinova · article · 抄録あり
+- [Spoken or sung? Examining word learning in child-directed speech and in song](<https://doi.org/10.1017/s0305000925100081>) — 2025 · Mackensie Blair, Lindsay Hawtof ほか · article · 抄録あり
+- ["音痴"は矯正できるか？ : 家庭用カラオケ採点システムの効果検証](<https://doi.org/10.15002/00023467>) — 2020 · 理 島宗 · article · 抄録あり
+- [歌唱者の過剰な筋活動と聴取者の生理指標や評価への影響](<https://openalex.org/W7146240607>) — 年不明 · 桃 宮川 · dissertation · 抄録あり
+- [カラオケを盛り上げるためのタンバリン演奏支援システム](<https://doi.org/10.5281/zenodo.6215411>) — 2015 · 木下 尚洋、 栗原 拓也、 山口 竜之介 · dissertation · 抄録あり
+- [機械学習に基づく歌唱音声の声質評価システムの構築](<https://openalex.org/W7145317358>) — 2015 · 享大 岩本 · dissertation · 題名のみ
+- [カラオケのためのハモリパート練習システム~試作システムを用いた被験者実験の報告~](<https://doi.org/10.5281/zenodo.6115699>) — 2018 · 小笠原梢 · dissertation · 抄録あり
+- [歌唱により嚥下・構音機能を評価する手法の実装と評価](<https://openalex.org/W7207998966>) — 2022 · Yuta Hirai · dissertation · 抄録あり
+- [ビブラートに着目した歌唱音声の類似度評価に関する研究](<https://openalex.org/W7208242993>) — 年不明 · Chifumi Suzuki · dissertation · 題名のみ
+
+## 音高と音符（176件）
+
+- [Fundamental frequency estimation of singing voice](<https://doi.org/10.1121/1.4778246>) — 2002 · Alain De Cheveigné A, Nathalie Henrich Bernardoni · conference-abstract · 抄録あり
+- [Predominant Fundamental Frequency Estimation Vs Singing Voice Separation For The Automatic Transcription Of Accompanied Flamenco Singing.](<https://doi.org/10.5281/zenodo.1416989>) — 2012 · Emília Gómez, Francisco Jesus Canadas-Quesada ほか · conference-paper · 抄録あり
+- [Estimation of Fundamental Frequency from Singing Voice Using Harmonics of Impulse-like Excitation Source](<https://doi.org/10.21437/interspeech.2018-2495>) — 2018 · Sudarsana Reddy Kadiri, B. Yegnanarayana · conference-paper · 題名のみ
+- [A lightweight real-time karaoke system with improved singing voice separation via fundamental frequency estimation integration](<https://doi.org/10.1007/s11042-026-21404-5>) — 2026 · Tsung‐Han Tsai, Ling-Wei Wu · article · 題名のみ
+- [Singing voice analysis and editing based on mutually dependent F0 estimation and source separation](<https://doi.org/10.1109/icassp.2015.7178034>) — 2015 · Yukara Ikemiya, Kazuyoshi Yoshii ほか · conference-paper · 抄録あり
+- [Estimation of glottal source waveforms and vocal tract shape for singing voices with wide frequency range](<https://doi.org/10.23919/apsipa.2018.8659480>) — 2018 · Kyoko Takahashi, Masato Akagi · conference-paper · 抄録あり
+- [Singing Voice Separation and Vocal F0 Estimation Based on Mutual Combination of Robust Principal Component Analysis and Subharmonic Summation](<https://doi.org/10.1109/taslp.2016.2577879>) — 2016 · Yukara Ikemiya, Katsutoshi Itoyama ほか · article · 抄録あり
+- [FUNDAMENTAL FREQUENCY ESTIMATION FOR USE WITH A SINGING PITCHING DEVELOPMENT SYSTEM FOR PRIMARY SCHOOL CHILDREN](<https://doi.org/10.25144/18970>) — 2024 · JAS ANGUS, PE GARNER ほか · conference-paper · 抄録あり
+- [Joint Singing Pitch Estimation and Voice Separation Based on a Neural Harmonic Structure Renderer](<https://doi.org/10.1109/waspaa.2019.8937135>) — 2019 · Tomoyasu Nakano, Kazuyoshi Yoshii ほか · conference-paper · 抄録あり
+- [Two-voice fundamental frequency estimation](<https://doi.org/10.1121/1.4778425>) — 2002 · Alain De Cheveigné A · conference-abstract · 抄録あり
+- [Objective analysis of the singing voice as a training aid](<https://doi.org/10.1080/14015430500294064>) — 2005 · T. Sangiorgi, Claudia Manfredi ほか · article · 抄録あり
+- [Characterization of the singing voice from polyphonic recordings](<https://doi.org/10.7916/d8834002>) — 2011 · Christine Smit · article · 抄録あり
+- [Concurrent estimation of singing voice F0 and phonemes by using spectral envelopes estimated from polyphonic music](<https://doi.org/10.1109/icassp.2011.5946416>) — 2011 · Hiromasa Fujihara, Masataka Goto · conference-paper · 抄録あり
+- [Joint Singing Voice Separation and F0 Estimation with Deep U-Net Architectures](<https://doi.org/10.23919/eusipco.2019.8902550>) — 2019 · Andreas Jansson, Rachel Bittner ほか · conference-paper · 抄録あり
+- [WGANSing: A Multi-Voice Singing Voice Synthesizer Based on the Wasserstein-GAN](<https://doi.org/10.23919/eusipco.2019.8903099>) — 2019 · Pritish Chandna, Merlijn Blaauw ほか · conference-paper · 抄録あり
+- [Real-time recognition and online characterization of singing voice in Byzantine Music.](<https://openalex.org/W2964796899>) — 2014 · Sotiris Manitsaris, Athanasios Manitsaris ほか · conference-paper · 抄録あり
+- [Glottal open quotient in singing: Measurements and correlation with laryngeal mechanisms, vocal intensity, and fundamental frequency](<https://doi.org/10.1121/1.1850031>) — 2005 · Nathalie Henrich Bernardoni, Christophe R. d’Alessandro ほか · article · 抄録あり
+- [Singing Voice Detection: A Survey](<https://doi.org/10.3390/e24010114>) — 2022 · Ramy Monir, Daniel Kostrzewa ほか · review · 抄録あり
+- [An Empirical Evaluation of Note Segmentation and Automatic Pitch-Extraction Methods for the Singing Voice](<https://doi.org/10.4324/9781315163734-10>) — 2020 · Johanna Devaney · book-chapter · 抄録あり
+- [HiFiSinger: Towards High-Fidelity Neural Singing Voice Synthesis](<https://doi.org/10.48550/arxiv.2009.01776>) — 2020 · Jiawei Chen, Xu Tan ほか · preprint · 抄録あり
+- [DiffSVC: A Diffusion Probabilistic Model for Singing Voice Conversion](<https://doi.org/10.1109/asru51503.2021.9688219>) — 2021 · Songxiang Liu, Yuewen Cao ほか · conference-paper · 抄録あり
+- [Accurate analysis and visual feedback of vibrato in singing](<https://doi.org/10.1109/isccsp.2012.6217808>) — 2012 · Jose Ventura, Ricardo Teixeira Sousa ほか · conference-paper · 抄録あり
+- [Unsupervised Cross-Domain Singing Voice Conversion](<https://doi.org/10.21437/interspeech.2020-1862>) — 2020 · Adam Polyak, Lior Wolf ほか · conference-paper · 抄録あり
+- [Statistical modeling of F0 dynamics in singing voices based on Gaussian processes with multiple oscillation bases](<https://doi.org/10.21437/interspeech.2010-254>) — 2010 · Yasunori Ohishi, Hirokazu Kameoka ほか · conference-paper · 抄録あり
+- [Singing Voice Melody Detection](<https://doi.org/10.14738/tecs.123.16927>) — 2024 · Chourdakis Michael · article · 抄録あり
+- [EVALUATION OF F0 STABILITY IN SPEECH AND SINGING USING LARYNGEAL BIOIMPEDANCE MEASUREMENTS](<https://doi.org/10.25144/23655>) — 2024 · Eugenio Donati, Julia Zofia Tomaszewska ほか · conference-paper · 抄録あり
+- [Annotated-VocalSet: A Singing Voice Dataset](<https://doi.org/10.3390/app12189257>) — 2022 · Behnam Faghih, Joseph Timoney · article · 抄録あり
+- [effect of high and low vowels on the fundamental frequency in singing: Some preliminary observations](<https://doi.org/10.7146/aripuc.v16i.131766>) — 2022 · Mette Greiffenberg, Niels Reinholt Petersen · article · 抄録あり
+- [SUSing: SU-net for Singing Voice Synthesis](<https://doi.org/10.1109/ijcnn55064.2022.9892111>) — 2022 · Xulong Zhang, Jianzong Wang ほか · conference-paper · 抄録あり
+- [DeepSinger: Singing Voice Synthesis with Data Mined From the Web](<https://doi.org/10.1145/3394486.3403249>) — 2020 · Yi Ren, Xu Tan ほか · conference-paper · 抄録あり
+- [DJCM: A Deep Joint Cascade Model for Singing Voice Separation and Vocal Pitch Estimation](<https://doi.org/10.1109/icassp48485.2024.10446951>) — 2024 · Haojie Wei, Xueke Cao ほか · conference-paper · 抄録あり
+- [Comparative Evaluation of Neural Vocoders for Speech Synthesis of Operatic Singing](<https://doi.org/10.1109/lifetech53646.2022.9754796>) — 2022 · Sota Shimizu, Keisuke Matsubara ほか · conference-paper · 抄録あり
+- [Self-Supervised Contrastive Learning for Singing Voices](<https://doi.org/10.1109/taslp.2022.3169627>) — 2022 · Hiromu Yakura, Kento Watanabe ほか · article · 抄録あり
+- [Glottal source modeling for singing voice synthesis](<https://openalex.org/W1607544489>) — 2000 · Hui-Ling Lu, Julius O. Smith · conference-paper · 抄録あり
+- [The father’s singing voice may impact premature infants’ brain more than their mother’s: A NICU single-arm exploratory study protocol and preliminary data on a singing and EEG framework based on the fundamental frequency of voice and kinship](<https://doi.org/10.1371/journal.pone.0328211>) — 2025 · Efthymios Papatzikis, Kyriakos Dimitropoulos ほか · article · 抄録あり
+- [Zero-shot Singing Voice Conversion](<https://doi.org/10.5281/zenodo.4091484>) — 2020 · Pavlo Apisov · dissertation · 抄録あり
+- [Hierarchical Diffusion Models for Singing Voice Neural Vocoder](<https://doi.org/10.1109/icassp49357.2023.10095749>) — 2023 · Naoya Takahashi, Mayank Kumar ほか · conference-paper · 抄録あり
+- [Musical Note Estimation For F0 Trajectories Of Singing Voices Based On A Bayesian Semi-Beat-Synchronous Hmm.](<https://doi.org/10.5281/zenodo.1418022>) — 2016 · Ryo Nishikimi, Eita Nakamura ほか · conference-paper · 抄録あり
+- [Towards Computer-Assisted Flamenco Transcription: An Experimental Comparison of Automatic Transcription Algorithms as Applied to A Cappella Singing](<https://doi.org/10.1162/comj_a_00180>) — 2013 · Emília Gómez, Jordi Bonada · article · 抄録あり
+- [Robust One-Shot Singing Voice Conversion](<https://doi.org/10.48550/arxiv.2210.11096>) — 2022 · Naoya Takahashi, Mayank Singh ほか · preprint · 抄録あり
+- [Informed Group-Sparse Representation for Singing Voice Separation](<https://doi.org/10.1109/lsp.2017.2647810>) — 2017 · Tak-Shing Chan, Yi-Hsuan Yang · article · 抄録あり
+- [Measurements of vocal-tract resonances in singing using the input-impedance technique](<https://openalex.org/W4297948103>) — 2012 · Nathalie Henrich Bernardoni, Maëva Garnier ほか · conference-paper · 抄録あり
+- [Dagstuhl ChoirSet: A Multitrack Dataset for MIR Research on Choral Singing](<https://doi.org/10.5334/tismir.48>) — 2020 · Sebastian Rosenzweig, Helena Cuesta ほか · article · 抄録あり
+- [Singing Voice Extraction from Stereophonic Recordings](<https://openalex.org/W341904556>) — 2013 · Stratis Sofianos · dissertation · 抄録あり
+- [Instantaneous Pitch Estimation via Wave-U-Net-Based Fundamental Waveform Enhancement](<https://doi.org/10.21437/interspeech.2026-3202>) — 2026 · Junya Koguchi, Tomoki Koriyama · conference-paper · 抄録あり
+- [Perceptual (but not acoustic) features predict singing voice preferences](<https://doi.org/10.1038/s41598-024-58924-9>) — 2024 · Camila Bruder, David Poeppel ほか · article · 抄録あり
+- [Musical Information Extraction from the Singing Voice](<https://doi.org/10.48550/arxiv.2204.03166>) — 2022 · Preeti Rao · preprint · 抄録あり
+- [Explorations of Singing Voice Synthesis using DDSP](<https://doi.org/10.5281/zenodo.5043850>) — 2021 · Alonso, Juan, Cumhur Erkut · conference-paper · 抄録あり
+- [Development of the F0 control model for singing-voices synthesis](<https://doi.org/10.21437/speechprosody.2004-113>) — 2004 · Takeshi Saitou, Masashi Unoki ほか · conference-paper · 抄録あり
+- [Sinsy: A Deep Neural Network-Based Singing Voice Synthesis System](<https://doi.org/10.1109/taslp.2021.3104165>) — 2021 · Yukiya Hono, Kei Hashimoto ほか · article · 抄録あり
+- [A Melody-Unsupervision Model for Singing Voice Synthesis](<https://doi.org/10.48550/arxiv.2110.06546>) — 2021 · Soonbeom Choi, Juhan Nam · preprint · 抄録あり
+- [Parametric representation for singing voice synthesis: A comparative evaluation](<https://doi.org/10.1109/icassp.2014.6854063>) — 2014 · Onur Babacan, Thomas Drugman ほか · conference-paper · 抄録あり
+- [A Dataset of Larynx Microphone Recordings for Singing Voice Reconstruction](<https://doi.org/10.5334/tismir.166>) — 2024 · Simon Schwär, Michael Krause ほか · article · 抄録あり
+- [Statistical waveform modification for speaking and singing voice conversion](<https://doi.org/10.34413/dr.01398>) — 2017 · Kazuhiro Kobayashi · dissertation · 抄録あり
+- [Frequency-Temporal Attention Network for Singing Melody Extraction](<https://doi.org/10.1109/icassp39728.2021.9413444>) — 2021 · Shuai Yu, Xiaoheng Sun ほか · conference-paper · 抄録あり
+- [Hierarchical Graph-Based Neural Network for Singing Melody Extraction](<https://doi.org/10.1109/icassp43922.2022.9747629>) — 2022 · Shuai Yu, Xi Chen ほか · conference-paper · 抄録あり
+- [A Scalable Sparse Transformer Model for Singing Melody Extraction](<https://doi.org/10.1109/icassp48485.2024.10447953>) — 2024 · Shuai Yu, Jun Liu ほか · conference-paper · 抄録あり
+- [Singing Melody Extraction In Polyphonic Music By Harmonic Tracking.](<https://doi.org/10.5281/zenodo.1414707>) — 2007 · Chuan Cao, Ming Li ほか · article · 抄録あり
+- [A Multi-Dilation and Multi-Resolution Fully Convolutional Network for Singing Melody Extraction](<https://doi.org/10.1109/icassp40776.2020.9053059>) — 2020 · Ping Gao, Cheng-You You ほか · conference-paper · 抄録あり
+- [A neural harmonic-aware network with gated attentive fusion for singing melody extraction](<https://doi.org/10.1016/j.neucom.2022.11.086>) — 2022 · Shuai Yu, Yi Yu ほか · article · 題名のみ
+- [A Hybrid Neural Network Based on the Duplex Model of Pitch Perception for Singing Melody Extraction](<https://doi.org/10.1109/icassp.2018.8461483>) — 2018 · Hsin Chou, Ming-Tso Chen ほか · conference-paper · 抄録あり
+- [Ultra Lightweight Singing Melody Extraction via Combination of Convolution and MLP](<https://doi.org/10.1109/icassp49660.2025.10889826>) — 2025 · Jun Liu, Kangjie Dong ほか · conference-paper · 抄録あり
+- [RevNet: A Review Network with Group Aggregation Fusion for Singing Melody Extraction](<https://doi.org/10.1109/icme57554.2024.10687424>) — 2024 · Shuai Yu, Xiaoliang He ほか · conference-paper · 抄録あり
+- [CSTNet: A Cross-Scale Transformer Network for Singing Melody Extraction](<https://doi.org/10.1109/lsp.2026.3668742>) — 2026 · Jianbin Chen, Hao Xu ほか · article · 抄録あり
+- [A Multi-Scale Fully Convolutional Network for Singing Melody Extraction](<https://doi.org/10.1109/apsipaasc47483.2019.9023231>) — 2019 · Ping Gao, Cheng-You You ほか · conference-paper · 抄録あり
+- [CNN Based Two-stage Multi-resolution End-to-end Model for Singing Melody Extraction](<https://doi.org/10.1109/icassp.2019.8683630>) — 2019 · Ming-Tso Chen, Bojun Li ほか · conference-paper · 抄録あり
+- [Singing Melody Extraction from Polyphonic Music based on Spectral Correlation Modeling](<https://doi.org/10.1109/icassp39728.2021.9414190>) — 2021 · Xingjian Du, Bilei Zhu ほか · conference-paper · 抄録あり
+- [MCSSME: Multi-Task Contrastive Learning for Semi-supervised Singing Melody Extraction from Polyphonic Music](<https://doi.org/10.1609/aaai.v38i1.27790>) — 2024 · Shuai Yu · conference-paper · 抄録あり
+- [A Singing Melody Extraction Network Via Self-Distillation and Multi-Level Supervision](<https://doi.org/10.1109/icassp49660.2025.10889864>) — 2025 · Ying Hu, Jiabo Jing ほか · conference-paper · 抄録あり
+- [HKDSME: Heterogeneous Knowledge Distillation for Semi-supervised Singing Melody Extraction Using Harmonic Supervision](<https://doi.org/10.1145/3664647.3681288>) — 2024 · Shuai Yu, Xiaoliang He ほか · conference-paper · 抄録あり
+- [HANet: A Harmonic Attention-Based Network for Singing Melody Extraction from Polyphonic Music](<https://doi.org/10.1109/icassp49660.2025.10889955>) — 2025 · Shijun Wang, Xiangzhu Kong ほか · conference-paper · 抄録あり
+- [A Mamba-based Network for Semi-supervised Singing Melody Extraction Using Confidence Binary Regularization](<https://doi.org/10.1109/icassp49660.2025.10888371>) — 2025 · Xiaoliang He, Ke Dong ほか · conference-paper · 抄録あり
+- [Singing Melody Extraction from Pop Songs Using a Novel Feature and Viterbi Search](<https://doi.org/10.1109/cise.2010.5676978>) — 2010 · Miao Li, Jin Li ほか · conference-paper · 抄録あり
+- [A Hybrid Convolution-Mamba Network with Tone-Octave Contrastive Learning for Stratified Semi-Supervised Singing Melody Extraction](<https://doi.org/10.1109/icassp55912.2026.11463865>) — 2026 · Kangjie Dong, Shicheng Ding ほか · conference-paper · 抄録あり
+- [DUDA: A Two-stage Decoupling Unsupervised Domain Adaptation Framework for Semi-supervised Singing Melody Extraction from Polyphonic Music](<https://doi.org/10.1145/3746027.3755747>) — 2025 · Shuai Yu, Xiaoliang He ほか · conference-paper · 抄録あり
+- [MTANet: Multi-band Time-frequency Attention Network for Singing Melody Extraction from Polyphonic Music](<https://doi.org/10.21437/interspeech.2023-2494>) — 2023 · Yuan Gao, Ying Hu ほか · conference-paper · 題名のみ
+- [A Joint Network for Singing Melody Extraction from Polyphonic Music with Attention Aggregation and Self-Consistency Training](<https://doi.org/10.21437/interspeech.2025-1070>) — 2025 · Jiabo Jing, Ying Hu ほか · conference-paper · 題名のみ
+- [Singing Melody Extraction Based on Combined Frequency-Temporal Attention and Attentional Feature Fusion with Self-Attention](<https://doi.org/10.1109/ism55400.2022.00050>) — 2022 · Xi Qi, Lihua Tian ほか · conference-paper · 抄録あり
+- [Every Little Bit Helps: Exploring Better Utilization of Unlabeled Data for Semi-supervised Singing Melody Extraction Using Multi-bands Diffusion Model](<https://doi.org/10.1609/aaai.v40i2.37124>) — 2026 · Shuai Yu, Xiaoliang He ほか · conference-paper · 抄録あり
+- [Singing melody extraction using multi-column deep neural networks = 다중 심층 신경망을 사용한 가창 멜로디 추출](<https://openalex.org/W3026674547>) — 2016 · Sangeun Kum, 금상은 · dissertation · 題名のみ
+- [Research and implementation of effective pitch extraction method in singing melody](<https://openalex.org/W2390098210>) — 2014 · Jiang Yongpin · article · 抄録あり
+- [HAMLET-Net: A Deep Harmonic-Aware Semisupervised Network for Interpretable Melody Extraction of Music and Singing](<https://doi.org/10.1109/ic3it66137.2025.11341562>) — 2025 · Wei Wang · conference-paper · 題名のみ
+- [Towards effective singing voice extraction from stereophonic recordings](<https://doi.org/10.1109/icassp.2010.5496004>) — 2010 · Stratis Sofianos, Aladdin M. Ariyaeeinia ほか · conference-paper · 抄録あり
+- [Note-level singing melody transcription with transformers](<https://doi.org/10.3233/ida-227077>) — 2023 · Jonggwon Park, Kyoyun Choi ほか · article · 抄録あり
+- [Vocal Melody Extraction in the Presence of Pitched Accompaniment in Polyphonic Music](<https://doi.org/10.1109/tasl.2010.2042124>) — 2010 · Vishweshwara Rao, Preeti Rao · article · 抄録あり
+- [Transcription of the Singing Melody in Polyphonic Music (MIREX 2006)](<https://openalex.org/W2189603775>) — 2006 · Matti Ryyn, Anssi P. Klapuri · article · 抄録あり
+- [F0 Estimation Using Blind Source Separation for Analyzing Noh Singing](<https://doi.org/10.1109/mlsp49062.2020.9231812>) — 2020 · Atsuki Tamoto, Katunobu Itou · conference-paper · 抄録あり
+- [Dilated Convolutional Model for Melody Extraction](<https://doi.org/10.36227/techrxiv.19092005>) — 2022 · Xian Hui Wang, Lingqiao Liu ほか · preprint · 抄録あり
+- [Singing Voice Conversion with Accompaniment Using Self-Supervised Representation-Based Melody Features](<https://doi.org/10.1109/icassp49660.2025.10887782>) — 2025 · Wei Chen, Binzhu Sha ほか · conference-paper · 抄録あり
+- [Singing Pitch Extraction From Monaural Polyphonic Songs By Contextual Audio Modeling And Singing Harmonic Enhancement.](<https://doi.org/10.5281/zenodo.1418008>) — 2009 · Chao-Ling Hsu, Liangyu Chen ほか · article · 抄録あり
+- [YingMusic-Singer: Zero-shot Singing Voice Synthesis and Editing with Annotation-free Melody Guidance](<https://doi.org/10.48550/arxiv.2512.04779>) — 2025 · Junjie Zheng, Hao, Chunbo ほか · preprint · 抄録あり
+- [Efficient Vocal Melody Extraction from Polyphonic Music Signals](<https://doi.org/10.5755/j01.eee.19.6.4575>) — 2013 · Guoyuan LI Jiaqi YAO, Yu Huang Zheng ほか · article · 抄録あり
+- [An Acoustic-Phonetic Model of F0 Likelihood for Vocal Melody Extraction](<https://doi.org/10.1109/taslp.2015.2436345>) — 2015 · Yu-Ren Chien, Hsin‐Min Wang ほか · article · 抄録あり
+- [Vocal Melody Extraction Using Patch-Based CNN](<https://doi.org/10.1109/icassp.2018.8462420>) — 2018 · Li Su · conference-paper · 抄録あり
+- [Main Melody Extraction Using the Auditory Scene Analysis for the Humming Music Retrieval](<https://doi.org/10.1109/icsp.2018.8652297>) — 2018 · Kong Chenchen, YU Yi-biao · conference-paper · 抄録あり
+- [Accompanied Singing Voice Synthesis with Fully Text-controlled Melody](<https://doi.org/10.48550/arxiv.2407.02049>) — 2024 · Ruiqi Li, Zhiqing Hong ほか · preprint · 抄録あり
+- [Effects of Melody and Technique on Acoustical and Musical Features of Western Operatic Singing Voices](<https://doi.org/10.1016/j.jvoice.2013.10.019>) — 2014 · Pauline Larrouy-Maestri, David Magis ほか · article · 題名のみ
+- [Implementation of melody extraction algorithms from polyphonic audio for Music Information Retrieval](<https://doi.org/10.1109/icaecct.2016.7942546>) — 2016 · Anupriya O. Gathekar, Ashwini Mangesh Deshpande · conference-paper · 抄録あり
+- [Melody transcription framework using score information for Noh singing](<https://openalex.org/W2346311986>) — 2016 · Katunobu Itou, Rafael Caro Repetto ほか · conference-paper · 抄録あり
+- [Melody extraction in symphonic classical music: a comparative study of mutual agreement between humans and algorithms](<https://openalex.org/W146460917>) — 2014 · Juan J. Bosch, Emília Gómez · article · 抄録あり
+- [Melody Extraction from Polyphonic Music Signals Using Tandem Filter System](<https://doi.org/10.1109/icctec.2017.00028>) — 2017 · Jia Chen, Gang Liu · conference-paper · 抄録あり
+- [A Query-by-Singing System for Retrieving Karaoke Music](<https://doi.org/10.1109/tmm.2008.2007345>) — 2008 · Hung-Ming Yu, Wei-Ho Tsai ほか · article · 抄録あり
+- [Singing pitch extraction at MIREX 2010](<https://openalex.org/W7210152318>) — 2013 · Chao-Ling Hsu, Jyh-shing Roger Jang · conference-abstract · 抄録あり
+- [Melody Extraction From Polyphonic Audio Of Western Opera: A Method Based On Detection Of The Singer'S Formant.](<https://doi.org/10.5281/zenodo.1416713>) — 2014 · Zheng Tang, Dawn A. A. Black · conference-paper · 抄録あり
+- [Singing Voice Separation and Pitch Extraction from Monaural Polyphonic Audio Music via DNN and Adaptive Pitch Tracking](<https://doi.org/10.1109/bigmm.2016.56>) — 2016 · Zhe-Cheng Fan, Jyh‐Shing Roger Jang ほか · conference-paper · 抄録あり
+- [Extracting Vocal Melody from Karaoke Music Audio](<https://doi.org/10.1109/icme.2005.1521620>) — 2005 · Yongwei Zhu, Sheng Gao · conference-paper · 抄録あり
+- [Expressive characterization of flamenco singing](<https://doi.org/10.5281/zenodo.3744761>) — 2008 · Francisca Merchán · dissertation · 抄録あり
+- [SIMILARITY MELODY ANALYZING USING THE EARTH MOVER'S DISTANCE](<https://openalex.org/W1825759505>) — 2009 · Wahyu Andhyka Kusuma · article · 抄録あり
+- [Extracting singing melody in music with accompaniment based on harmonic peak and subharmonic summation](<https://doi.org/10.1049/cp.2011.0989>) — 2011 · Tian Cheng, Wei Xu ほか · conference-paper · 抄録あり
+- [MeloDISinger: Melody-Aware & Duration-Preserving Singing Voice Editing with Audio Infilling](<https://doi.org/10.21437/interspeech.2026-3285>) — 2026 · Yoonjeong Park, Jaekwon Im ほか · conference-paper · 抄録あり
+- [Semi-supervised learning using teacher-student models for vocal melody extraction](<https://doi.org/10.48550/arxiv.2008.06358>) — 2020 · Sangeun Kum, Jing-Hua Lin ほか · preprint · 抄録あり
+- [A System for Melody Extraction from Various Humming Inputs](<https://doi.org/10.1109/isspit.2006.270886>) — 2006 · Liang Gao, WU Ya · conference-paper · 抄録あり
+- [Hierarchical Classification Networks for Singing Voice Segmentation and Transcription](<https://doi.org/10.5281/zenodo.3527959>) — 2019 · Zih-Sing Fu, Li Su · article · 抄録あり
+- [A Phoneme-Informed Neural Network Model For Note-Level Singing Transcription](<https://doi.org/10.1109/icassp49357.2023.10096707>) — 2023 · Sangeon Yong, Li Su ほか · conference-paper · 抄録あり
+- [Deep Audio-Visual Singing Voice Transcription based on Self-Supervised Learning Models](<https://doi.org/10.48550/arxiv.2304.12082>) — 2023 · Xiangming Gu, Wei Zeng ほか · preprint · 抄録あり
+- [Automatic Transcription of Flamenco Singing From Polyphonic Music Recordings](<https://doi.org/10.1109/taslp.2016.2531284>) — 2016 · Nadine Kroher, Emília Gómez · article · 抄録あり
+- [VOCANO: A note transcription framework for singing voice in polyphonic music](<https://doi.org/10.5281/zenodo.5624382>) — 2021 · Jui-Yang Hsu, Su Li · conference-paper · 抄録あり
+- [Robust Singing Voice Transcription Serves Synthesis](<https://doi.org/10.18653/v1/2024.acl-long.526>) — 2024 · Ruiqi Li, Yu Zhang ほか · conference-paper · 抄録あり
+- [Reliable onset detection scheme for singing voices based on enhanced difference filtering and combined features](<https://doi.org/10.1109/wcsp.2009.5371537>) — 2009 · Bor-Shen Lin, Hsin-Jung Huang · conference-paper · 抄録あり
+- [CSD: Children's Song Dataset for Singing Voice Research](<https://doi.org/10.5281/zenodo.4785015>) — 2021 · Soonbeom Choi, Won‐Il Kim ほか · dataset · 抄録あり
+- [Enhancing Note-Level Singing Transcription Model with Unlabeled and Weakly Labeled Data](<https://doi.org/10.1109/icassp48485.2024.10445858>) — 2024 · Yao Qiu, Jinchao Zhang ほか · conference-paper · 抄録あり
+- [Robust Singing Transcription System Using Local Homogeneity in the Harmonic Structure](<https://doi.org/10.1587/transinf.2016edp7387>) — 2017 · Hoon HEO, Kyogu Lee · article · 抄録あり
+- [Toward Part-Aware Choral Transcription with singing voice assignment](<https://doi.org/10.48550/arxiv.2610.09861>) — 2026 · Hanyu Meng, Zhanhong He ほか · preprint · 抄録あり
+- [A pairwise approach to simultaneous onset/offset detection for singing voice using correntropy](<https://doi.org/10.1109/icassp.2014.6853672>) — 2014 · Sungkyun Chang, Kyogu Lee · conference-paper · 抄録あり
+- [Automatic Lyric Transcription and Automatic Music Transcription from Multimodal Singing](<https://doi.org/10.1145/3651310>) — 2024 · Xiangming Gu, Longshen Ou ほか · article · 抄録あり
+- [Singing Voice Phoneme Segmentation by Hierarchically Inferring Syllable and Phoneme Onset Positions](<https://doi.org/10.21437/interspeech.2018-1224>) — 2018 · Rong Gong, Xavier Serra · conference-paper · 抄録あり
+- [Audio-to-score singing transcription based on a CRNN-HSMM hybrid model](<https://doi.org/10.1017/atsip.2021.4>) — 2021 · Ryo Nishikimi, Eita Nakamura ほか · article · 抄録あり
+- [MusicYOLO: A Vision-Based Framework for Automatic Singing Transcription](<https://doi.org/10.1109/taslp.2022.3221005>) — 2022 · Xianke Wang, Bowen Tian ほか · article · 抄録あり
+- [A Blaze of Light in Every Word: Analyzing the Popular Singing Voice](<https://doi.org/10.1215/00222909-10699751>) — 2023 · Kristal Spreadborough · book-review · 抄録あり
+- [Generative, Discriminative, and Hybrid Approaches to Audio-to-Score Automatic Singing Transcription](<https://doi.org/10.14989/doctor.k23311>) — 2021 · Ryo Nishikimi · dissertation · 抄録あり
+- [A new method of onset and offset detection in ensemble singing](<https://doi.org/10.1080/14015439.2018.1452977>) — 2018 · Sara D’Amario, Helena Daffern ほか · article · 抄録あり
+- [STARS: A Unified Framework for Singing Transcription, Alignment, and Refined Style Annotation](<https://doi.org/10.18653/v1/2025.findings-acl.781>) — 2025 · Wenxiang Guo, Bowen Zhang ほか · conference-paper · 抄録あり
+- [Detection of Melodic Patterns in Automatic Transcriptions of Flamenco Singing](<https://doi.org/10.21427/d7zr0g>) — 2016 · Aggelos Pikrakis, Nadine Kroher ほか · article · 抄録あり
+- [Statistical Correction of Transcribed Melody Notes Based on Probabilistic Integration of a Music Language Model and a Transcription Error Model](<https://doi.org/10.1109/icassp39728.2021.9414249>) — 2021 · Yuki Hiramatsu, Go Shibata ほか · conference-paper · 抄録あり
+- [Singing Voice Synthesis Combining Excitation plus Resonance and Sinusoidal plus Residual Models](<https://openalex.org/W1661511720>) — 2001 · Jordi Bonada, Òscar Celma ほか · conference-paper · 抄録あり
+- [Score-informed syllable segmentation for a cappella singing voice with convolutional neural networks](<https://doi.org/10.48550/arxiv.1707.03544>) — 2017 · Jordi Pons, Gong, Rong ほか · preprint · 抄録あり
+- [A New Method for Detecting Onset and Offset for Singing in Real-Time and Offline Environments](<https://doi.org/10.3390/app12157391>) — 2022 · Behnam Faghih, Sutirtha Chakraborty ほか · article · 抄録あり
+- [Adapting Diffusion-Based Music Synthesis to Speech and Singing Voice Conversion](<https://doi.org/10.48550/arxiv.2607.13278>) — 2026 · Ben Maman, Frank Zalkow ほか · preprint · 抄録あり
+- [Analyzing The Influence Of Pitch Quantization And Note Segmentation On Singing Voice Alignment In The Context Of Audio-Based Query-By-Humming](<https://doi.org/10.5281/zenodo.851122>) — 2015 · Jose J. Valero-Mas, Justin Salamon ほか · conference-paper · 抄録あり
+- [End-to-End Lyrics Transcription Informed by Pitch and Onset Estimation](<https://doi.org/10.5281/zenodo.7316741>) — 2022 · Tengyu Deng, Eita Nakamura ほか · conference-paper · 抄録あり
+- [Pseudo-Label Transfer from Frame-Level to Note-Level in a Teacher-Student Framework for Singing Transcription from Polyphonic Music](<https://doi.org/10.48550/arxiv.2203.13422>) — 2022 · Sangeun Kum, Jongpil Lee ほか · preprint · 抄録あり
+- [Phoneme Recognition in Korean Singing Voices Using Self-Supervised English Speech Representations](<https://doi.org/10.3390/app14188532>) — 2024 · Wenqin Wu, Joonwhoan Lee · article · 抄録あり
+- [Computer-Aided Melody Note Transcription Using The Tony Software: Accuracy And Efficiency](<https://doi.org/10.5281/zenodo.1289635>) — 2015 · Matthias Mauch, Chris Cannam ほか · conference-paper · 抄録あり
+- [HSD: A hierarchical singing annotation dataset](<https://doi.org/10.1109/ism55400.2022.00054>) — 2022 · Xiao Fu, Xin Yuan ほか · conference-paper · 抄録あり
+- [Advancements in Real-Time Singing Onset and Offset Detection: A Novel Approach for Music Analysis and Vocal Performance Assessment](<https://doi.org/10.31219/osf.io/7n6fs>) — 2023 · Anthomy Odu, Jack Rose ほか · preprint · 抄録あり
+- [Toward Leveraging Pre-Trained Self-Supervised Frontends for Automatic Singing Voice Understanding Tasks: Three Case Studies](<https://doi.org/10.1109/apsipaasc58517.2023.10317286>) — 2023 · Yuya Yamamoto · conference-paper · 抄録あり
+- [Application of singing synthesis techniquest to bertsolaritza](<https://openalex.org/W3167007286>) — 2020 · Xabier Sarasola · dissertation · 抄録あり
+- [A Comparative Analysis of Poetry Reading Audio: Singing, Narrating, or Somewhere in Between?](<https://doi.org/10.1109/icassp48485.2024.10447582>) — 2024 · Kahyun Choi, Minje Kim · conference-paper · 抄録あり
+- [What is a 'note'? Agreement and disagreement in transcriptions of Japanese folk songs](<https://doi.org/10.31234/osf.io/nh9d2>) — 2023 · Gakuto Chiba, Yuto Ozaki ほか · preprint · 抄録あり
+- [Tracking Vocal Pitch through Noise: Neural Correlates in Nonprimary Auditory Cortex](<https://doi.org/10.1523/jneurosci.3450-10.2011>) — 2011 · Lars Riecke, Anke Walter ほか · article · 抄録あり
+- [A reversal of the song advantage in vocal pitch imitation](<https://doi.org/10.1121/10.0009729>) — 2022 · Peter Q. Pfordresher · article · 抄録あり
+- [Sensing Your Vocals: Exploring the Activity of Vocal Cord Muscles for Pitch Assessment Using Electromyography and Ultrasonography](<https://doi.org/10.1145/3772318.3790965>) — 2026 · Kanyu Chen, Rebecca Panskus ほか · conference-paper · 抄録あり
+- [On-Line Melody Extraction From Polyphonic Audio Using Harmonic Cluster Tracking](<https://doi.org/10.1109/tasl.2012.2227731>) — 2012 · Vipul Arora, Laxmidhar Behera · article · 抄録あり
+- [Vocal and instrumental musicians: Electrophysiologic and psychoacoustic analysis of pitch discrimination and production](<https://openalex.org/W1584364797>) — 2006 · Dee Adams Nikjeh · dissertation · 抄録あり
+- [Musical scales optimize pitch spacing: a global analysis of traditional vocal music](<https://doi.org/10.1057/s41599-025-04881-1>) — 2025 · Steven Brown, Elizabeth Phillips ほか · article · 抄録あり
+- [Data-driven Vocal Pitch Extraction for Indian Art Music Melodic Analysis](<https://doi.org/10.5281/zenodo.5554703>) — 2021 · Genís Plaja-Roglans · dissertation · 抄録あり
+- [Voice Assignment in Vocal Quartets Using Deep Learning Models Based on Pitch Salience](<https://doi.org/10.5334/tismir.121>) — 2022 · Helena Cuesta, Emília Gómez · article · 抄録あり
+- [Vocal Pitch-Matching: The Effect of Singing into the Right Ears of Fifth-Grade Students](<https://openalex.org/W2596251400>) — 1992 · Sharon C. Watkins · dissertation · 抄録あり
+- [An examination of middle school band students' ability to match pitch following short-term vocal technique training](<https://doi.org/10.31390/gradschool_theses.2588>) — 2013 · Lyons, Abby Bush · dissertation · 抄録あり
+- [Pitch](<https://doi.org/10.1525/mp.2015.32.4.413>) — 2015 · Juan Fernando Anta · article · 抄録あり
+- [Mel-RoFormer for Vocal Separation and Vocal Melody Transcription](<https://doi.org/10.48550/arxiv.2409.04702>) — 2024 · Ju-Chiang Wang, Wei-Tsung Lu ほか · preprint · 抄録あり
+- [A Visual-Aural Self-Instructional Program: In Pitch-Error Detection for Student Choral Conductors](<https://openalex.org/W2561339825>) — 1972 · W Michels · dissertation · 抄録あり
+- [Pitch Smoothing Using Relative Interval Networks](<https://doi.org/10.48550/arxiv.2609.39852>) — 2026 · Chin-Yun Yu, Chi-Jen Peng ほか · preprint · 抄録あり
+- [Facial expressions of singers influence perceived pitch relations](<https://doi.org/10.3758/pbr.17.3.317>) — 2010 · William Forde Thompson, Frank Russo ほか · article · 題名のみ
+- [Vocal Melody Labeling in MedleyDB](<https://doi.org/10.36227/techrxiv.21665513>) — 2022 · Xian Hui Wang · preprint · 抄録あり
+- [Keeping the Pitch in Mind](<https://doi.org/10.34018/2318-891x.14e026007>) — 2026 · Susanna Zanella Cavallero, Giuseppe Pantano ほか · article · 抄録あり
+- [Absolute pitch in involuntary musical imagery](<https://doi.org/10.3758/s13414-024-02936-0>) — 2024 · M Evans, Pablo Gaeta ほか · article · 抄録あり
+- [The influence of vocal training and acting experience on measures of voice quality and emotional genuineness](<https://doi.org/10.3389/fpsyg.2014.00156>) — 2014 · Steven Robert Livingstone, Deanna H. Choi ほか · article · 抄録あり
+- [Singers show enhanced performance and neural representation of vocal imitation](<https://doi.org/10.1098/rstb.2020.0399>) — 2021 · Sheena Waters, Elise Kanber ほか · article · 抄録あり
+- [Cross-domain Neural Pitch and Periodicity Estimation](<https://doi.org/10.48550/arxiv.2301.12258>) — 2023 · Max Morrison, Caedon Hsieh ほか · preprint · 抄録あり
+- [Real Time Voice Processing with Audiovisual Feedback: Toward Autonomous Agents with Perfect Pitch](<https://openalex.org/W2162977283>) — 2002 · Lawrence K. Saul, Daniel D. Lee ほか · article · 抄録あり
+- [User-Specific Learning for Recognizing a Singer's Intended Pitch](<https://doi.org/10.1609/aaai.v24i1.7645>) — 2010 · Andrew Guillory, Sumit Basu ほか · conference-paper · 抄録あり
+- [A Data-Driven Approach to Smooth Pitch Correction for Singing Voice in Pop Music](<https://doi.org/10.48550/arxiv.1805.02603>) — 2018 · Sanna Wager, Lijiang Guo ほか · preprint · 抄録あり
+- [Design and development of an Indian classical vocal training tool](<https://doi.org/10.32657/10356/136780>) — 2019 · Shraddha Sharma · dissertation · 抄録あり
+- [An Investigation in the Measurable Differences between Pitch Perception in the Voice and Pitch Perception of External Sound Sources](<https://doi.org/10.1016/j.jvoice.2022.11.026>) — 2023 · Thomas J Edmonds, David M. Howard · article · 抄録あり
+- [Pitch correction of human singing voice using neural networks](<https://openalex.org/W3030688038>) — 2020 · Antti Vilkman · dissertation · 抄録あり
+
+## 原曲との対応（30件）
+
+- [Aligning singing voice with MIDI melody using synthesized audio signal](<https://doi.org/10.1109/iscslp.2010.5684843>) — 2010 · Minghui Dong, Paul Chan ほか · conference-paper · 抄録あり
+- [Singing annotation approach for solfege evaluation](<https://openalex.org/W2349371054>) — 2011 · Jinlong Li · article · 抄録あり
+- [Lyrics-to-Audio Alignment by Unsupervised Discovery of Repetitive Patterns in Vowel Acoustics](<https://doi.org/10.1109/access.2017.2738558>) — 2017 · Sungkyun Chang, Kyogu Lee · article · 抄録あり
+- [A Linear Memory CTC-Based Algorithm for Text-to-Voice Alignment of Very Long Audio Recordings](<https://doi.org/10.3390/app13031854>) — 2023 · Guillaume Doras, Yann Teytaut ほか · article · 抄録あり
+- [AlignSTS: Speech-to-Singing Conversion via Cross-Modal Alignment](<https://doi.org/10.18653/v1/2023.findings-acl.442>) — 2023 · Ruiqi Li, Rongjie Huang ほか · conference-paper · 抄録あり
+- [Learning the Beauty in Songs: Neural Singing Voice Beautifier](<https://doi.org/10.18653/v1/2022.acl-long.549>) — 2022 · Jinglin Liu, Chengxi Li ほか · conference-paper · 抄録あり
+- [User-centered evaluation of lyrics-to-audio alignment](<https://doi.org/10.5281/zenodo.5625687>) — 2021 · Ninon Lizé Masclef, Andrea Vaglio ほか · conference-paper · 抄録あり
+- [Application of automatic speech recognition technologies to singing](<https://openalex.org/W2945891342>) — 2018 · Anna Kruspe · dissertation · 抄録あり
+- [Self-Supervised Singing Voice Pre-Training towards Speech-to-Singing Conversion](<https://doi.org/10.18653/v1/2024.findings-acl.585>) — 2024 · Ruiqi Li, Rongjie Huang ほか · conference-paper · 抄録あり
+- [Body and Musical Feature Synchronization in Dyadic Groups in Choir Singing](<https://openalex.org/W7200704197>) — 2026 · Arda Arslanbakan · dissertation · 抄録あり
+- [Automatic Estimation of Singing Voice Musical Dynamics](<https://doi.org/10.48550/arxiv.2410.20540>) — 2024 · Jyoti Narang, Nazif Can Tamer ほか · preprint · 抄録あり
+- [An Extensive Analysis of Query by Singing/Humming System Through Query Proportion](<https://doi.org/10.5121/ijma.2012.4606>) — 2012 · Trisiladevi C. Nagavi · article · 抄録あり
+- [SingingHead: A Large-Scale 4D Dataset for Singing Head Animation](<https://doi.org/10.1109/tmm.2025.3623560>) — 2025 · Sijing Wu, Yunhao Li ほか · article · 抄録あり
+- [StylePitcher: Generating Style-Following and Expressive Pitch Curves for Versatile Singing Tasks](<https://doi.org/10.1109/icassp55912.2026.11461590>) — 2026 · Jingyue Huang, Qihui Yang ほか · conference-paper · 抄録あり
+- [DALI: a large Dataset of synchronized Audio, LyrIcs and notes, automatically created using teacher-student machine learning paradigm](<https://doi.org/10.48550/arxiv.1906.10606>) — 2019 · Gabriel Meseguer-Brocal, Alice Cohen-Hadria ほか · preprint · 抄録あり
+- [A Real-Time Lyrics Alignment System Using Chroma and Phonetic Features for Classical Vocal Performance](<https://doi.org/10.1109/icassp48485.2024.10445926>) — 2024 · Jiyun Park, Sangeon Yong ほか · conference-paper · 抄録あり
+- [Real-time Accompaniment Using Lyrics-Matching Query-by-Humming (QBH)](<https://doi.org/10.5281/zenodo.3753004>) — 2010 · Panos Papiotis · dissertation · 抄録あり
+- [A novel method for synchronized rhythmic production of finger movements and the effects of auditory stimuli and feedback](<https://doi.org/10.1038/s41598-026-68395-9>) — 2026 · Paul-Peter Arslan, Xiao Xiao ほか · article · 抄録あり
+- [Singing corporeality: reinventing the vocalic body in postopera](<https://openalex.org/W1832646752>) — 2012 · Jelena Novak · other · 抄録あり
+- [Metric of Highlighting the Synchronicity of Time Series and Its Application in Analyzing the Fundamental Frequencies of the Speaker’s Speech Signal](<https://doi.org/10.3390/sym12121943>) — 2020 · E. S. Kataeva, Alexey Yakimuk ほか · article · 抄録あり
+- [A Novel Vocal Training Application using a Virtual Reality Concert Stage and Voice Scoring Algorithm](<https://doi.org/10.5121/csit.2025.150409>) — 2025 · Alana Wu, Andrew Park · conference-paper · 抄録あり
+- [Improving Lyrics Alignment through Joint Pitch Detection](<https://doi.org/10.48550/arxiv.2202.01646>) — 2022 · Jiawen Huang, Emmanouil Benetos ほか · preprint · 抄録あり
+- [The Role of Neural Plasticity in Vocal Skill Acquisition and Learning Among Novice Singers](<https://doi.org/10.21203/rs.3.rs-3426086/v1>) — 2023 · Zhu Hongkun · preprint · 抄録あり
+- [Representation and alignment of sung queries for music information retrieval](<https://doi.org/10.1121/1.4785798>) — 2005 · Norman H. Adams, Gregory H. Wakefield · conference-abstract · 抄録あり
+- [Time Series Alignment For Music Information Retrieval.](<https://doi.org/10.5281/zenodo.1415693>) — 2004 · Norman H. Adams, Mark A. Bartsch ほか · article · 抄録あり
+- [Name that tune: A pilot study in finding a melody from a sung query](<https://doi.org/10.1002/asi.10373>) — 2003 · Bryan Pardo, Jonah Shifrin ほか · article · 抄録あり
+- [Semi-supervised Lyrics and Solo-singing Alignment](<https://doi.org/10.5281/zenodo.1492486>) — 2018 · Chitralekha Gupta, Rong Tong ほか · conference-paper · 抄録あり
+- [Audio-Lyrics Alignment Dataset for Italian Arias](<https://doi.org/10.63317/4cpveetxxtmx>) — 2026 · Pushkar Jajoria, Arianna Graciotti ほか · conference-paper · 抄録あり
+- [Text-to-tune alignment in speech and song](<https://doi.org/10.21437/speechprosody.2002-19>) — 2002 · Karen M. Arnold, Peter W. Jusczyk · conference-paper · 抄録あり
+- [Acoustic Modeling for Automatic Lyrics-to-Audio Alignment](<https://doi.org/10.21437/interspeech.2019-1520>) — 2019 · Chitralekha Gupta, Emre Yılmaz ほか · conference-paper · 抄録あり
+
+## 歌声分離（102件）
+
+- [Separation of Singing Voice From Music Accompaniment for Monaural Recordings](<https://doi.org/10.1109/tasl.2006.889789>) — 2007 · Yipeng Li, DeLiang Wang · article · 抄録あり
+- [A Tandem Algorithm for Singing Pitch Extraction and Voice Separation From Music Accompaniment](<https://doi.org/10.1109/tasl.2011.2182510>) — 2012 · Chao-Ling Hsu, DeLiang Wang ほか · article · 抄録あり
+- [Monaural Singing Voice and Accompaniment Separation Based on Gated Nested U-Net Architecture](<https://doi.org/10.3390/sym12061051>) — 2020 · Haibo Geng, Ying Hu ほか · article · 抄録あり
+- [Unsupervised singing voice separation from music accompaniment using robust principal componenet analysis](<https://doi.org/10.1109/iic.2015.7150974>) — 2015 · Priyanka Umap, Kirti Chaudhari ほか · conference-paper · 抄録あり
+- [Comparative Study of Filter Performance for Separation of Singing Voice from Music Accompaniment](<https://doi.org/10.17148/ijireeice.2015.3412>) — 2015 · Harshada P. Burute, Madhuri A. Patil ほか · article · 抄録あり
+- [Separation of Singing Voice from Music Accompaniment with Unvoiced Sounds Reconstruction for Monaural Recordings](<https://openalex.org/W1513679447>) — 2008 · Chao-Ling Hsu, Jyh‐Shing Roger Jang ほか · article · 題名のみ
+- [Singing pitch extraction and voice separation from music accompaniment using trend estimation and tandem algorithm](<https://doi.org/10.1109/ice-ccn.2013.6528499>) — 2013 · P. Thiruvalar Selvan, V. Vaishnavi · conference-paper · 抄録あり
+- [Singing-voice separation from monaural recordings using robust principal component analysis](<https://doi.org/10.1109/icassp.2012.6287816>) — 2012 · Po-Sen Huang, Scott Deeann Chen ほか · conference-paper · 抄録あり
+- [On the Improvement of Singing Voice Separation for Monaural Recordings Using the MIR-1K Dataset](<https://doi.org/10.1109/tasl.2009.2026503>) — 2009 · Chao-Ling Hsu, Jyh‐Shing Roger Jang · article · 抄録あり
+- [Singing Voice Separation From Monaural Recordings.](<https://doi.org/10.5281/zenodo.1416005>) — 2006 · Yipeng Li, DeLiang Wang · article · 抄録あり
+- [Low-Rank Representation Of Both Singing Voice And Music Accompaniment Via Learned Dictionaries.](<https://doi.org/10.5281/zenodo.1418088>) — 2013 · Yi‐Hsuan Yang · article · 抄録あり
+- [On sparse and low-rank matrix decomposition for singing voice separation](<https://doi.org/10.1145/2393347.2396305>) — 2012 · Yi‐Hsuan Yang · conference-paper · 抄録あり
+- [Multi-Stage Non-Negative Matrix Factorization for Monaural Singing Voice Separation](<https://doi.org/10.1109/tasl.2013.2266773>) — 2013 · Bilei Zhu, Wei Li ほか · article · 抄録あり
+- [Improving Automatic Singing Skill Evaluation with Timbral Features, Attention, and Singing Voice Separation](<https://doi.org/10.1109/icme55011.2023.00111>) — 2023 · Yaolong Ju, Chunyang Xu ほか · conference-paper · 抄録あり
+- [Singing Voice Separation from Music for Stereo Recordings](<https://openalex.org/W2199228319>) — 2009 · Hyun-Tae Kim, Chanhee Lee ほか · article · 抄録あり
+- [Separation of Singing Voice Using Nonnegative Matrix Partial Co-Factorization for Singer Identification](<https://doi.org/10.1109/taslp.2015.2396681>) — 2015 · Ying Hu, Guizhong Liu · article · 抄録あり
+- [Singing Voice Separation Based on Deep Regression Neural Network](<https://doi.org/10.1109/isspit47144.2019.9001837>) — 2019 · Shuqian Yang, Wei-Qiang Zhang · conference-paper · 抄録あり
+- [On the perceptual relevance of objective source separation measures for singing voice separation](<https://doi.org/10.1109/waspaa.2015.7336923>) — 2015 · Udit Gupta, Elliot Moore ほか · conference-paper · 抄録あり
+- [Singing Voice Separation Using RPCA with Weighted $$l_{1}$$ -norm](<https://doi.org/10.1007/978-3-319-53547-0_52>) — 2017 · Il-Young Jeong, Kyogu Lee · conference-paper · 題名のみ
+- [FC-U2-Net: A Novel Deep Neural Network for Singing Voice Separation](<https://doi.org/10.1109/taslp.2022.3140561>) — 2022 · Xin Ni, Jia Ren · article · 抄録あり
+- [Weighted Robust Principal Component Analysis with Gammatone Auditory Filterbank for Singing Voice Separation](<https://doi.org/10.1007/978-3-319-70136-3_90>) — 2017 · Feng Li, Masato Akagi · conference-paper · 題名のみ
+- [Singing voice separation based on U-NET neural network and its application](<https://doi.org/10.54254/2755-2721/75/20240536>) — 2024 · Bruce Wu · article · 抄録あり
+- [Towards Solving the Bottleneck of Pitch-based Singing Voice Separation](<https://doi.org/10.1145/2733373.2806257>) — 2015 · Bilei Zhu, Wei Li ほか · conference-paper · 抄録あり
+- [Singing Voice Separation: A Study on Training Data](<https://doi.org/10.1109/icassp.2019.8683555>) — 2019 · Laure Prétet, Romain Hennequin ほか · conference-paper · 抄録あり
+- [A Comprehensive Exploration of Network-Based Approaches for Singing Voice Separation](<https://doi.org/10.1007/978-981-97-6710-6_38>) — 2024 · S.P Sakthidevi, C. Divya ほか · conference-paper · 題名のみ
+- [SingSong: Generating musical accompaniments from singing](<https://doi.org/10.48550/arxiv.2301.12662>) — 2023 · Chris Donahue, Caillon, Antoine ほか · preprint · 抄録あり
+- [Singing Voice separation from Polyphonic Music Accompanient using Compositional Model](<https://doi.org/10.15662/ijareeie.2015.0402006>) — 2015 · Priyanka Umap, Kirti Chaudhari · article · 抄録あり
+- [SVSGAN: Singing Voice Separation Via Generative Adversarial Network](<https://doi.org/10.1109/icassp.2018.8462091>) — 2018 · Zhe-Cheng Fan, Yen-Lin Lai ほか · conference-paper · 抄録あり
+- [Low-Rank Sparse Representation with Pre-Learned Dictionaries and Side Information for Singing Voice Separation](<https://doi.org/10.4236/apm.2018.84024>) — 2018 · Cheng‐Hong Yang, Hongjuan Zhang · article · 抄録あり
+- [3 directional Inception-ResUNet: Deep spatial feature learning for multichannel singing voice separation with distortion](<https://doi.org/10.1371/journal.pone.0289453>) — 2024 · Dadong Wang, Jie Wang ほか · article · 抄録あり
+- [MambaVoice: Lightweight Audiovisual Singing Voice Separation Via A Hybrid Mamba-Transformer Model](<https://doi.org/10.48550/arxiv.2609.26635>) — 2026 · Adithi Shankar Sivasankar, Gopika Krishnan ほか · preprint · 抄録あり
+- [Impact of Minimum Hyperspherical Energy Regularization on Time-Frequency Domain Networks for Singing Voice Separation](<https://openalex.org/W3131339034>) — 2020 · Neil Shah, Dharmeshkumar M. Agrawal · article · 抄録あり
+- [Semi-Supervised Singing Voice Separation With Noisy Self-Training](<https://doi.org/10.1109/icassp39728.2021.9413723>) — 2021 · Zhepei Wang, Ritwik Giri ほか · conference-paper · 抄録あり
+- [Exploring Aligned Lyrics-Informed Singing Voice Separation](<https://doi.org/10.48550/arxiv.2008.04482>) — 2020 · Chang-Bin Jeon, Hyeong-Seok Choi ほか · preprint · 抄録あり
+- [Monaural Singing Voice Separation by Non-negative Matrix Partial Co-Factorization with Temporal Continuity and Sparsity Criteria](<https://doi.org/10.1007/978-3-319-42297-8_4>) — 2016 · Ying Hu, Liejun Wang ほか · conference-paper · 題名のみ
+- [Hybrid Deep Learning Model for Singing Voice Separation](<https://doi.org/10.13164/mendel.2021.2.044>) — 2021 · Rusul Amer, Ahmed Al Tmeme · article · 抄録あり
+- [Monaural Singing Voice Separation Using Robust Principal Component Analysis with Weighted Values](<https://doi.org/10.46300/9106.2021.15.5>) — 2021 · Feng Li, Hao Chang · article · 抄録あり
+- [A Novel Singing Voice Separation Method Based on Sparse Non-Negative Matrix Factorization and Low-Rank Modeling](<https://openalex.org/W2936437257>) — 2019 · Samira Mavaddati · article · 抄録あり
+- [Hybrid Y-Net Architecture for Singing Voice Separation](<https://doi.org/10.23919/eusipco58844.2023.10290066>) — 2023 · Rashen Fernando, Pamudu Ranasinghe ほか · conference-paper · 抄録あり
+- [Research on Singing Voice Detection Based on a Long-Term Recurrent Convolutional Network with Vocal Separation and Temporal Smoothing](<https://doi.org/10.3390/electronics9091458>) — 2020 · Xulong Zhang, Yi Yu ほか · article · 抄録あり
+- [Separation and Classification of Harmonic Sounds for Singing Voice Detection](<https://doi.org/10.1007/978-3-642-33275-3_87>) — 2012 · Martín Rocamora, Álvaro Pardo · conference-paper · 題名のみ
+- [Unsupervised Single-Channel Singing Voice Separation with Weighted Robust Principal Component Analysis Based on Gammatone Auditory Filterbank and Vocal Activity Detection](<https://doi.org/10.3390/s23063015>) — 2023 · Feng Li, Yujun Hu ほか · article · 抄録あり
+- [Singing Voice Separation Using Interpretable Deep Learning](<https://doi.org/10.5281/zenodo.7116025>) — 2022 · Christos Filippidis · dissertation · 抄録あり
+- [An Overview of Lead and Accompaniment Separation in Music](<https://doi.org/10.1109/taslp.2018.2825440>) — 2018 · Zafar Rafii, Antoine Liutkus A ほか · article · 抄録あり
+- [A diffusion-inspired training strategy for singing voice extraction in the waveform domain](<https://doi.org/10.5281/zenodo.7316753>) — 2022 · Genís Plaja-Roglans, Marius Miron ほか · conference-paper · 抄録あり
+- [Hybrid dual-path network: Singing voice separation in the waveform domain by combining Conformer and Transformer architectures](<https://doi.org/10.1016/j.specom.2024.103171>) — 2024 · Chunxi Wang, Maoshen Jia ほか · article · 題名のみ
+- [University of Rochester Audio-Visual Solo Singing Performance (URSing) Dataset](<https://doi.org/10.5281/zenodo.6404998>) — 2022 · Bochen Li, Yuxuan Wang ほか · dataset · 抄録あり
+- [Singer Identification of Pop Music with Singing-voice Separation by RPCA](<https://doi.org/10.15002/00021518>) — 年不明 · Lu, Xing · article · 抄録あり
+- [Neural Vocoder Feature Estimation for Dry Singing Voice Separation](<https://doi.org/10.23919/apsipaasc55919.2022.9980093>) — 2022 · Jaekwon Im, Soonbeom Choi ほか · conference-paper · 抄録あり
+- [Continual Learning for Singing Voice Separation with Human in the Loop Adaptation](<https://doi.org/10.48550/arxiv.2512.02432>) — 2025 · Ankur Gupta, Rai, Anshul ほか · preprint · 抄録あり
+- [Real-Time Online Singing Voice Separation From Monaural Recordings Using Robust Low-Rank Modeling.](<https://doi.org/10.5281/zenodo.1414819>) — 2012 · Pablo Sprechmann, Alexander M. Bronstein ほか · article · 抄録あり
+- [Towards Unified Song Generation and Singing Voice Conversion with Accompaniment Co-Generation](<https://doi.org/10.21437/interspeech.2026-481>) — 2026 · Ziyu Zhang, Chunyu Qiang ほか · conference-paper · 抄録あり
+- [Extracting singing voice from music recordings by cascading audio decomposition techniques](<https://doi.org/10.1109/icassp.2015.7177945>) — 2015 · Jonathan Driedger, Meinard Müller · conference-paper · 抄録あり
+- [Improving Singing Voice Separation with the Wave-U-Net Using Minimum Hyperspherical Energy](<https://doi.org/10.1109/icassp40776.2020.9053424>) — 2020 · Joaquin Perez-Lapillo, O.A. Galkin ほか · conference-paper · 抄録あり
+- [Improving singing voice separation using Deep U-Net and Wave-U-Net with data augmentation](<https://doi.org/10.23919/eusipco.2019.8902810>) — 2019 · Alice Cohen-Hadria, Axel Röebel ほか · conference-paper · 抄録あり
+- [Singing voice identification and lyrics transcription for music information retrieval invited paper](<https://doi.org/10.1109/sped.2013.6682644>) — 2013 · Annamaria Mesaros · conference-paper · 抄録あり
+- [A Survey on: Sound Source Separation Methods](<https://openalex.org/W7216933771>) — 2016 · Ms. Monali R. Pimpale, Prof. Shanthi Therese ほか · article · 抄録あり
+- [SingFake: Singing Voice Deepfake Detection](<https://doi.org/10.1109/icassp48485.2024.10448184>) — 2024 · Yongyi Zang, You Zhang ほか · conference-paper · 抄録あり
+- [Evolving Multi-Resolution Pooling CNN for Monaural Singing Voice Separation](<https://doi.org/10.1109/taslp.2021.3051331>) — 2021 · Weitao Yuan, Bofei Dong ほか · article · 抄録あり
+- [SINGING VOICE SEPARATION BASED ON NON-VOCAL INDEPENDENT COMPONENT SUBTRACTION AND AMPLITUDE DISCRIMINATION](<https://openalex.org/W2306893709>) — 2010 · Stratis Sofianos, Aladdin M. Ariyaeeinia ほか · conference-paper · 抄録あり
+- [Depthwise Separable Convolutions Versus Recurrent Neural Networks for Monaural Singing Voice Separation](<https://doi.org/10.1109/mmsp48831.2020.9287169>) — 2020 · Pyry Pyykkönen, Styliannos I. Mimilakis ほか · conference-paper · 抄録あり
+- [A Unified Method for Vocal Source Separation From Stereophonic Music Signals](<https://openalex.org/W2401610501>) — 2010 · Minje Kim, In-Seon Jang ほか · article · 抄録あり
+- [MODELLING AND SEPARATION OF SINGING VOICE BREATHINESS IN POLYPHONIC MIXTURES](<https://openalex.org/W421537864>) — 2013 · Ricard Marxer, Jordi Janer · article · 抄録あり
+- [Vocal Ontogeny in Neotropical Singing Mice (Scotinomys)](<https://doi.org/10.1371/journal.pone.0113628>) — 2014 · Polly Campbell A, Bret S. Pasch ほか · article · 抄録あり
+- [Vocal Source Separation for Carnatic Music](<https://doi.org/10.5281/zenodo.8380378>) — 2023 · Adithi Shankar Sivasankar · dissertation · 抄録あり
+- [A New Approach to Measure Vocal Tract Resonances. Application to a Modern Singing Study](<https://openalex.org/W4293568238>) — 2022 · Timothée Maison, Fabrice Silva ほか · conference-paper · 抄録あり
+- [RMVPE: A Robust Model for Vocal Pitch Estimation in Polyphonic Music](<https://doi.org/10.21437/interspeech.2023-528>) — 2023 · Haojie Wei, Xueke Cao ほか · conference-paper · 抄録あり
+- [Multi-Accent Mandarin Dry-Vocal Singing Dataset: Benchmark for Singing Accent Recognition](<https://doi.org/10.1145/3746027.3758210>) — 2025 · Zihao Wang, Shulei Ji ほか · conference-paper · 抄録あり
+- [On drawing a line through the spectrogram: how do we understand deficits of vocal pitch imitation?](<https://doi.org/10.3389/fnhum.2015.00271>) — 2015 · Peter Q. Pfordresher, Pauline Larrouy-Maestri · article · 抄録あり
+- [RobustSVC: HuBERT-Based Melody Extractor and Adversarial Learning for Robust Singing Voice Conversion](<https://doi.org/10.1109/iscslp63861.2024.10800547>) — 2024 · Wei Chen, Xintao Zhao ほか · conference-paper · 抄録あり
+- [Singing voice separation by harmonic modeling](<https://openalex.org/W2578272299>) — 2016 · Georgi Bogomilov Dzhambazov, Xavier Serra · conference-paper · 抄録あり
+- [Robust feature extraction for automatic recognition of vibrato singing in recorded polyphonic music](<https://doi.org/10.1109/icassp.2012.6287823>) — 2012 · Felix Johannes Weninger, Noam Amir ほか · conference-paper · 抄録あり
+- [Blind monaural singing voice separation using rank-1 constraint robust principal component analysis and vocal activity detection](<https://doi.org/10.1016/j.neucom.2019.04.030>) — 2019 · Feng Li, Masato Akagi · article · 題名のみ
+- [Design and Evaluation of a Real-Time Audio Source Separation Algorithm to Remix Music for Cochlear Implant Users](<https://doi.org/10.3389/fnins.2020.00434>) — 2020 · Sina Tahmasebi, Tom Gajȩcki ほか · article · 抄録あり
+- [Singing Voice Analysis and Synthesis System through Glottal Excited Formant Resonators.](<https://openalex.org/W2248051299>) — 1997 · Piero Pierucci, Andrea Paladin · conference-paper · 抄録あり
+- [Singer-Informed Vocal Source Separation for Multi-Singer Music Mixtures](<https://doi.org/10.48550/arxiv.2608.14516>) — 2026 · Jocelyn Xu, Minje Kim · preprint · 抄録あり
+- [Neural Correlates of Vocal Pitch Compensation in Individuals Who Stutter](<https://doi.org/10.3389/fnhum.2020.00018>) — 2020 · Anastasia G. Sares, Mickael L. D. Deroche ほか · article · 抄録あり
+- [A Study of Using Deep Learning Technology to Improve the Accuracy of Polyphonic Singing in Community Choirs](<https://doi.org/10.2478/amns-2025-0036>) — 2025 · Yue Li, Dan Wang · article · 抄録あり
+- [Generating Separated Singing Vocals Using a Diffusion Model Conditioned on Music Mixtures](<https://doi.org/10.1109/waspaa66052.2025.11230940>) — 2025 · Genís Plaja-Roglans, Yun-Ning Amy Hung ほか · conference-paper · 抄録あり
+- [Vocal Separation in Music Using SVM and Selective Frequency Subtraction](<https://doi.org/10.13067/jkiecs.2015.10.1.1>) — 2015 · Hyun-Tae Kim · article · 抄録あり
+- [A Modular Pipeline for Cross-Lingual Singing Voice Translation with Subjective Evaluation](<https://doi.org/10.1109/wi-iat67162.2025.00105>) — 2025 · Khush Agarwal, Jonathan Hoyin Chan · conference-paper · 抄録あり
+- [A Hierarchical Approach To Music Analysis And Source Separation](<https://openalex.org/W2220290416>) — 2012 · Balaji Thoshkahna · dissertation · 抄録あり
+- [Separation of Vocal and Non-Vocal Components from Audio Clip Using Correlated Repeated Mask (CRM)](<https://openalex.org/W2750989137>) — 2017 · Mohan Kumar Kanuri · article · 抄録あり
+- [Zero-Shot Duet Singing Voices Separation with Diffusion Models](<https://doi.org/10.48550/arxiv.2311.07345>) — 2023 · Chin-Yun Yu, Emilian Postolache ほか · preprint · 抄録あり
+- [Vocal Separation Using Selective Frequency Subtraction Considering with Energies and Phases](<https://doi.org/10.5909/jbe.2015.20.3.408>) — 2015 · Hyuntae Kim, Jang‐Sik Park · article · 抄録あり
+- [Vocal Harmony Separation Using Time-Domain Neural Networks](<https://doi.org/10.21437/interspeech.2021-1531>) — 2021 · Saurjya Sarkar, Emmanouil Benetos ほか · conference-paper · 抄録あり
+- [Joint Optimization of Masks and Deep Recurrent Neural Networks for Monaural Source Separation](<https://doi.org/10.1109/taslp.2015.2468583>) — 2015 · Po-Sen Huang, Minje Kim ほか · article · 抄録あり
+- [Feature separation of music across diverse dataset: a comparative perspective](<https://doi.org/10.11591/eei.v14i5.9962>) — 2025 · Sakthidevi Shunmugalingam Parvathi, C. Divya · article · 抄録あり
+- [Stripe-Transformer: deep stripe feature learning for music source separation](<https://doi.org/10.1186/s13636-022-00268-1>) — 2023 · Jiale Qian, Xinlu Liu ほか · article · 抄録あり
+- [Musical source separation with deep learning and large-scale datasets](<https://openalex.org/W3113133132>) — 2019 · Anna K. Jansson · dissertation · 抄録あり
+- [Data-efficient approaches for audio classification and separation](<https://openalex.org/W7220759671>) — 2023 · Zhepei Wang · article · 抄録あり
+- [Human Voice and Background Music Separation Python App.](<https://doi.org/10.22214/ijraset.2019.5322>) — 2019 · Prajakta Rode · article · 抄録あり
+- [Singing voice separation for mono-channel music using Non-negative Matrix Factorization](<https://doi.org/10.1109/atc.2008.4760565>) — 2008 · Angkana Chanrungutai, Chotirat Ann Ratanamahatana · conference-paper · 抄録あり
+- [MULTIMODAL ANALYSIS: Informed content estimation and audio source separation](<https://doi.org/10.48550/arxiv.2104.13276>) — 2021 · Gabriel Meseguer-Brocal · preprint · 抄録あり
+- [Singing Voice Separation in Mono-Channel Music](<https://doi.org/10.1109/iscit.2008.4700194>) — 2008 · Angkana Chanrungutai, Chotirat Ann Ratanamahatana · conference-paper · 抄録あり
+- [Study of Algorithms for Separation of SingingVoice from Music](<https://doi.org/10.15680/ijircce.2015.0303088>) — 2015 · Madhuri A. Patil, Harshada P. Burute ほか · article · 抄録あり
+- [Single-Channel Blind Source Separation for Singing Voice Detection: A Comparative Study](<https://doi.org/10.48550/arxiv.1805.01201>) — 2018 · Dominique Fourer, Geoffroy G. Peeters · preprint · 抄録あり
+- [Source Separation Using Dilated Time-Frequency DenseNet for Music Identification in Broadcast Contents](<https://doi.org/10.3390/app10051727>) — 2020 · Woon-Haeng Heo, Hyemi Kim ほか · article · 抄録あり
+- [Informed audio source separation from compressed linear stereo mixtures](<https://openalex.org/W1529696303>) — 2011 · Laurent Girin B, Jonathan Pinel · conference-paper · 抄録あり
+- [Wave-U-Net: A Multi-Scale Neural Network for End-to-End Audio Source Separation](<https://doi.org/10.48550/arxiv.1806.03185>) — 2018 · Daniel Stoller, Sebastian Ewert ほか · preprint · 抄録あり
+- [Singer Diarization for Polyphonic Music With Unison Singing](<https://doi.org/10.1109/taslp.2022.3166262>) — 2022 · Hitoshi Suda, Daisuke Saito ほか · article · 抄録あり
+- [Deep Learning Approach for Singer Voice Classification of Vietnamese Popular Music](<https://doi.org/10.1145/3368926.3369700>) — 2019 · Toàn Phạm Văn, Ngoc Tran ほか · conference-paper · 抄録あり
+
+## 換声・音域・表現（118件）
+
+- [Toward a Definition of Male ‘Head’ Register, Passaggio, and ‘Cover’ in Western Operatic Singing](<https://doi.org/10.1159/000266309>) — 2009 · Donald G. Miller, Harm K. Schutte · article · 抄録あり
+- [The influence of whistle register phonation exercises in conditioning the second passaggio of the female singing voice](<https://doi.org/10.17077/etd.kesbfmxx>) — 2013 · Allison Ruth Holmes-Bendixen · dissertation · 抄録あり
+- [Acoustic Analysis for Chest-to-Head Register Transition in Singing Voice](<https://doi.org/10.5120/ijca2019919478>) — 2019 · Reda Elbarougy · article · 抄録あり
+- [Integration of Singing into Voice Therapy](<https://openalex.org/W251396186>) — 2009 · Martin L. Spencer · article · 抄録あり
+- [Laryngeal evidence for the first and second passaggio in professionally trained sopranos](<https://doi.org/10.1371/journal.pone.0175865>) — 2017 · Matthias Echternach, Fabian Burk ほか · article · 抄録あり
+- [The influence of vocal fold mass lesions on the passaggio region of professional singers](<https://doi.org/10.1002/lary.26332>) — 2016 · Matthias Echternach, Fabian Burk ほか · article · 抄録あり
+- [Passaggio Peak Coefficient as an Indicator of Singer Advancement](<https://doi.org/10.20944/preprints202103.0348.v1>) — 2021 · Mateusz Gawlik, Wiesław Wszołek · preprint · 抄録あり
+- [High-speed imaging using rigid laryngoscopy for the analysis of register transitions in professional operatic tenors](<https://doi.org/10.3109/14015439.2014.936499>) — 2014 · Matthias Echternach, Sebastian Dippold ほか · article · 抄録あり
+- [Embodying Voice: Singing Verdi, Singing Wagner](<https://doi.org/10.26686/wgtn.17014502.v1>) — 2018 · Margaret Medlyn · article · 抄録あり
+- [Individual Passaggio Identification Based on Laryngeal Surface Vibration Ratios Measured by Laser Doppler Vibrometer](<https://doi.org/10.3390/app16136499>) — 2026 · Haozhen Wen, Yuan Qin ほか · article · 抄録あり
+- [The Female Primo Passaggio: A Survey of Its Physiology, Psychology, and Pedagogy](<https://openalex.org/W250203689>) — 2012 · Elena Blyskal · article · 抄録あり
+- [Passaggio on chorists’ voice range profile: preliminary study of frequency and intensity](<https://doi.org/10.1590/2317-1782/20232020266en>) — 2023 · Nathália Suellen Valeriano Cardoso, Tatiany Cíntia da Silva Brito ほか · article · 抄録あり
+- [Recent Research in Singing](<https://doi.org/10.53830/vdwe5331>) — 2021 · Donald G. Simonson · article · 抄録あり
+- [Velopharyngeal Port Opening in Western Classical and Musical Theater Treble Singers in the Transition from Middle to Upper Voice (Secondo Passaggio)](<https://openalex.org/W7155758152>) — 年不明 · Alice Jeanne Del Simone · dissertation · 抄録あり
+- [การพัฒนาทักษะการขับร้องเทคนิคการปรับเสียงช่วงเปลี่ยนระยะเสียง (passaggio) ในวัยรุ่น](<https://openalex.org/W7220623696>) — 2023 · Chanoknan Ariya and Pornpan Kaenampornpan · article · 抄録あり
+- [A Review of Vocal Register Comfort, Passaggio Mastery, and Performance Anxiety Among Conservatory Opera Department Students](<https://openalex.org/W7172174765>) — 2026 · Cemile  Özlem Kılıç, Arman Artaç · article · 抄録あり
+- [A Pair of Advanced Exercises as a Register Treadmill](<https://openalex.org/W201624067>) — 2013 · Ingo R. Titze · article · 抄録あり
+- [Glottal behavior in the high soprano range and the transition to the whistle register](<https://doi.org/10.1121/1.3664008>) — 2012 · Maëva Garnier, Nathalie Henrich Bernardoni ほか · article · 抄録あり
+- [Vocal tract resonances in singing: Variation with laryngeal mechanism for male operatic singers in chest and falsetto registers](<https://doi.org/10.1121/1.4836255>) — 2014 · Nathalie Henrich Bernardoni, John R. Lindsay Smith ほか · article · 抄録あり
+- [Biomechanics of sound production in high-pitched classical singing](<https://doi.org/10.1038/s41598-024-62598-8>) — 2024 · Matthias Echternach, Fabian Burk ほか · article · 抄録あり
+- [The Current Situation of Speech Level Singing Method in the Popular Singing Major at Xinghai Conservatory of Music, Guangzhou City](<https://openalex.org/W7219484828>) — 2025 · Tao Liming, Nayos Sartjinpong · article · 抄録あり
+- [Development of Vocal Teaching Materials Based on Keroncong Singing Or- naments to Strengthen Western Vocal Technique](<https://doi.org/10.26742/panggung.v27i4.289>) — 2017 · Diah Latifah, Rıta Milyartini · article · 抄録あり
+- [A study of the “i” vowel on tenor passaggio in the aria “Una furtiva lagrima” by Gaetano Donizetti](<https://doi.org/10.31926/but.pa.2021.14.63.2.12>) — 2022 · Marcos SANTOS · article · 抄録あり
+- [The German School of Singing: A Compendium of German Treatises 1848-1965](<https://openalex.org/W2346551453>) — 2016 · Joshua J. Whitener · dissertation · 抄録あり
+- [‘Monkey yodels’—frequency jumps in New World monkey vocalizations greatly surpass human vocal register transitions](<https://doi.org/10.1098/rstb.2024.0005>) — 2025 · Christian T. Herbst, Isao T. Tokuda ほか · article · 抄録あり
+- [A Study on the Development of Singing Notation for Music Education Learners](<https://doi.org/10.30775/kmes.54.1.237>) — 2025 · Korean Music Education Society, Jang Jihyun ほか · article · 抄録あり
+- [The Study of Singing Techniques and Performance of the Aria “Look at Your Loved Ones Again” in the Opera Yimeng Mountain](<https://openalex.org/W7220263500>) — 2025 · Yifan Fan, Akachai Teerapusksiri ほか · article · 抄録あり
+- [Thyroarytenoid and cricothyroid muscular activity in vocal register control](<https://doi.org/10.17077/etd.lg82zt3i>) — 2013 · Darcey M. Hull, Eileen M. Finnegan ほか · dissertation · 抄録あり
+- [Investigating register preferences in the female singer of contemporary commercial music](<https://openalex.org/W2726551063>) — 2017 · Tracey Cooke · dissertation · 抄録あり
+- [Establishing Normative Data on Singing Voice Parameters of Children and Adolescents with Average Singing Activity Using the Voice Range Profile](<https://doi.org/10.1159/000513521>) — 2021 · Tobias Dienerowitz, Thomas Peschel ほか · article · 抄録あり
+- [Comparative speaking, shouting and singing voice range profile measurement: physiological and pathological aspects](<https://doi.org/10.3109/14015439609098879>) — 1996 · T. Hacki · article · 抄録あり
+- [Singing voice range profile: New objective evaluation methods for voice change after thyroidectomy](<https://doi.org/10.1111/coa.13673>) — 2020 · Jungirl Seok, Youn Mi Ryu ほか · article · 抄録あり
+- [Measuring Voice Effects of Vibrato-Free and Ingressive Singing: A Study of Phonation Threshold Pressures](<https://doi.org/10.1016/j.jvoice.2020.07.023>) — 2020 · Lisa Fornhammar, Johan Sundberg ほか · article · 抄録あり
+- [The Singer's Voice Range Profile: Female Professional Opera Soloists](<https://doi.org/10.1016/j.jvoice.2008.12.008>) — 2009 · Anick Lamarche, Sten Ternström ほか · article · 題名のみ
+- [Voice range profile of subglottal pressure in singing: a pilot study](<https://openalex.org/W2610750075>) — 2010 · Nathalie Henrich Bernardoni, Benoît Amy de La Bretêque ほか · conference-paper · 抄録あり
+- [Voice Range Profile Measurements of Speaking, Shouting, and Singing Voices. Historical Development and Clinical Use.](<https://doi.org/10.5112/jjlp.33.192>) — 1992 · T. Hacki, Ernst Loebell · article · 抄録あり
+- [［Acoustic analysis of the voice in singing children］.](<https://openalex.org/W2417271518>) — 2010 · Shilenkova Vv, Korotchenko Vv · article · 抄録あり
+- [Effect of FFP2/3 Masks on Voice Range Profile Measurement and Voice Acoustics in Routine Voice Diagnostics](<https://doi.org/10.1159/000524299>) — 2022 · Guan‐Yuh Ho, Ines Kansy ほか · article · 抄録あり
+- [Not Just Sound II : an Investigation of Singer patient Self-Perceptions Mapped into the Voice Range Profile](<https://openalex.org/W1560486694>) — 2009 · Anick Lamarche, Dominique Morsomme ほか · report · 抄録あり
+- [Clinical Applications and Use of the Voice Range Profile](<https://doi.org/10.1044/vvd17.3.18>) — 2007 · Wendy DeLeo LeBorgne · article · 抄録あり
+- [Comparing the acoustic expression of emotion in the speaking and the singing voice](<https://doi.org/10.1016/j.csl.2013.10.002>) — 2013 · Klaus R. Scherer, Johan Sundberg ほか · article · 題名のみ
+- [Analysing and Understanding the Singing Voice: Recent Progress and Open Questions](<https://doi.org/10.2174/157489311796904709>) — 2011 · Malte Kob, Nathalie Henrich Bernardoni ほか · article · 抄録あり
+- [Effects of Traditional Turkish Music Education on Voice Range Profile and Voice Quality](<https://doi.org/10.36516/jocass.2022.94>) — 2022 · Ayşe Karaoğullarından, Ali Vefa Yücetürk · article · 抄録あり
+- [Effect of singing training on total laryngectomees wearing a tracheoesophageal voice prosthesis](<https://doi.org/10.1590/s0102-86502013000200006>) — 2013 · Fernanda Onofre, Hilton Marcos Alves Ricz ほか · article · 抄録あり
+- [Usefulness of Spectral Range Profile in Quantitative Assessment of Voice Quality in Adults and Children](<https://doi.org/10.19070/2572-732x-1700016>) — 2017 · Nora Šiupšinskienė, H. Lycke · article · 抄録あり
+- [Acoustic Measures of the Singing Voice in Secondary School Students](<https://doi.org/10.31390/gradschool_dissertations.5185>) — 2020 · Wallace, Elizabeth M · dissertation · 抄録あり
+- [Vocal range profile in elderly women with and without voice symptom](<https://doi.org/10.1590/1982-0216/201921418218>) — 2019 · Mariana Rebeka Gomes Queiroz, Adriana de Oliveira Camargo Gomes ほか · article · 抄録あり
+- [Effects of Lax Vox Voice Therapy on Respiration and Phonation in Patients with Parkinson’s Disease](<https://doi.org/10.12963/csd.19638>) — 2019 · Hye Rim Chae, Seong Hee Choi ほか · article · 抄録あり
+- [Morphometric Differences of Vocal Tract Articulators in Different Loudness Conditions in Singing](<https://doi.org/10.1371/journal.pone.0153792>) — 2016 · Matthias Echternach, Fabian Burk ほか · article · 抄録あり
+- [Finding Our Voices, Singing Our Truths: Examining How Quality of Life Domains Manifested in a Singing Group for Autistic Adults](<https://doi.org/10.15845/voices.v20i2.2554>) — 2020 · Laurel Young · article · 抄録あり
+- [Vibrato in Singing Voice: The Link between Source-Filter and Sinusoidal Models](<https://doi.org/10.1155/s1110865704401127>) — 2004 · Ixone Arroabarren, A. Carlosena · article · 抄録あり
+- [Breathing and Singing: Objective Characterization of Breathing Patterns in Classical Singers](<https://doi.org/10.1371/journal.pone.0155084>) — 2016 · Sauro E. Salomoni, Wolbert van den Hoorn ほか · article · 抄録あり
+- [Vibrato Expression Control for Singing Voice Conversion With Improving Independent Control](<https://doi.org/10.1109/taslpro.2026.3705561>) — 2026 · Joon-Seung Choi, Dong-Min Byun ほか · article · 抄録あり
+- [OVERLAP OF HEARING AND VOICING RANGES IN SINGING.](<https://openalex.org/W174754725>) — 2005 · Eric J. Hunter, Ingo R. Titze · article · 抄録あり
+- [From Muscles to Singing - The activity of accessory breathing muscles and thorax movement in classical singing](<https://openalex.org/W574603329>) — 2005 · Viggo Pettersen · dissertation · 抄録あり
+- [Phoneme-Level Prosody Anchoring for Emotion-Preserving Singing Voice Conversion](<https://doi.org/10.66238/seais.v2i1.60>) — 2026 · Valeria Jiménez Ramos · article · 抄録あり
+- [The implications of intensive singing training on the vocal health and development of boy choristers in an English cathedral choir](<https://openalex.org/W81806478>) — 2010 · Jenevora Williams · dissertation · 抄録あり
+- [Ventricular-Fold Dynamics in Human Phonation](<https://doi.org/10.1044/2014_jslhr-s-12-0418>) — 2014 · Lucie Bailly, Nathalie Henrich Bernardoni ほか · article · 抄録あり
+- [ParkinSong: A Controlled Trial of Singing-Based Therapy for Parkinson’s Disease](<https://doi.org/10.1177/1545968319847948>) — 2019 · Jeanette Tamplin, Meg E. Morris ほか · article · 抄録あり
+- [The Characterization of the Vibrato in Lyric and Sertanejo Singing Styles: Acoustic and Perceptual Auditory Aspects](<https://doi.org/10.1016/j.jvoice.2008.04.002>) — 2008 · Adriana de Almeida Bezerra, Sabrina Cukier‐Blaj ほか · article · 題名のみ
+- [Freddie Mercury—acoustic analysis of speaking fundamental frequency, vibrato, and subharmonics](<https://doi.org/10.3109/14015439.2016.1156737>) — 2016 · Christian T. Herbst, Stellan Hertegård ほか · article · 抄録あり
+- [Vibrato in Trained Male Singing Voices](<https://openalex.org/W142002208>) — 2006 · Gordana Varošanec‐Škarić · article · 抄録あり
+- [The physics of singing vibrato*](<https://doi.org/10.1088/1361-6552/aa6d99>) — 2017 · Christa R Michel, Michael J. Ruiz · article · 抄録あり
+- [Influence of Emotional Expression, Loudness, and Gender on the Acoustic Parameters of Vibrato in Classical Singers](<https://doi.org/10.1016/j.jvoice.2012.02.006>) — 2012 · Marco Guzmán, Jayme Rose Dowdall ほか · article · 題名のみ
+- [Lieder singers delay vibrato onset: some acoustic evidence.](<https://openalex.org/W2188833057>) — 2010 · Lynette Johnson-Read, Emery Schubert · article · 抄録あり
+- [Acoustic expression of emotions in vocal performance: Vibrato variability in emotional singing styles](<https://doi.org/10.1250/ast.43.201>) — 2022 · Liu JieYing, Toru Kamekawa ほか · article · 題名のみ
+- [Singing in Space(s): Singing performance in real and virtual acoustic environments - Singers' evaluation, performance analysis and listeners' perception](<https://openalex.org/W1494714977>) — 2014 · Judith Brereton · dissertation · 抄録あり
+- [A Comparison of Countertenor Singing at Various Professional Levels Using Acoustic, Electroglottographic, and Videofluoroscopic Methods](<https://doi.org/10.1016/j.jvoice.2024.03.033>) — 2024 · Tiago Lima Bicalho Cruz, Marek Frič ほか · article · 抄録あり
+- [Acoustic Study of Vibrato in “Hezhou Hua’er”](<https://doi.org/10.2991/978-94-6463-172-2_212>) — 2023 · Li Ma, Jing Wang ほか · book-chapter · 抄録あり
+- [Aerodynamic Study of Vibrato and Voluntary “Straight Tone” Pairs in Singing](<https://doi.org/10.1121/1.1975892>) — 1971 · Shigenobu Iwata, John Large · conference-abstract · 抄録あり
+- [The Role of Vibrato in Group Singing: A Systematic Review](<https://doi.org/10.1016/j.jvoice.2022.11.004>) — 2022 · Gerardo Acosta Martínez, Helena Daffern · review · 抄録あり
+- [Blend in Singing Ensemble Performance: Vibrato Production in a Vocal Quartet](<https://doi.org/10.1016/j.jvoice.2016.09.007>) — 2016 · Helena Daffern · article · 題名のみ
+- [Speech-to-Singing Synthesis: Converting Speaking Voices to Singing Voices by Controlling Acoustic Features Unique to Singing Voices](<https://doi.org/10.1109/aspaa.2007.4393001>) — 2007 · Takeshi Saitou, Masataka Goto ほか · conference-paper · 抄録あり
+- [Assessing acoustic parameters in Early Music and Western Operatic singing](<https://doi.org/10.58874/saat.2022.209>) — 2023 · Silvia Capobianco, Orietta Calcinoni ほか · conference-paper · 抄録あり
+- [Interpretable Singing Emotion Recognition Using Acoustic and Vocal Technique Features](<https://doi.org/10.48550/arxiv.2610.32629>) — 2026 · Fotini Kiriakopoulou, Vassilis Lyberatos ほか · preprint · 抄録あり
+- [A Preliminary Investigation into the Current Status and Prospects of Visual Analysis of Acoustic Properties for the Singing Voice](<https://doi.org/10.3233/faia241446>) — 2024 · Jie Hua, Wei Yi · book-chapter · 抄録あり
+- [The Effects of Emotion on Acoustic Characteristics of Vocal Vibrato in Trained Singers](<https://openalex.org/W846038851>) — 2013 · Sharee Oakes Holmes · article · 抄録あり
+- [Emotional and Social Signals in Multimedia: Vibrato Variations in Classical Singing](<https://doi.org/10.65286/icic.v21i2.73036>) — 2025 · JieYing Liu · conference-paper · 抄録あり
+- [Vibrato Characteristics and Frequency Histogram Envelopes in Beijing Opera Singing](<https://openalex.org/W2570666275>) — 2015 · L Yang, Mi Tian ほか · conference-paper · 題名のみ
+- [Practical determination of acoustic parameters of the singing voice implemented in the interactive analysis software EVOCANTO .](<https://doi.org/10.1121/1.3508125>) — 2010 · Felipe Orduña-Bustamante, Gisela Gracida Olvera · conference-abstract · 抄録あり
+- [Analysis-by-Performance: Gesturally-Controlled Voice Synthesis as an Input for Modelling of Vibrato in Singing](<https://openalex.org/W2266850800>) — 2011 · Nicolas d’Alessandro, Thierry Dutoit ほか · conference-paper · 抄録あり
+- [Singing Voice Synthesis with Vibrato Modeling and Latent Energy Representation](<https://doi.org/10.1109/mmsp55362.2022.9948936>) — 2022 · Yingjie Song, Wei Guo Song ほか · conference-paper · 抄録あり
+- [Using Singing Voice Vibrato as a Control Parameter in a Chamber Opera](<https://openalex.org/W2229215382>) — 2015 · Anna Einarsson, Anders Friberg · conference-paper · 抄録あり
+- [Acoustic Models for the Analysis and Synthesis of the Singing Voice](<https://openalex.org/W2515774636>) — 2005 · Matthew Eric Lee · dissertation · 抄録あり
+- [Does Vibrato Define Genre or Vice Versa? A Novel Parametric Approach to Vocal Vibrato Analysis](<https://doi.org/10.1016/j.jvoice.2025.02.046>) — 2025 · Theodora Nestorova, Ivan A. Nestorov ほか · article · 抄録あり
+- [Investigation of singing with and without vibrato, using high-speed videolaryngoscopy and electroglottography](<https://doi.org/10.1121/10.0041893>) — 2025 · Isabella Gantner, Sophia Gantner ほか · article · 抄録あり
+- [Vibrato Characteristics in Prepubescent Professional Male Singers](<https://doi.org/10.1044/vvd12.2.21>) — 2002 · Linda M. Carroll · article · 抄録あり
+- [Effects of Gesture Height on Individual and Ensemble Singing: Acoustic and Perceptual Measures](<https://openalex.org/W7113259206>) — 2014 · 著者不明 · article · 抄録あり
+- [Seeing the Singing Voice: The Current State of Vocal Data Visualisation](<https://doi.org/10.1109/iv68685.2025.00039>) — 2025 · Jie Hua, Wei Yi · conference-paper · 抄録あり
+- [Pitch-based acoustic feature analysis for the discrimination of speech and monophonic singing](<https://openalex.org/W1486187507>) — 2002 · David Gerhard · conference-paper · 抄録あり
+- [Aerodynamic and Acoustic Study of the Vocal Register of the Singing Voice](<https://doi.org/10.5426/larynx1989.6.1_24>) — 1994 · Haruhito Saida, Satoshi Imaizumi ほか · article · 抄録あり
+- [Acoustic Characteristics of Singing Voice and Behavior of the Hypopharynx](<https://doi.org/10.5631/jibirinsuppl1986.1993.supplement61_96>) — 1993 · Naoya Takeda, Gen Ohyama ほか · article · 抄録あり
+- [A Longitudinal Ageing Analysis of Vocal Parameters of Singing Voice of Female Playback Singer](<https://doi.org/10.35940/ijeat.c5012.029320>) — 2020 · Deepali Yoginath Loni, Shaila Subbaraman · article · 抄録あり
+- [Vibrato rate variability in three professional singing styles: Opera, Rock and Brazilian country](<https://doi.org/10.1121/1.4801034>) — 2013 · Guilherme Pecoraro, Daniella Franco Curcio ほか · conference-paper · 抄録あり
+- [Acoustic comparison of soprano solo and choir singing](<https://doi.org/10.1121/1.2023474>) — 1986 · Thomas D. Rossing, Johan Sundberg ほか · conference-abstract · 抄録あり
+- [Controlling vocal vibrato: a feasibility study of vibrato modulation using selective electrical stimulation of the larynx](<https://doi.org/10.3389/frvir.2026.1869451>) — 2026 · Daigo Uchida, Seito Matsubara ほか · article · 抄録あり
+- [Acoustical properties in inhaling singing: A case-study](<https://doi.org/10.1016/j.phmed.2017.02.001>) — 2017 · Françoise Vanhecke, Mieke Moerman ほか · article · 抄録あり
+- [SOME CHARACTERISTICS OF MARĖ NAVICKIENĖ’S (DZŪKIJA, LITHUANIA) SINGING STYLE](<https://doi.org/10.33287/222601>) — 2026 · Rytis Ambrazevičius · article · 抄録あり
+- [The effects of physiological adjustments on the perceptual and acoustical characteristics of vibrato as a model of vocal tremor](<https://doi.org/10.1121/1.4967454>) — 2016 · Rosemary A. Lester‐Smith, Brad H. Story · article · 抄録あり
+- [Introduction to database of traditional Japanese singing with examples of comparative studies on formant shifts and vibrato among genres](<https://doi.org/10.1250/ast.29.58>) — 2008 · Ichiro Nakayama, Masuzo Yanagida · article · 抄録あり
+- [Performing Lieder: Expert Perspectives and Comparison of Vibrato and Singer's Formant With Opera Singers](<https://doi.org/10.1016/j.jvoice.2014.10.020>) — 2015 · Lynette Johnson-Read, Anthony Chmiel ほか · article · 題名のみ
+- [Acoustic markers of emotional expression in professional lyrical singing](<https://doi.org/10.3389/fpsyg.2026.1880734>) — 2026 · Carlos Hugo Criado del Valle · article · 抄録あり
+- [AERODYNAMICS OF VOCAL VIBRATO](<https://doi.org/10.13140/rg.2.2.30784.38409>) — 2017 · Srihimaja Nandamudi, Ronald Callaway Scherer · article · 抄録あり
+- [An Acoustic and Aerodynamic Study of Diatonic Scale Singing in a Professional Female Soprano](<https://openalex.org/W2300306204>) — 2009 · Haidee Lynn Chua Tan · article · 抄録あり
+- [Effects of Historical Recording Technology on Vibrato in Modern-Day Opera Singers](<https://doi.org/10.1016/j.jvoice.2020.07.022>) — 2020 · Joshua D. Glasner, Aaron M. Johnson · article · 題名のみ
+- [Analysis of acoustic features affecting singing-voice perception and its application to singing-voice synthesis from speaking-voice using STRAIGHT](<https://doi.org/10.1121/1.4787139>) — 2006 · Takeshi Saitou, Masashi Unoki ほか · conference-abstract · 抄録あり
+- [Emotions in the singing voice: Acoustic cues for joy, fear, anger, and sadness](<https://doi.org/10.1121/1.426229>) — 1999 · Esther J. Langeheinecke, Hans‐Ulrich Schnitzler ほか · conference-abstract · 抄録あり
+- [Acoustical Study of Isoparametric Tones in the Female Chest and Middle Registers in Singing](<https://doi.org/10.1121/1.1971679>) — 1969 · John Large · conference-abstract · 抄録あり
+- [Effect of the glottal source and the vocal tract on the partials amplitude of vibrato in male voices](<https://doi.org/10.1121/1.2177584>) — 2006 · Ixone Arroabarren, A. Carlosena · article · 抄録あり
+- [Popular Singing in Chinese Original Musicals: An Acoustic Analysis of Vocal Characteristics and Emotional Expression](<https://doi.org/10.37134/impac.v2.15.2024>) — 2024 · Lujing Zheng, Sumathi Maniam Raj ほか · conference-paper · 抄録あり
+- [Computational modelling and analysis of vibrato and portamento in expressive music performance](<https://openalex.org/W2744337652>) — 2017 · Luwei Yang · dissertation · 抄録あり
+- [Acoustic concomitants of emotional expression in operatic singing: The case of lucia in Ardi gli incensi](<https://doi.org/10.1016/s0892-1997(05)80232-2>) — 1995 · Hervine Siegwart, Klaus R. Scherer · article · 題名のみ
+- [Comparing Contemporary Commercial and Classical Styles: Emotion Expression in Singing](<https://doi.org/10.1016/j.jvoice.2019.10.002>) — 2019 · Tua Hakanpää, Teija Waaramaa ほか · article · 題名のみ
+- [Identifying Emotions in Opera Singing: Implications of Adverse Acoustic Conditions](<https://doi.org/10.5072/zenodo.252254>) — 2018 · Emilia Parada‐Cabaleiro, Maximilian Schmitt ほか · book-chapter · 抄録あり
+- [Source-Aware Evaluation of SVQTD-Defined Singing Attributes: Held-Aria Transfer, Imbalance Tradeoffs, and Acoustic Evidence](<https://doi.org/10.1109/access.2026.3732671>) — 2026 · Kehang Li, Lihong Zuo ほか · article · 抄録あり
+- [Artistic Vibrato and Tremolo: A Survey of the Literature](<https://openalex.org/W2571154871>) — 1983 · Marian L. McLane · dissertation · 抄録あり
+- [Complexity of Vocal Vibrato in Opera and Jazz Recordings: Insights From Entropy and Recurrence Analyses](<https://doi.org/10.1016/j.jvoice.2023.11.020>) — 2023 · Gerardo Acosta Martínez, Helena Daffern · article · 抄録あり
+- [CPPS and Voice-Source Parameters: Objective Analysis of the Singing Voice](<https://doi.org/10.1016/j.jvoice.2021.12.010>) — 2022 · Calvin Peter Baker, Johan Sundberg ほか · article · 抄録あり
+
+## 練習フィードバック（95件）
+
+- [The effect of visual and auditory feedback on adult poor-pitch remediation](<https://doi.org/10.1177/03057356211026730>) — 2021 · Jacob Berglin, Peter Q. Pfordresher ほか · article · 抄録あり
+- [AI-assisted feedback and reflection in vocal music training: effects on metacognition and singing performance](<https://doi.org/10.3389/fpsyg.2025.1598867>) — 2025 · Wen Li, Xuerong Cui ほか · article · 抄録あり
+- [Real-Time Feedback Application for Musical Pitch Training in Deaf Individuals Using Knowledge of Results](<https://doi.org/10.1109/access.2025.3641710>) — 2025 · Ji Hyun Yi, Minji Hwang ほか · article · 抄録あり
+- [VoxLabs: Real-Time Vocal Trainer](<https://openalex.org/W7110673172>) — 2024 · Danturthi, Madhav, Galia, Aidan · article · 抄録あり
+- [Vocal qualities in female singing](<https://openalex.org/W2462768567>) — 1995 · Michelle Evans · dissertation · 抄録あり
+- [Does Real-Time Visual Feedback Enhance Perceived Aspects of Choral Performance?](<https://openalex.org/W147112298>) — 2012 · John P. Nix, Amy Mathews-Muttwill · article · 抄録あり
+- [Effects of Training in Vocalises on Singing Performance](<https://openalex.org/W2602486123>) — 2005 · Ruchita Rao · article · 抄録あり
+- [Functional role of delta and theta band oscillations for auditory feedback processing during vocal pitch motor control](<https://doi.org/10.3389/fnins.2015.00109>) — 2015 · Roozbeh Behroozmand, Nadine Ibrahim ほか · article · 抄録あり
+- [Lip Trill Effects on Vocal Function, Vocal Pitch, and Harmonics-to-Noise Ratio: A Multiple Baseline Study of Three Vocally Healthy Females](<https://doi.org/10.47895/amp.vi0.3913>) — 2022 · Ma Royce Chua-Lawas, Esmerita Rotor · article · 抄録あり
+- [Bihemispheric network dynamics coordinating vocal feedback control](<https://doi.org/10.1002/hbm.23114>) — 2016 · Naomi S. Kort, Pablo Cuesta ほか · article · 抄録あり
+- [Effects of auditory feedback and real-time visual feedback on second language tone learning](<https://openalex.org/W1203812937>) — 2014 · Li-Hsin Ning · article · 抄録あり
+- [Intermittent theta burst stimulation over right somatosensory larynx cortex enhances vocal pitch‐regulation in nonsingers](<https://doi.org/10.1002/hbm.24515>) — 2019 · Sebastian Finkel, Ralf Veit ほか · article · 抄録あり
+- [Solo Singing Technique & Choral Singing Technique in Undergraduate Vocal Performance Majors: A Pedagogical Discussion](<https://openalex.org/W250739882>) — 2008 · Gwen Coleman Detwiler · article · 抄録あり
+- [SINGING PEDAGOGY AND CONTEMPORARY VOCAL MUSIC: A TROUBLED RELATIONSHIP](<https://doi.org/10.37334/eras.v8i2.125>) — 2017 · Nicolás Alessandroni, Camila María Beltramone ほか · article · 抄録あり
+- [The Impact of Training Aids on Aerodynamic and Acoustic Measures in Singing](<https://openalex.org/W2943197928>) — 2019 · Julie Kaldor Grives · article · 抄録あり
+- [Aural feedback, Vocal technique, and Creativity](<https://openalex.org/W1486978479>) — 2013 · Nicholas Bannan · conference-paper · 抄録あり
+- [Three Professional Singers’ Vocal Tract Dimensions in Operatic Singing, Kulning, and Edge—A Multiple Case Study Examining Loud Singing](<https://doi.org/10.1016/j.jvoice.2022.01.024>) — 2022 · Tero Ikävalko, Anne-Maria Laukkanen ほか · article · 抄録あり
+- [TruVox Web-Based Software for Vocal Pitch Training in Transgender Women: Development and Single-Session Evaluations](<https://doi.org/10.2196/73841>) — 2025 · Sam R Weese, Mary E Wilkens ほか · article · 抄録あり
+- [Optimization of Diversified Teaching Mode of Vocal Singing in Colleges and Universities by Integrating Audio-visual and Multi-sensory Senses](<https://doi.org/10.2478/amns.2023.2.01638>) — 2023 · Yanlin Zhang · article · 抄録あり
+- [Transfer Effect of Speech-sound Learning on Auditory-motor Processing of Perceived Vocal Pitch Errors](<https://doi.org/10.1038/srep13134>) — 2015 · Zhaocong Chen, Francis C. K. Wong ほか · article · 抄録あり
+- [Development Model of Vocal Training in Preschool Education in China](<https://openalex.org/W7219499682>) — 2024 · Jiang Hong, Krissada Suksumnieng · article · 抄録あり
+- [Optimization of Vocal Teaching Empowered by AI A Comprehensive Study on Quantitative Evaluation and Personalized Guidance System for Singing Skills Based on Voiceprint Feature Extraction](<https://doi.org/10.7716/aem.v15i3.3406>) — 2026 · Y. Z. Wei · article · 抄録あり
+- [Music of infant-directed singing entrains infants’ social visual behavior](<https://doi.org/10.1073/pnas.2116967119>) — 2022 · Miriam Lense, Sarah Shultz ほか · article · 抄録あり
+- [The perspective of trainers on the use of imagination in singing training](<https://doi.org/10.33902/jpr.202317864>) — 2023 · Satı Doğanyiğit, Nalan Yiğit · article · 抄録あり
+- [A Wearable Haptic Interface for Breath Guidance in Vocal Training](<https://doi.org/10.21428/92fbeb44.6d342615>) — 2021 · Yinmiao Li, Ziyue Piao ほか · conference-paper · 抄録あり
+- [Overcoming the Challenge of Singing Among Cochlear Implant Users: An Analysis of the Disrupted Feedback Loop and Strategies for Improvement](<https://doi.org/10.3390/brainsci15111192>) — 2025 · Stephanie M. Younan, Emmeline Y. Lin ほか · review · 抄録あり
+- [Remote Vocal Singing Course Design Based on Embedded System and Internet of Things](<https://doi.org/10.1155/2022/8712081>) — 2022 · Peng-Jiang Yu, Mao-Zhu Xiong · article · 抄録あり
+- [Technology-facilitated Elementary Vocal Training : An Educational Design-based Study](<https://openalex.org/W7112162998>) — 2025 · Mikael Pennanen-Dahlbäck · dissertation · 抄録あり
+- [The Mobile Singing Software of Technology in the Study of the Influence of Vocal Music Teaching on College Students' Achievement](<https://doi.org/10.60027/ijsasr.2025.6437>) — 2025 · Yuan Gao, Changhan Li · article · 抄録あり
+- [The effect of practice within two vocal registers on the ability of uncertian singers to match pitches /](<https://doi.org/10.82308/37927>) — 1983 · Michelle. Desmarais · dissertation · 抄録あり
+- [Seeking Awareness of Our Selves and the Environment Through Vocal Improvisation in The Singing Field](<https://doi.org/10.22215/etd/2022-15144>) — 2022 · Nicola Oddy · dissertation · 抄録あり
+- [Analysis of Computer Visualized Sound Parameters of Vocal Music Singing Based on Deep Learning](<https://doi.org/10.1155/2022/1121092>) — 2022 · Na Mo, Jin Shun Ai ほか · article · 抄録あり
+- [Developing, Validating, and Evaluating the Usability of Vocal Vitality: A Design-Led Approach to Vocal Health and Singing Education in Global Educational Contexts](<https://doi.org/10.21203/rs.3.rs-6335487/v1>) — 2025 · Xiao Guo, Chamil Arkhasa Nikko Mazlan · preprint · 抄録あり
+- [A singing sanctuary : identity and resiliency construction in underserved youth through vocal expression](<https://doi.org/10.14288/1.0073740>) — 2013 · Anna K. Martin · dissertation · 抄録あり
+- [ICT training with wearable devices to enhance emotional communication and musicality in vocal education](<https://doi.org/10.1038/s41598-026-46822-1>) — 2026 · Zhang Ling · article · 抄録あり
+- [Short-Term Choir Singing Supports Speech-in-Noise Perception and Neural Pitch Strength in Older Adults With Age-Related Hearing Loss](<https://doi.org/10.3389/fnins.2019.01153>) — 2019 · Ella Dubinsky, Emily A. Wood ほか · article · 抄録あり
+- [Vocal Techniques and Musical Literacy in the Singing of Chinese Gu Shi Ci Art Songs](<https://doi.org/10.7575/aiac.ijels.v.12n.3p.135>) — 2024 · Ran Zhang, Jarernchai Chonprirot · article · 抄録あり
+- [Real-Time Visual Feedback in Singing Pedagogy: Current Trends and Future Directions](<https://doi.org/10.3390/app122110781>) — 2022 · Filipa M.B. Lã, Mauro Barro Fiuza · article · 抄録あり
+- [Enhancing Vocal Pedagogy Through Digital Audio Technology: A Case Study of Popular Singing Education at Sichuan Conservatory of Music, China](<https://doi.org/10.24191/ba/v8i2/108311>) — 2024 · Jiandong Ban, Ahmad Rithaudin Bin Md Noor ほか · article · 抄録あり
+- [Sight-singing pedagogy : a survey of high school choral directors.](<https://doi.org/10.18297/etd/2698>) — 2017 · Marissa Pollock · dissertation · 抄録あり
+- [The Adolescent Singing Voice in the 21st Century: Vocal Health and Pedagogy Promoting Vocal Health](<https://openalex.org/W2605009404>) — 2016 · Rianne Gebhardt · article · 抄録あり
+- [Singing Sean-Nós](<https://openalex.org/W7132885217>) — 2024 · Maeve Lillian Palmer · dissertation · 抄録あり
+- [The Impact of Reality Singing Competitions on Curriculum and Pedagogy in Tertiary Education in Sri Lanka](<https://doi.org/10.4038/jrm.v3i2.39>) — 2025 · Geethika Abeysekara · article · 抄録あり
+- [Unpacking Pedagogical Content Knowledge: The Predictive Power of Pedagogical Content Knowledge Components on Student Achievement in Chinese Pop Singing Courses](<https://doi.org/10.6007/ijarbss/v15-i8/26089>) — 2025 · Han Ruiling, Shafizan Sabri · article · 抄録あり
+- [Cantor Digitalis: chironomic parametric synthesis of singing](<https://doi.org/10.1186/s13636-016-0098-5>) — 2017 · Lionel Feugère, Christophe R. d’Alessandro ほか · article · 抄録あり
+- [Songs and singing in foreign language learning](<https://openalex.org/W1573128081>) — 2010 · Karen M. Ludke · dissertation · 抄録あり
+- [Tik tok as a digital pedagogical tool for vocal music instruction: a case study of unisono singing in secondary education](<https://doi.org/10.32698/03112>) — 2026 · Muhammad Fachrurozi Aliva, Syeilendra Syeilendra ほか · article · 抄録あり
+- [Transformative Singing Engagement: A Study in Cross-Cultural Leadership and Pedagogical Implications for Choral Music Education](<https://openalex.org/W117668045>) — 2014 · James Andrew Sparks · article · 抄録あり
+- [Singing with the Frogs](<https://doi.org/10.14288/cl.v0i155.193246>) — 2020 · Robert Bringhurst · article · 抄録あり
+- [The Development of The Folk Song “Mo Li Hua” Singing Teaching Manual](<https://doi.org/10.5539/jel.v15n3p352>) — 2026 · Guirong Zhang, Chao Kanwicha ほか · article · 抄録あり
+- [THE DEVELOPMENT OF INTONATION HEARING IN THE PROCESS OF TRAINING MUSIC TEACHERS IN COLLEGES IN CHINA](<https://doi.org/10.34660/inf.2021.52.36.008>) — 2024 · X. Liu · conference-paper · 抄録あり
+- [Pedagogical Foundations and Methodological Approaches to the Development of Vocal Performance Skills in Students](<https://openalex.org/W7219520270>) — 2026 · Sokhibov Asodilla Ibrogimovich · article · 抄録あり
+- [Master class as a leading pedagogical technology in professional improvement of individual performing qualities of singers](<https://doi.org/10.34069/ai/2021.47.11.29>) — 2021 · Kateryna Cherevko, Myroslava Zhyshkovych ほか · article · 抄録あり
+- [Harmonic vowels and neural dynamics: MEG evidence for auditory resonance integration in singing](<https://doi.org/10.3389/fnins.2025.1625403>) — 2025 · Wolfgang Saus, Annemarie Seither‐Preisler ほか · article · 抄録あり
+- [Signing and singing : children in teaching dialogues](<https://openalex.org/W1928217934>) — 2014 · Tina Kullenberg · dissertation · 抄録あり
+- [Self-esteem and how it relates to singing teaching : an annotated bibliography](<https://doi.org/10.25911/2ncj-sd69>) — 1999 · Michelle Klemke · dissertation · 抄録あり
+- [Effectiveness of drill-based vocal technique instruction on high school students' singing ability](<https://doi.org/10.32698/03022>) — 2026 · Multia Evarina, Syeilendra Syeilendra ほか · article · 抄録あり
+- [Vocal Jazz in the Choral Classroom: A Pedagogical Study](<https://openalex.org/W2964592470>) — 2019 · Lara Marie Moline · dissertation · 抄録あり
+- [Singing and arts activities in support of foreign language learning: an exploratory study](<https://doi.org/10.1080/17501229.2016.1253700>) — 2016 · Karen M. Ludke · article · 抄録あり
+- [Distance Learning in Singing Education: An Overview of Historical and Modern Approaches and Future Trends](<https://doi.org/10.12794/metadc1505254>) — 2019 · Samantha Wood · dissertation · 抄録あり
+- [Development of self-efficacy skills of prospective music teachers in singing activity: insights of educators](<https://doi.org/10.3389/fpsyg.2025.1685205>) — 2025 · Guanhua Bi, Asta Rauduvaitė · article · 抄録あり
+- [Voices of learning: teacher knowledge, skill and development in secondary school singing](<https://openalex.org/W1826619349>) — 2014 · Darren Wicks · article · 抄録あり
+- [The Vowel as an Acoustic, Emotional, and Biological Stimulus in Music Pedagogy](<https://doi.org/10.24193/subbpsyped.2026.1.13>) — 2026 · Milena Petrović · article · 抄録あり
+- [MODERN APPROACHES TO TEACHING SIGHT SINGING AND EAR TRAINING](<https://doi.org/10.22190/fuvam2002083s>) — 2021 · Nico Schüler · article · 抄録あり
+- [Integrating Digital Pedagogy into Traditional Music Education](<https://doi.org/10.35406/mi.2025.2.117>) — 2025 · Loredana Muntean, Morel Koren · article · 抄録あり
+- [Respiration in operatic singing: Intention to communicate](<https://openalex.org/W2099601732>) — 2004 · Susannah Deborah Foulds-Elliott · dissertation · 抄録あり
+- [Voice-related Biomarkers in Singing: Suggested Clinical Measurements Standards of Voice Complaints, Listeners’ Evaluation, Acoustical Measurement and Airflow](<https://doi.org/10.46889/jcmr.2025.6209>) — 2025 · Pedersen M · article · 抄録あり
+- [INFORMAL FORMATIVE ASSESSMENT IN SINGING TEACHING: A QUALITATIVE STUDY IN MACAO](<https://doi.org/10.37602/ijrehc.2025.6503>) — 2025 · TCHIANG VAN MAN ISABEL, Sofia Serra · article · 抄録あり
+- [FORMATION OF THE BASIS OF THE SINGING CULTURE OF MIDDLE SCHOOL STUDENTS IN MUSIC LESSONS](<https://doi.org/10.51889/3005-6381.2024.84.3.005>) — 2026 · A. Aidarbekova, Lachin Xalid Hasanova · article · 抄録あり
+- [Application of convolutional neural network in the evaluation of singing teaching effect](<https://doi.org/10.1007/s44163-025-00549-6>) — 2025 · Jiannan Zhang · article · 抄録あり
+- [Surveying on Folk Song Singing Course Teaching Method at Sichuan Conservatory of Music, Chengdu City, Sichuan Province](<https://openalex.org/W7219217468>) — 2025 · Shi Lijing, Nayos Sartjinpong · article · 抄録あり
+- [Defining vocal quality in female classical singers: pedagogical, acoustical and perceptual studies](<https://openalex.org/W2122002871>) — 2005 · Helen F. Mitchell · article · 抄録あり
+- [Vocal Habilitation in Post-Acute Symptomatic COVID-19 Recovery: A Narrative Review of Strategies for Singing Teachers](<https://doi.org/10.56307/pyzy6246>) — 2023 · Daniel T. Jess · review · 抄録あり
+- [Classical singers are also proficient in non-classical singing](<https://doi.org/10.3389/fpsyg.2023.1215370>) — 2023 · Camila Bruder, Pauline Larrouy-Maestri · article · 抄録あり
+- [MUSIC PEDAGOGY OF ANCIENT RUSSIA](<https://doi.org/10.34660/inf.2020.4.52790>) — 2024 · Гусейнова Зивар Махмудовна · conference-paper · 抄録あり
+- [Innovative Technologies in Vocal Training: Technological Culture Formation of Future Musical Art Teachers](<https://doi.org/10.7596/taksad.v9i3.2729>) — 2020 · Natalia Ovcharenko, Oleksandra Ivanivna Samoilenko ほか · article · 抄録あり
+- [Singing Synthesizers: Musical Language Revitalization through UTAUloid](<https://doi.org/10.37213/cjal.2024.34535>) — 2024 · Morgan Sleeper · article · 抄録あり
+- [Improvement of Changbar Application Teaching on Student Singing Performance in Media and Communications, Sichuan University](<https://doi.org/10.60027/ijsasr.2024.3671>) — 2024 · Jicuo De, Lu Zhu · article · 抄録あり
+- [A class of its own: Towards a pedagogical framework for singers of Contemporary Commercial Music (CCM)](<https://doi.org/10.25904/1912/3040>) — 2019 · Marisa Elizabeth Naismith · dissertation · 抄録あり
+- [Telepresence learning environments for opera singing, a case study](<https://doi.org/10.5821/dissertation-2117-94996>) — 2012 · María Teresa Rojas Rajs · dissertation · 抄録あり
+- [Artificial Intelligence and the Transformation of Vocal Pedagogy: A Conceptual Framework for Chinese Higher Education](<https://doi.org/10.25236/fer.2026.090318>) — 2026 · Hong Yu<sup>1</sup></p> <p>Tingyu Yan<sup>1</sup> · article · 抄録あり
+- [Music as pedagogy in ELT: mechanisms, micro-sequences, and measured gains—a mini-review](<https://doi.org/10.3389/feduc.2026.1731546>) — 2026 · Konstantinos M. Pitychoutis, Filomachi Spathopoulou ほか · review · 抄録あり
+- [Singing in a Second Language: Pronunciation Errors Made by Sri Lankan Decedent Students' when Singing Sinhala Songs Under the Influence of the Australian English Language](<https://doi.org/10.4038/jrm.v2i1.17>) — 2024 · Thushari Sanjeewanie Penahetipola · article · 抄録あり
+- [The influence of Western classical singing method on the 21st century Chinese national vocal music / Sun Jing Jing](<https://openalex.org/W3113285152>) — 2019 · Jing Sun · dissertation · 抄録あり
+- [Sounding Identity: A Technical Analysis of Singing Styles in the Traditional Music of Sub-Saharan Africa](<https://doi.org/10.3390/arts14030068>) — 2025 · Alfred Patrick Addaquay · article · 抄録あり
+- [カラオケのためのハモリパート練習システム~ハモリパートの自動生成および 練習システムの試作~](<https://doi.org/10.5281/zenodo.6115671>) — 2018 · 白石美南 · dissertation · 抄録あり
+- [歌唱教材の研究と実践](<https://openalex.org/W7162960595>) — 2013 · 公哉 朝日, 信義 紙屋 ほか · article · 抄録あり
+- [「音痴、音はずれ」者への対症療法(トレーニング)案 : 教育現場における歌唱指導に対する一提言](<https://openalex.org/W1692794396>) — 2014 · 史 渡邊 · article · 題名のみ
+- [保育者養成課程における音楽教育方法に関する研究 : コロナ禍における「児童音楽 I」の授業を中心に](<https://doi.org/10.69181/3385>) — 2022 · 雅之 神原, 典子 岡林 ほか · article · 抄録あり
+- [集団での歌唱活動から育まれるもの ─中学校における音楽科教育の在り方─](<https://openalex.org/W7144916278>) — 2025 · 佳子 東島, Yoshiko HIGASHIJIMA · article · 抄録あり
+- [小学校および中学校音楽科教育における模倣による歌唱指導－フレデリック・フスラーの思想を参照枠に－](<https://doi.org/10.24613/00000433>) — 2019 · 洋喜 長友 · article · 抄録あり
+- [歌唱時の発声の生理学的研究 : 声楽レッスンにおける教授者の言葉とその教育的効果の検証](<https://openalex.org/W7145822318>) — 年不明 · 玲児 織部 · dissertation · 抄録あり
+- [幼児の歌唱指導についての一考察 : "大きい声の弊害"という観点から考える](<https://doi.org/10.15110/00000763>) — 2017 · 千田 耕太郎, 四條畷学園短期大学保育学科 · article · 抄録あり
+- [文化的多様性を想定した音楽教育活動 ー二言語の外国人の子どもの歌と多言語テーマソングづくりー](<https://openalex.org/W7146333846>) — 2024 · MIYAMOTO, Kenjiro, Ritsuko Miyamoto · article · 抄録あり
+- [Designing the Music Classes that were Conscious Expression as an Musical Action : In the Case of Singing Practice with the Traditional Children's Song](<https://openalex.org/W2580693819>) — 2015 · 由美 小川, Yumi Ogawa · article · 抄録あり
+
+## データセット（48件）
+
+- [RMSSinger: Realistic-Music-Score based Singing Voice Synthesis](<https://doi.org/10.18653/v1/2023.findings-acl.16>) — 2023 · Jinzheng He, Jinglin Liu ほか · conference-paper · 抄録あり
+- [SingMOS: An extensive Open-Source Singing Voice Dataset for MOS Prediction](<https://doi.org/10.48550/arxiv.2406.10911>) — 2024 · Yuxun Tang, Jiatong Shi ほか · preprint · 抄録あり
+- [Public data package for "Beyond Pitch: A Same-Song Acoustic Comparison of Voice Conversion, Original-Guided Resynthesis and Original Cantonese Singing"](<https://doi.org/10.17632/nfdz3jcy5f>) — 2026 · Yingting Qin, Hongyi Chen · dataset · 抄録あり
+- [Analysis and Transformation of Voice Level in Singing Voice](<https://doi.org/10.1109/icassp49357.2023.10095740>) — 2023 · Frederik Bous, Axel Röebel · conference-paper · 抄録あり
+- [SingNet: Towards a Large-Scale, Diverse, and In-the-Wild Singing Voice Dataset](<https://doi.org/10.48550/arxiv.2505.09325>) — 2025 · Yicheng Gu, Chaoren Wang ほか · preprint · 抄録あり
+- [vocadito: A dataset of solo vocals with $f_0$, note, and lyric annotations](<https://doi.org/10.48550/arxiv.2110.05580>) — 2021 · Rachel Bittner, Katherine Pasalo ほか · preprint · 抄録あり
+- [Learning To Pinpoint Singing Voice From Weakly Labeled Examples.](<https://doi.org/10.5281/zenodo.1417650>) — 2016 · Jan Schlüter · conference-paper · 抄録あり
+- [Bisinger: Bilingual Singing Voice Synthesis](<https://doi.org/10.1109/asru57964.2023.10389659>) — 2023 · Huali Zhou, Yueqian Lin ほか · conference-paper · 抄録あり
+- [Knowledge Distillation for Singing Voice Detection](<https://doi.org/10.21437/interspeech.2021-636>) — 2021 · Soumava Paul, Gurunath Reddy M ほか · conference-paper · 抄録あり
+- [Gugak-VocalSet: A Multi-Genre Studio-Quality Dataset of Korean Traditional Singing with Sigimsae Annotations](<https://doi.org/10.48550/arxiv.2610.15350>) — 2026 · Danbinaerin Han, Wonil Kim ほか · preprint · 抄録あり
+- [Singing-Voice Timbre Evaluations Based on Transfer Learning](<https://doi.org/10.3390/app12199931>) — 2022 · Rongfeng Li, Mingtong Zhang · article · 抄録あり
+- [Voices of the Mountains: Kurdish Bayati-Kurd Maqam Vocal Error Dataset](<https://doi.org/10.5281/zenodo.21627162>) — 2026 · Darvan Shvan Khairaldeen, Hossein Hassani · dataset · 抄録あり
+- [A Vocoder Based Method for Singing Voice Extraction](<https://doi.org/10.1109/icassp.2019.8683323>) — 2019 · Pritish Chandna, Merlijn Blaauw ほか · conference-paper · 抄録あり
+- [Revisiting Singing Voice Detection: A quantitative review and the future outlook](<https://doi.org/10.48550/arxiv.1806.01180>) — 2018 · Kyungyun Lee, Keunwoo Choi ほか · preprint · 抄録あり
+- [Towards Chinese Yue Opera Singing Voice Synthesis: A Benchmark with Dataset, Data Augmentation and Baseline Model](<https://doi.org/10.21437/interspeech.2026-131>) — 2026 · Peng Bai, Chenyang Lyu ほか · conference-paper · 抄録あり
+- [YingMusic-Singer: Controllable Singing Voice Synthesis with Flexible Lyric Manipulation and Annotation-free Melody Guidance](<https://doi.org/10.21437/interspeech.2026-1547>) — 2026 · C.X. Hao, J. P. Zheng ほか · conference-paper · 抄録あり
+- [Zero-Mean Convolutions for Level-Invariant Singing Voice Detection](<https://doi.org/10.5281/zenodo.1492412>) — 2018 · Jan Schlüter, Bernhard Lehner · article · 抄録あり
+- [Vevo2: A Unified and Controllable Framework for Speech and Singing Voice Generation](<https://doi.org/10.1109/taslpro.2026.3671970>) — 2026 · Xueyao Zhang, J. S. Zhang ほか · article · 抄録あり
+- [PerformSinger: Multimodal Singing Voice Synthesis Leveraging Synchronized Lip Cues from Singing Performance Videos](<https://doi.org/10.1109/icassp55912.2026.11463033>) — 2026 · Ke Gu, Zhicong Wu ほか · conference-paper · 抄録あり
+- [TCSinger 2: Customizable Multilingual Zero-shot Singing Voice Synthesis](<https://doi.org/10.18653/v1/2025.findings-acl.687>) — 2025 · Yu Zhang, Wenxiang Guo ほか · conference-paper · 抄録あり
+- [A Systematic Exploration of Joint-Training for Singing Voice Synthesis](<https://doi.org/10.1109/iscslp63861.2024.10799952>) — 2024 · Yuning Wu, Yifeng Yu ほか · conference-paper · 抄録あり
+- [VocalRender: Score-Native Singing Voice Synthesis for Real-World Composition](<https://doi.org/10.48550/arxiv.2607.27768>) — 2026 · Yukun Chen, Tianrui Wang ほか · preprint · 抄録あり
+- [Reference-Free Singing Pitch Correction via Music-Constrained Sequence Editing](<https://doi.org/10.48550/arxiv.2610.11524>) — 2026 · Dong, Biao, Jiajun Li ほか · preprint · 抄録あり
+- [Interpretable detection of singing voice manipulations using audio-language models](<https://doi.org/10.1016/j.cviu.2026.104898>) — 2026 · Mahyar Gohari, Davide Salvi ほか · article · 抄録あり
+- [TechSinger: Technique Controllable Multilingual Singing Voice Synthesis via Flow Matching](<https://doi.org/10.1609/aaai.v39i22.34571>) — 2025 · Wenxiang Guo, Yu Zhang ほか · conference-paper · 抄録あり
+- [Singing Voice Data Scaling-up: An Introduction to ACE-Opencpop and ACE-KiSing](<https://doi.org/10.21437/interspeech.2024-33>) — 2024 · Jiatong Shi, Yueqian Lin ほか · conference-paper · 抄録あり
+- [Adapting Speech Language Model to Singing Voice Synthesis](<https://doi.org/10.48550/arxiv.2512.14657>) — 2025 · Yiwen Zhao, Jiatong Shi ほか · preprint · 抄録あり
+- [Enhancing the Vocal Range of Single-Speaker Singing Voice Synthesis with Melody-Unsupervised Pre-Training](<https://doi.org/10.1109/icassp49357.2023.10095655>) — 2023 · Shaohuan Zhou, Li Xu ほか · conference-paper · 抄録あり
+- [VocalParse: Towards Unified and Scalable Singing Voice Transcription with Large Audio Language Models](<https://doi.org/10.48550/arxiv.2605.04613>) — 2026 · Yukun Chen, Tianrui Wang ほか · preprint · 抄録あり
+- [GTSinger: A Global Multi-Technique Singing Corpus with Realistic Music Scores for All Singing Tasks](<https://doi.org/10.52202/079017-0034>) — 2024 · Yu Zhang, Changhao Pan ほか · conference-paper · 抄録あり
+- [Synthetic Singers: A Review of Deep-Learning-based Singing Voice Synthesis Approaches](<https://doi.org/10.48550/arxiv.2601.13910>) — 2026 · Changhao Pan, Dongyu Yao ほか · preprint · 抄録あり
+- [SmoothSinger: A Conditional Diffusion Model for Singing Voice Synthesis with Multi-Resolution Architecture](<https://doi.org/10.48550/arxiv.2506.21478>) — 2025 · Kehan Sui, Xiang, Jinxu ほか · preprint · 抄録あり
+- [Controllable Singing Voice Synthesis using Phoneme-Level Energy Sequence](<https://doi.org/10.1109/asru65441.2025.11434790>) — 2025 · Yerin Ryu, Inseop Shin ほか · conference-paper · 抄録あり
+- [Multi-Singer: Fast Multi-Singer Singing Voice Vocoder With A Large-Scale Corpus](<https://doi.org/10.1145/3474085.3475437>) — 2021 · Rongjie Huang, Feiyang Chen ほか · conference-paper · 抄録あり
+- [Pitch Preservation In Singing Voice Synthesis](<https://doi.org/10.48550/arxiv.2110.05033>) — 2021 · Shujun Liu, Hai Ping Zhu ほか · preprint · 抄録あり
+- [WeSinger: Data-augmented Singing Voice Synthesis with Auxiliary Losses](<https://doi.org/10.21437/interspeech.2022-454>) — 2022 · Zewang Zhang, Yibin Zheng ほか · conference-paper · 抄録あり
+- [SVDD 2024: The Inaugural Singing Voice Deepfake Detection Challenge](<https://doi.org/10.1109/slt61566.2024.10832284>) — 2024 · You Zhang, Yongyi Zang ほか · conference-paper · 抄録あり
+- [RDSinger: Reference-based Diffusion Network for Singing Voice Synthesis](<https://doi.org/10.48550/arxiv.2410.21641>) — 2024 · Kehan Sui, Xiang, Jinxu ほか · preprint · 抄録あり
+- [Burcas : A Simple Concatenation-based MIDI-to-Singing Voice Synthesis System for Swedish](<https://openalex.org/W1746792331>) — 2002 · Marcus Uneson · dissertation · 抄録あり
+- [Robust Training of Singing Voice Synthesis Using Prior and Posterior Uncertainty](<https://doi.org/10.1109/asru65441.2025.11434730>) — 2025 · Yiwen Zhao, Jiatong Shi ほか · conference-paper · 抄録あり
+- [Transinger: Cross-Lingual Singing Voice Synthesis via IPA-Based Phonetic Alignment](<https://doi.org/10.3390/s25133973>) — 2025 · Chen Shen, Lu Zhao ほか · article · 抄録あり
+- [Everyone-Can-Sing: Zero-Shot Singing Voice Synthesis and Conversion with Speech Reference](<https://doi.org/10.1109/icassp49660.2025.10889751>) — 2025 · Shuqi Dai, Yunyun Wang ほか · conference-paper · 抄録あり
+- [S 2 Voice: Style-Aware Autoregressive Modeling with Enhanced Conditioning for Singing Style Conversion](<https://doi.org/10.1109/icassp55912.2026.11463480>) — 2026 · Ziqian Wang, Xianjun Xia ほか · conference-paper · 抄録あり
+- [CLASVS: Continuous-Latent Autoregression for Melody-Preserving Lyric Editing in Singing Voice Synthesis](<https://doi.org/10.48550/arxiv.2608.03253>) — 2026 · Yizhong Geng, Tian-Hao Zhang ほか · preprint · 抄録あり
+- [Period Singer: Integrating Periodic and Aperiodic Variational Autoencoders for Natural-Sounding End-to-End Singing Voice Synthesis](<https://doi.org/10.21437/interspeech.2024-1720>) — 2024 · Taewoo Kim, Choonsang Cho ほか · conference-paper · 抄録あり
+- [CartoonSing: Unifying Human and Nonhuman Timbres in Singing Generation](<https://doi.org/10.48550/arxiv.2511.21045>) — 2025 · Jionghao Han, Jiatong Shi ほか · preprint · 抄録あり
+- [Revising research practices for singing data collection](<https://doi.org/10.1007/s00146-026-03205-4>) — 2026 · Kelsey Cotton, André Holzapfel ほか · article · 抄録あり
+- [UniVocal: Unified Speech-Singing Code-Switching Synthesis](<https://doi.org/10.18653/v1/2026.acl-long.1452>) — 2026 · Yufei Shi, Qian Chen ほか · conference-paper · 抄録あり
