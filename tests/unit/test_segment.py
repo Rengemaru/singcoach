@@ -35,6 +35,24 @@ def test_short_gap_keeps_one_phrase() -> None:
     assert len(phrases) == 1
 
 
+def test_confidence_uses_voiced_ratio_not_raw_voiced_prob() -> None:
+    """実声で pyin の voiced_prob が低くても、有声率が高ければ信頼度は高い（過剰除外を防ぐ）。
+
+    実声検証（research/experiment_realvoice_results.md）で voiced_prob 中央値 0.035 と
+    極端に低く、旧式（voiced_prob 平均）だと有声率 0.80 の良区間まで全除外された回帰を防ぐ。
+    """
+    import dataclasses
+
+    voice = synth.tone(np.full(int(1.2 * SR), 60.0))
+    track, audio, cfg = _track(voice)
+    phrase = split_phrases(track, cfg.evaluate)[0]
+
+    low_vp = dataclasses.replace(track, voiced_prob=np.full_like(track.voiced_prob, 0.05))
+    c = confidence(low_vp, audio, phrase, cfg.evaluate)
+
+    assert c >= cfg.evaluate.min_confidence  # voiced_prob が低くても除外されない
+
+
 def test_accompaniment_lowers_confidence() -> None:
     """UT-CN-01: 伴奏を +6dB で混ぜた区間の信頼度 < 伴奏なし。"""
     voice = synth.tone(np.full(int(1.2 * SR), 60.0))

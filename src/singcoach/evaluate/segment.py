@@ -66,18 +66,25 @@ def split_phrases(track: PitchTrack, cfg: EvaluateConfig) -> list[Phrase]:
 
 
 def confidence(track: PitchTrack, audio: Audio, phrase: Phrase, cfg: EvaluateConfig) -> float:
-    """confidence = 有声確率平均 × クリッピングなし率 × (1 - 推定オクターブ誤り率)。0〜1。"""
+    """confidence = 有声率 × クリッピングなし率 × (1 - 推定オクターブ誤り率)。0〜1。
+
+    被覆項には pyin の voiced_prob 平均ではなく「有声率（F0 が取れたフレームの割合）」を使う。
+    pyin の voiced_prob は実声（特に分離後のボーカル）で絶対値が系統的に低く
+    （実測: 中央値 0.035 / 平均 0.18、有声率は 0.80）、そのまま使うと信頼できる区間まで
+    min_confidence 未満に沈めて全除外してしまうため（ADR 0001 の注記・実声検証で判明。
+    research/experiment_realvoice_results.md）。有声率は解釈も明快で、録音品質の悪化
+    （無声化・オクターブ誤り・クリップ）で素直に下がる。
+    """
     fr = slice(phrase.start_frame, phrase.end_frame + 1)
 
-    vp = track.voiced_prob[fr]
-    vp_mean = float(np.mean(vp)) if vp.size else 0.0
+    m = track.midi[fr]
+    voiced_ratio = float(np.mean(~np.isnan(m))) if m.size else 0.0
 
     s0 = int(phrase.start_s * audio.sr)
     s1 = int(phrase.end_s * audio.sr) + 1
     seg = audio.samples[s0:s1]
     clip_free = 1.0 - float(np.mean(np.abs(seg) >= cfg.clip_threshold)) if seg.size else 0.0
 
-    m = track.midi[fr]
     mv = m[~np.isnan(m)]
     if mv.size >= 2:
         d = np.abs(np.diff(mv)) * 100.0
@@ -85,5 +92,5 @@ def confidence(track: PitchTrack, audio: Audio, phrase: Phrase, cfg: EvaluateCon
     else:
         oct_rate = 0.0
 
-    c = vp_mean * clip_free * (1.0 - oct_rate)
+    c = voiced_ratio * clip_free * (1.0 - oct_rate)
     return round(min(1.0, max(0.0, c)), 3)
