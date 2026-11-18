@@ -34,9 +34,10 @@ class RegisterStat:
 class NoteComparison:
     ref_onset_s: float
     ref_midi: float
-    signed_cents: float | None  # 利用者 - 基準（オクターブ補正後）。無声なら None
+    signed_cents: float | None  # 利用者 - 基準（オクターブ補正後）。無声/対象外なら None
     user_onset_s: float | None
     onset_dev_ms: float | None  # プラス = 遅れ
+    excluded: str | None = None  # 対象外の理由（"stall" | "octave" | None）
 
 
 @dataclass(frozen=True)
@@ -49,6 +50,14 @@ class ReferenceEvaluation:
     onset_dev_ms_mean: float | None
     onset_tendency: str  # "遅れ" | "早め" | "ほぼ合っている"
     comparisons: tuple[NoteComparison, ...]
+    n_excluded_stall: int = 0  # 間奏などで対応窓が潰れ対象外にした音数
+    n_excluded_octave: int = 0  # オクターブ曖昧で対象外にした音数
+
+
+def _octave_artifact(signed: float, tol: float) -> bool:
+    """セント差が 1200 の整数倍（±tol）に近いか（オクターブ誤り/倍音誤りの疑い）。"""
+    k = round(abs(signed) / 1200.0)
+    return k >= 1 and abs(abs(signed) - 1200.0 * k) <= tol
 
 
 def _register(midi: int) -> str:
@@ -94,10 +103,26 @@ def evaluate_reference_based(
         # ピッチ: 基準音符の時刻を利用者側へ写し、その窓の利用者中央値と比べる。
         u0 = float(map_ref_to_user(alignment, note.onset_s))
         u1 = float(map_ref_to_user(alignment, note.offset_s))
+        ref_dur = note.offset_s - note.onset_s
         um = _median_user_midi(user, u0, u1)
         signed = (
             round((um - key_offset_semitones - note.midi) * 100.0, 1) if um is not None else None
         )
+
+        # 対象外判定（NFR-05）:
+        #  stall  = 間奏などで対応窓が潰れた（利用者がその音を歌っていない）
+        #  octave = セント差が 1200 の整数倍近傍（オクターブ/倍音の誤り。音程誤差として扱わない）
+        excluded: str | None = None
+        window = u1 - u0
+        # 窓が潰れる=間奏で利用者停止 / 窓が過大=基準側停止。どちらも対象外。
+        too_small = window < rb.min_user_window_ratio * ref_dur
+        too_large = window > rb.max_user_window_ratio * ref_dur
+        if ref_dur > 0 and (too_small or too_large):
+            excluded = "stall"
+        elif signed is not None and _octave_artifact(signed, rb.octave_artifact_tol_cents):
+            excluded = "octave"
+        if excluded is not None:
+            signed = None  # 集計に含めない
 
         # リズム: 音符に最も近い基準 RMS onset を基準拍とし、同方式の利用者 onset と比べる。
         ref_onset = _nearest_onset(reference.onsets_s, note.onset_s, window_s)
@@ -106,7 +131,7 @@ def evaluate_reference_based(
         )
         dev = (
             round((u_onset - ref_onset) * 1000.0, 1)
-            if (u_onset is not None and ref_onset is not None)
+            if (u_onset is not None and ref_onset is not None and excluded != "stall")
             else None
         )
 
@@ -117,6 +142,7 @@ def evaluate_reference_based(
                 signed_cents=signed,
                 user_onset_s=u_onset,
                 onset_dev_ms=dev,
+                excluded=excluded,
             )
         )
 
@@ -167,6 +193,8 @@ def _aggregate(comps: list[NoteComparison], cfg: Config) -> ReferenceEvaluation:
         onset_dev_ms_mean=mean_dev,
         onset_tendency=tendency,
         comparisons=tuple(comps),
+        n_excluded_stall=sum(1 for c in comps if c.excluded == "stall"),
+        n_excluded_octave=sum(1 for c in comps if c.excluded == "octave"),
     )
 
 
@@ -226,6 +254,15 @@ def integrate_reference(
         # 整合に失敗した録音は評価対象外である旨を必ず出す（NFR-05）。
         evaluation["reliability"]["warnings"].append(
             "時間合わせの信頼度が低く、基準ありの音程・リズムは参考値です"
+        )
+    # 対象外にした音を理由付きで必ず出す（NFR-05）。
+    if ref_eval.n_excluded_stall:
+        evaluation["reliability"]["warnings"].append(
+            f"{ref_eval.n_excluded_stall}音を評価対象外（間奏など利用者が歌っていない区間）"
+        )
+    if ref_eval.n_excluded_octave:
+        evaluation["reliability"]["warnings"].append(
+            f"{ref_eval.n_excluded_octave}音を評価対象外（オクターブ/倍音の曖昧さ）"
         )
 
     return evaluation
