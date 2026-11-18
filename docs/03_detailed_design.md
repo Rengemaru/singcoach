@@ -212,7 +212,12 @@ class PitchExtractor(Protocol):
 
 ### 4.1 `evaluate.segment`
 - 区間分割: 0.4 秒以上の無声区間でフレーズに分ける
-- 信頼度: `confidence = 有声確率の平均 × クリッピングなし率 × (1 - 推定オクターブ誤り率)`。0〜1 に丸める（式はフェーズ2で実データにより調整）
+- 信頼度: `confidence = 有声率 × クリッピングなし率 × (1 - 推定オクターブ誤り率)`。0〜1 に丸める。
+  被覆項は pyin の voiced_prob 平均ではなく**有声率（F0 が取れたフレームの割合）**を使う。
+  実声検証で voiced_prob の絶対値が系統的に低く（中央値 0.035／平均 0.18、有声率は 0.80）、
+  voiced_prob 平均だと信頼できる区間まで min_confidence 未満に沈め全除外したため
+  （`research/experiment_realvoice_results.md`、ADR 0001 の注記）。有声率は無声化・オクターブ誤り・
+  クリップで素直に下がり解釈も明快。
 
 ### 4.2 `evaluate.reference_free`（FR-AN-05）
 | 指標 | 定義 |
