@@ -94,6 +94,7 @@
 | UT-RF-01 | `scooped(attack=-120c, settle=200ms)` → `attack_cents` -120±20、`settle_ms` 200±40 | FR-AN-05 |
 | UT-RF-02 | `vibrato(6Hz, 40c)` → `rate_hz` 6±0.5、`extent_cents` 40±8 | FR-AN-05 |
 | UT-CN-01 | 伴奏を +6dB で混ぜた区間の信頼度 < 伴奏なしの区間 | FR-AN-09 |
+| UT-CN-02 | voiced_prob が低くても有声率が高ければ信頼度は min_confidence 以上（実声の過剰除外回帰防止） | FR-AN-09 |
 | UT-ST-01 | 環境の異なるセッションが推移集計に混ざらない | FR-HS-02 |
 | UT-LLM-01 | モッククライアントで、評価 JSON にない数値を含む応答 → 警告が付く | FR-FB-02 |
 | UT-LLM-02 | API 失敗 → 3 回再試行後、LLM なしのレポートが出る | FR-FB-02 |
@@ -122,6 +123,8 @@ LLM の実 API を叩くテストは `@pytest.mark.live` を付け、既定で�
 | UT-RB-01 | `evaluate.reference_based` | `shift_cents(take, -30)` | `median_signed_cents` ≈ -30、`mean_abs_cents` ≈ 30 | FR-AN-06 |
 | UT-RB-02 | `evaluate.reference_based` | 高音域だけ -50c ずらした歌唱 | `by_register` の高音域 median が他域より低い | FR-AN-06 |
 | UT-RB-03 | `evaluate.reference_based` | `delay_onsets(take, +40ms)` | `rhythm.onset_dev_ms_mean` ≈ +40、`tendency` が遅れ系 | FR-AN-07 |
+| UT-RB-04 | `evaluate.reference_based` | 1 音だけオクターブ上で歌う | その音は `excluded="octave"`・集計対象外、残りの median ≈ 0 | FR-AN-06, NFR-05 |
+| UT-RB-05 | `evaluate.reference_based` | 対応窓が潰れた/過大な音（間奏・基準側停止） | `excluded="stall"`・対象外（双方向の片側停止を検出） | FR-AN-06, NFR-05 |
 
 ### 5.2 結合テスト
 
@@ -172,7 +175,7 @@ LLM の実 API を叩くテストは `@pytest.mark.live` を付け、既定で�
 | FR-AN-02 | UT-SEP-01, 02 |
 | FR-AN-03 | UT-OCT-01, 02 |
 | FR-AN-04 | UT-AL-01〜03 |
-| FR-AN-06 | UT-RB-01, 02, IT-RB-01 |
+| FR-AN-06 | UT-RB-01, 02, 04, 05, IT-RB-01 |
 | FR-AN-07 | UT-RB-03 |
 | FR-DG-01 | UT-RG-01〜03, IT-01 |
 | FR-DG-02 | UT-BR-01〜08, IT-02 |
@@ -181,4 +184,4 @@ LLM の実 API を叩くテストは `@pytest.mark.live` を付け、既定で�
 | FR-FB-01 | IT-04 |
 | NFR-02 | IT-03, IT-05, UT-SEP-02, IT-RB-02 |
 | NFR-04 | UT-CF-01 |
-| NFR-05 | UT-AL-02 |
+| NFR-05 | UT-AL-02, UT-RB-04, UT-RB-05 |
