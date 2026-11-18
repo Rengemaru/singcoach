@@ -11,5 +11,7 @@ db/
 *.wav
 *.m4a
 *.mp3
+*.flac
+*.aac
 .env
 .DS_Store
