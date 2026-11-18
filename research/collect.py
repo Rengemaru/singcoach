@@ -33,7 +33,7 @@ from xml.etree import ElementTree as ET
 OUT_DIR = Path(__file__).resolve().parent
 MAILTO = "ren0304game@gmail.com"
 TODAY = date.today().isoformat()
-UA = "singcoach-litreview/0.1 (mailto:%s)" % MAILTO
+UA = f"singcoach-litreview/0.1 (mailto:{MAILTO})"
 
 # --- トピック定義。各トピックは singcoach の実装/仮説との接点（relevance）を持つ ---
 TOPICS: dict[str, dict[str, object]] = {
@@ -113,18 +113,18 @@ TOPICS: dict[str, dict[str, object]] = {
 
 @dataclass
 class Candidate:
-    key: str                      # 重複判定キー（doi 優先、無ければ正規化タイトル）
+    key: str  # 重複判定キー（doi 優先、無ければ正規化タイトル）
     title: str
     first_author: str | None
     year: int | None
     doi: str | None
-    url: str | None               # 恒久 URL（DOI が無い場合の代替）
+    url: str | None  # 恒久 URL（DOI が無い場合の代替）
     venue: str | None
     cited_by_count: int | None
-    classification: str           # トピック
-    relevance: str                # singcoach との接点
-    stage: str = "candidate"      # candidate | abstract_reviewed | fulltext_reviewed
-    sources: list[str] = field(default_factory=list)   # openalex/arxiv/cinii
+    classification: str  # トピック
+    relevance: str  # singcoach との接点
+    stage: str = "candidate"  # candidate | abstract_reviewed | fulltext_reviewed
+    sources: list[str] = field(default_factory=list)  # openalex/arxiv/cinii
     queries: list[str] = field(default_factory=list)
     abstract_available: bool = False
 
@@ -140,7 +140,7 @@ def _get(url: str, *, retries: int = 3) -> bytes | None:
             with urllib.request.urlopen(req, timeout=40) as r:
                 return r.read()
         except Exception as e:  # noqa: BLE001
-            LOG.append(f"  ! fetch error ({i+1}/{retries}): {e} :: {url[:120]}")
+            LOG.append(f"  ! fetch error ({i + 1}/{retries}): {e} :: {url[:120]}")
             time.sleep(3)
     return None
 
@@ -365,15 +365,39 @@ def main() -> None:
     with (OUT_DIR / "candidates.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(
-            ["title", "first_author", "year", "doi", "url", "venue", "cited_by_count",
-             "classification", "relevance", "stage", "sources", "queries", "abstract_available"]
+            [
+                "title",
+                "first_author",
+                "year",
+                "doi",
+                "url",
+                "venue",
+                "cited_by_count",
+                "classification",
+                "relevance",
+                "stage",
+                "sources",
+                "queries",
+                "abstract_available",
+            ]
         )
         for c in cands:
             w.writerow(
-                [c.title, c.first_author or "", c.year or "", c.doi or "", c.url or "",
-                 c.venue or "", c.cited_by_count if c.cited_by_count is not None else "",
-                 c.classification, c.relevance, c.stage, ";".join(c.sources),
-                 " | ".join(c.queries), c.abstract_available]
+                [
+                    c.title,
+                    c.first_author or "",
+                    c.year or "",
+                    c.doi or "",
+                    c.url or "",
+                    c.venue or "",
+                    c.cited_by_count if c.cited_by_count is not None else "",
+                    c.classification,
+                    c.relevance,
+                    c.stage,
+                    ";".join(c.sources),
+                    " | ".join(c.queries),
+                    c.abstract_available,
+                ]
             )
 
     # 集計をログ末尾に

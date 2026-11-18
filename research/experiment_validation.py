@@ -67,10 +67,17 @@ def _concat(parts: list[npt.NDArray[np.float32]]) -> npt.NDArray[np.float32]:
 def _build_reference(ref_sig: npt.NDArray[np.float32]) -> Reference:
     track = extract_pitch(_audio(ref_sig), CFG.pitch)
     rb = CFG.reference_based
-    onsets = onset_times(_audio(ref_sig), rb.onset_rms_frame_length, rb.onset_rms_floor_ratio, CFG.audio.hop)
+    onsets = onset_times(
+        _audio(ref_sig), rb.onset_rms_frame_length, rb.onset_rms_floor_ratio, CFG.audio.hop
+    )
     return Reference(
-        song_id="exp", title="実験曲", artist="合成", pitch=track,
-        notes=notes_from_pitch(track, CFG.reference), onsets_s=onsets, chroma_path=None,  # type: ignore[arg-type]
+        song_id="exp",
+        title="実験曲",
+        artist="合成",
+        pitch=track,
+        notes=notes_from_pitch(track, CFG.reference),
+        onsets_s=onsets,
+        chroma_path=None,  # type: ignore[arg-type]
     )
 
 
@@ -99,7 +106,13 @@ def experiment_a() -> None:
         _note_fall(NOTES[3]),
         _note_clean(NOTES[4] - 0.4),  # -40c の恒常的なフラット（真の誤り）
     ]
-    roles = ["しゃくり(表現)", "ビブラート(表現)", "正しい(対照)", "語尾フォール(表現)", "フラット-40c(真の誤り)"]
+    roles = [
+        "しゃくり(表現)",
+        "ビブラート(表現)",
+        "正しい(対照)",
+        "語尾フォール(表現)",
+        "フラット-40c(真の誤り)",
+    ]
     is_expression = [True, True, False, True, False]
     is_true_error = [False, False, False, False, True]
     user_sig = _concat(take_parts)
@@ -112,9 +125,11 @@ def experiment_a() -> None:
     flagged = []
     for i, c in enumerate(comps[: len(roles)]):
         sc = c.signed_cents
-        flag = (sc is not None and abs(sc) > FLAG_CENTS)
+        flag = sc is not None and abs(sc) > FLAG_CENTS
         flagged.append(flag)
-        print(f"{roles[i]:<22}{(sc if sc is not None else float('nan')):>14.1f}{('●' if flag else '-'):>12}")
+        print(
+            f"{roles[i]:<22}{(sc if sc is not None else float('nan')):>14.1f}{('●' if flag else '-'):>12}"
+        )
 
     n = min(len(roles), len(comps))
     expr_idx = [i for i in range(n) if is_expression[i]]
@@ -124,10 +139,12 @@ def experiment_a() -> None:
 
     print("\n--- 結果 ---")
     if expr_idx:
-        print(f"表現の誤指摘率 : {len(false_pos)}/{len(expr_idx)} = {len(false_pos)/len(expr_idx):.0%}"
-              f"  （誤指摘された表現: {[roles[i] for i in false_pos] or 'なし'}）")
+        print(
+            f"表現の誤指摘率 : {len(false_pos)}/{len(expr_idx)} = {len(false_pos) / len(expr_idx):.0%}"
+            f"  （誤指摘された表現: {[roles[i] for i in false_pos] or 'なし'}）"
+        )
     if err_idx:
-        print(f"真の誤りの検出 : {len(caught)}/{len(err_idx)} = {len(caught)/len(err_idx):.0%}")
+        print(f"真の誤りの検出 : {len(caught)}/{len(err_idx)} = {len(caught) / len(err_idx):.0%}")
     print("解釈: 中央値ベースのため、しゃくり・ビブラートは定常部が正しければ誤指摘されにくい。")
     print("      語尾フォールは中央値を押し下げるため誤指摘リスクが残る（＝表現保護の改善余地）。")
 
@@ -145,8 +162,10 @@ def experiment_b() -> None:
 
     def summ(user_sig, tag):  # noqa: ANN001, ANN202
         _, res = _evaluate(ref_sig, user_sig)
-        print(f"[{tag}] median_signed={res.median_signed_cents}c  mean_abs={res.mean_abs_cents}c  "
-              f"検出音={len(res.comparisons)}")
+        print(
+            f"[{tag}] median_signed={res.median_signed_cents}c  mean_abs={res.mean_abs_cents}c  "
+            f"検出音={len(res.comparisons)}"
+        )
         return res
 
     print("真値: 全音 0c（ずれなし）。0c に近いほど良い。\n")
@@ -158,9 +177,13 @@ def experiment_b() -> None:
         return abs(x) if x is not None else float("nan")
 
     print("\n--- 結果 ---")
-    print(f"真値0cからの外れ(|mean_abs|): 分離なし={r_mix.mean_abs_cents}  → 分離あり={r_sep.mean_abs_cents}")
-    print(f"採点のブレ(|median差|)      : {absval(r_mix.median_signed_cents) - absval(r_sep.median_signed_cents):+.1f}c "
-          "（プラスなら分離で真値に近づいた）")
+    print(
+        f"真値0cからの外れ(|mean_abs|): 分離なし={r_mix.mean_abs_cents}  → 分離あり={r_sep.mean_abs_cents}"
+    )
+    print(
+        f"採点のブレ(|median差|)      : {absval(r_mix.median_signed_cents) - absval(r_sep.median_signed_cents):+.1f}c "
+        "（プラスなら分離で真値に近づいた）"
+    )
     print("注: 合成サイン波は学習型分離に不利(OOD)。実声ではより効くと期待。実声版で要再測。")
 
 

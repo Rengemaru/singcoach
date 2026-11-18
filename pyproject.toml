@@ -53,6 +53,8 @@ select = ["E", "F", "I", "UP", "B"]
 "src/singcoach/cli.py" = ["B008"]
 # PDF生成スクリプトは図のラベルに長い日本語文字列を含むため E501 を許容
 "docs/diagrams/make_pdfs.py" = ["E501"]
+# 研究用スクリプト（アプリ本体外）は長い日本語クエリ/出力文字列を含むため E501 を許容
+"research/*.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
