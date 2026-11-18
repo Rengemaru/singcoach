@@ -95,3 +95,94 @@ def test_onset_delay_tendency() -> None:
     assert res.onset_dev_ms_mean is not None
     assert abs(res.onset_dev_ms_mean - 40.0) < 15.0
     assert res.onset_tendency == "遅れ"
+
+
+def test_octave_artifact_is_excluded() -> None:
+    """オクターブ違いの音（≈±1200c）は音程誤差でなく対象外にする（UT-RB-04 相当）。"""
+    ref_sig = _render([60, 62, 64])
+    # 真ん中の音だけ 1 オクターブ上で歌う（倍音/オクターブ誤りの模擬）
+    user_sig = _render([60, 62 + 12, 64])
+    res = _evaluate(ref_sig, user_sig)
+
+    assert res.n_excluded_octave >= 1
+    oct_notes = [c for c in res.comparisons if c.excluded == "octave"]
+    assert oct_notes and all(c.signed_cents is None for c in oct_notes)
+    # 残り（正しく歌った2音）の中央値はほぼ0c
+    assert res.median_signed_cents is not None and abs(res.median_signed_cents) < 15.0
+
+
+def test_stall_window_is_excluded() -> None:
+    """対応窓が潰れた音（間奏など利用者が歌っていない）は対象外にする。"""
+    import numpy as np
+
+    from singcoach.types import Alignment, NoteEvent, PitchTrack
+
+    # 手組みの整合: note1(ref 1.0-1.5) は利用者側 2.0 の1点に潰れる（stall）。
+    warp_ref = np.array([0.0, 0.5, 1.0, 1.5], dtype=np.float64)
+    warp_user = np.array([0.0, 0.5, 2.0, 2.0], dtype=np.float64)
+    al = Alignment(warp_ref_s=warp_ref, warp_user_s=warp_user, cost_normalized=0.1, reliable=True)
+
+    times = np.arange(0, 3.0, 0.01)
+    user = PitchTrack(
+        times=times,
+        midi=np.full(times.size, 60.0),
+        voiced_prob=np.ones(times.size),
+        hop=CFG.audio.hop,
+        method="pyin",
+    )
+    ref = Reference(
+        song_id="t",
+        title="t",
+        artist="t",
+        pitch=user,
+        notes=(NoteEvent(0.0, 0.5, 60.0), NoteEvent(1.0, 1.5, 62.0)),
+        onsets_s=(0.0, 1.0),
+        chroma_path=Path("x"),
+    )
+    res = evaluate_reference_based(
+        _audio(np.zeros(int(3 * synth.SR), np.float32)), user, ref, al, 0, CFG
+    )
+
+    assert res.n_excluded_stall == 1
+    stalled = [c for c in res.comparisons if c.excluded == "stall"]
+    assert stalled and stalled[0].signed_cents is None and stalled[0].onset_dev_ms is None
+
+
+def test_reverse_stall_window_is_excluded() -> None:
+    """利用者側に余分な区間があり基準側が停止した音（対応窓が過大）も対象外にする。
+
+    Codex レビュー指摘への対応: 逆方向の停止（基準側停止）を max_user_window_ratio で検出。
+    """
+    import numpy as np
+
+    from singcoach.types import Alignment, NoteEvent, PitchTrack
+
+    # note1(ref 1.0-1.5, 長さ0.5) が利用者側 2.0-6.0（4秒=8倍）へ引き伸ばされる＝基準側停止。
+    warp_ref = np.array([0.0, 0.5, 1.0, 1.5], dtype=np.float64)
+    warp_user = np.array([0.0, 0.5, 2.0, 6.0], dtype=np.float64)
+    al = Alignment(warp_ref_s=warp_ref, warp_user_s=warp_user, cost_normalized=0.1, reliable=True)
+
+    times = np.arange(0, 7.0, 0.01)
+    user = PitchTrack(
+        times=times,
+        midi=np.full(times.size, 60.0),
+        voiced_prob=np.ones(times.size),
+        hop=CFG.audio.hop,
+        method="pyin",
+    )
+    ref = Reference(
+        song_id="t",
+        title="t",
+        artist="t",
+        pitch=user,
+        notes=(NoteEvent(0.0, 0.5, 60.0), NoteEvent(1.0, 1.5, 62.0)),
+        onsets_s=(0.0, 1.0),
+        chroma_path=Path("x"),
+    )
+    res = evaluate_reference_based(
+        _audio(np.zeros(int(7 * synth.SR), np.float32)), user, ref, al, 0, CFG
+    )
+
+    assert res.n_excluded_stall == 1
+    stalled = [c for c in res.comparisons if c.excluded == "stall"]
+    assert stalled and stalled[0].ref_onset_s == 1.0
