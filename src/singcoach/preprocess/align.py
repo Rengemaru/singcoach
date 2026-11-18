@@ -3,10 +3,13 @@
 カラオケ版と原曲の尺・構成差を DTW で吸収して時刻を対応づける。
 追加依存は入れず librosa（chroma_cqt / sequence.dtw）＋ numpy ＋ scipy で実装する。
 
-失敗検知（整合に失敗した区間を評価対象外へ回すため。NFR-05）:
-- 正規化した整合コストが閾値を超える
-- ワープパスの局所勾配が極端（片方が長く停止 = 対応が取れていない）
-これらに該当したら `reliable=False` とする。
+失敗検知（整合に失敗した録音を評価対象外へ回すため。NFR-05）:
+- 正規化した整合コストが閾値を超えたら `reliable=False`（整合全体が破綻）。
+
+注: 「原曲の間奏・イントロで利用者が歌わない」区間ではワープパスが片側だけ停止するが、
+これは正常な現象であり整合全体の失敗ではない（実声検証 research/experiment_realvoice_results.md）。
+そのため停止は整合全体の reliable では判定せず、**音ごとの評価側（evaluate.reference_based）で
+対応窓が潰れた音を対象外にする**ことで扱う。
 """
 
 from __future__ import annotations
@@ -24,22 +27,6 @@ def _chroma(audio: Audio, cfg: AlignConfig) -> npt.NDArray[np.float64]:
     """クロマ特徴（12 x フレーム）。時間合わせ専用のホップを使う。"""
     chroma = librosa.feature.chroma_cqt(y=audio.samples, sr=audio.sr, hop_length=cfg.hop)
     return np.asarray(chroma, dtype=np.float64)
-
-
-def _max_stall_run(indices: npt.NDArray[np.int_]) -> int:
-    """昇順インデックス列で、値が変化しない連続フレームの最大長。
-
-    片方の軸が長く停止している = その区間で対応が取れていないことの指標。
-    """
-    if indices.size == 0:
-        return 0
-    # 1つ前と同じ値が続く長さの最大。
-    same = np.diff(indices) == 0
-    best = run = 0
-    for s in same:
-        run = run + 1 if s else 0
-        best = max(best, run)
-    return best
 
 
 def align(ref: Audio, user: Audio, cfg: AlignConfig) -> Alignment:
@@ -92,8 +79,8 @@ def align_chroma(
     warp_user_s = librosa.frames_to_time(user_frames, sr=user_sr, hop_length=cfg.hop)
 
     cost_normalized = float(acc[-1, -1] / len(wp_asc))
-    stall = max(_max_stall_run(ref_frames), _max_stall_run(user_frames))
-    reliable = cost_normalized <= cfg.cost_threshold and stall <= cfg.max_slope_frames
+    # 整合全体の信頼はコスト主体で判定する（間奏の片側停止で曲全体を失敗扱いしない）。
+    reliable = cost_normalized <= cfg.cost_threshold
 
     return Alignment(
         warp_ref_s=np.asarray(warp_ref_s, dtype=np.float64),

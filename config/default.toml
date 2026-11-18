@@ -53,6 +53,9 @@ onset_match_window_ms = 150      # 基準音符の onset から利用者 onset �
 onset_tendency_tol_ms = 15       # |平均ずれ| がこれ以内なら「ほぼ合っている」
 onset_rms_frame_length = 512     # onset 検出用の短窓 RMS（約23ms。pyin 窓だと先頭無音が埋もれる）
 onset_rms_floor_ratio = 0.15     # ピーク RMS に対するこの比を超えたら発音中とみなす
+min_user_window_ratio = 0.3      # 対応窓が基準音符長のこの比未満なら対象外（間奏=基準側が進み利用者停止）
+max_user_window_ratio = 4.0      # 対応窓が基準音符長のこの比超なら対象外（利用者側に余分な区間=基準側停止）
+octave_artifact_tol_cents = 150  # |セント差| が 1200 の整数倍±この範囲ならオクターブ曖昧として対象外
 
 [separate]
 model = "htdemucs"               # Demucs の既定モデル（第一候補。採否は ADR で確定）
@@ -71,8 +74,9 @@ global_constraints = true        # サコエ・チバ バンドを使う
 band_rad = 0.25                  # バンド半径（min(N,M) に対する比）
 subseq = false                   # 部分一致（曲の一部だけ歌う場合は true）
 hop = 256                        # 時間合わせ用ホップ。ms 精度に影響（OPEN-P3-03）
-cost_threshold = 0.5             # 正規化整合コストがこれ超で整合失敗（暫定。OPEN-P3-02）
-max_slope_frames = 50            # 片側停止とみなすパスの連続フレーム数（暫定）
+cost_threshold = 0.2             # 正規化整合コストがこれ超で整合全体を失敗扱い（実声0.135は通し、ノイズ0.247/無関係0.36は弾く。OPEN-P3-02）
+# 停止（間奏で利用者が歌わない区間）は整合全体では判定せず、音ごとの評価側で対象外にする
+# （[evaluate.reference_based].min_user_window_ratio）。実声検証 research/experiment_realvoice_results.md
 
 [reference]
 dir = "references"               # 基準データの保存先（曲ID ごとのサブディレクトリ）

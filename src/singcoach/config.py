@@ -87,6 +87,9 @@ class ReferenceBasedConfig:
     onset_tendency_tol_ms: float  # |平均ずれ| がこれ以内なら「ほぼ合っている」
     onset_rms_frame_length: int  # onset 検出用の短窓 RMS 長
     onset_rms_floor_ratio: float  # ピーク RMS に対する発音判定の比
+    min_user_window_ratio: float  # 対応窓が基準音符長のこの比未満なら対象外（間奏の片側停止）
+    max_user_window_ratio: float  # 対応窓が基準音符長のこの比超なら対象外（逆方向の片側停止）
+    octave_artifact_tol_cents: float  # 1200 の整数倍±この範囲はオクターブ曖昧として対象外
 
 
 @dataclass(frozen=True)
@@ -110,7 +113,7 @@ class AlignConfig:
     subseq: bool
     hop: int  # 時間合わせ専用のホップ。ms 精度に効く（OPEN-P3-03）
     cost_threshold: float
-    max_slope_frames: int
+    max_slope_frames: int = 50  # 互換のため受理するが未使用（停止は評価側で区間ごとに扱う）
 
 
 @dataclass(frozen=True)
