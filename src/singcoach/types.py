@@ -97,6 +97,14 @@ class NoteEvent:
     midi: float  # 基準の音高（MIDI）
 
 
+@dataclass(frozen=True)
+class LyricLine:
+    """歌詞の 1 行（LRC 由来）。time_s は原曲タイムラインの行開始時刻（FR-IN-06）。"""
+
+    time_s: float
+    text: str
+
+
 @dataclass(frozen=True, eq=False)
 class Reference:
     """曲ごとの基準データ（詳細設計書 §5 reference / FR-IN-03）。"""

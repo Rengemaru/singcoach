@@ -83,6 +83,16 @@ dir = "references"               # 基準データの保存先（曲ID ごとの
 note_min_sec = 0.1               # 音符とみなす最短の長さ
 note_tol_semitones = 0.5         # 同一音符としてまとめる揺れ幅
 
+[report]                          # 歌詞PDF（FR-FB-05）
+# 既定は reportlab 組み込みの日本語 CID フォント（ファイル不要・Preview で表示可）。
+# TrueType(.ttf) を埋め込みたい場合のみ font_path を指定する（Hiragino は CFF のため TTFont 不可）。
+font_cid = "HeiseiKakuGo-W5"      # 組み込み日本語フォント名
+font_path = ""                   # 空なら font_cid を使う。指定時は TrueType(.ttf) を埋め込む
+font_index = 0                   # ttc 内のサブフォント番号（font_path 指定時）
+line_flat_cents = 25.0           # 行の中央値セント差がこれ以上で「低め/高め」を指摘
+line_unstable_ratio = 0.3        # 行内で 50c 超の音がこの割合以上なら「不安定」を指摘
+max_advice_per_line = 2          # 1 行に書く指摘の最大数
+
 [llm]
 provider = "ollama"               # "ollama"（ローカル）/ "anthropic"（クラウド）
 model = "qwen2.5:14b"             # anthropic のときは "claude-sonnet-5-5" など
