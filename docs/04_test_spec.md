@@ -141,6 +141,18 @@ LLM の実 API を叩くテストは `@pytest.mark.live` を付け、既定で�
 
 ---
 
+## 5b. テストケース（フェーズ4・歌詞PDF）
+
+| ID | 対象 | 入力 | 期待結果 | 要件 |
+|---|---|---|---|---|
+| UT-LRC-01 | `lyrics.parse_lrc` | `[mm:ss.xx]` 付き LRC | 時刻昇順の行に変換（分→秒換算・本文抽出）。タグ無しは `LyricParseError` | FR-IN-06 |
+| UT-LY-01 | `report.pdf.build_line_advice` | 行＋basis_notes（低め/遅れ/対象外/問題なし） | 各行に適切な指摘（1〜2件）。対象外の音は使わない | FR-FB-05, NFR-05 |
+| IT-LY-01 | `report <session> --lrc` | basis_notes 付きセッション＋LRC | 終了コード 0、`lyrics_feedback.pdf` 生成（`%PDF`）。basis 無しは分かりやすいエラー | FR-FB-05 |
+
+歌詞PDFの日本語は reportlab 組み込み CID フォント（既定）で描画。音声は PDF に含めない（NFR-01）。
+
+---
+
 ## 6. 実声キャリブレーション（層 B）
 
 しきい値の調整前後に実施し、`docs/calibration_log.md` に記録する。
@@ -177,6 +189,8 @@ LLM の実 API を叩くテストは `@pytest.mark.live` を付け、既定で�
 | FR-AN-04 | UT-AL-01〜03 |
 | FR-AN-06 | UT-RB-01, 02, 04, 05, IT-RB-01 |
 | FR-AN-07 | UT-RB-03 |
+| FR-IN-06 | UT-LRC-01 |
+| FR-FB-05 | UT-LY-01, IT-LY-01 |
 | FR-DG-01 | UT-RG-01〜03, IT-01 |
 | FR-DG-02 | UT-BR-01〜08, IT-02 |
 | FR-DG-03 | UT-BR-09 |

@@ -285,8 +285,20 @@ CREATE INDEX idx_metrics_name ON metrics(name);
 | `preprocess.octave` | 利用者と基準のピッチ差の中央値を求め、1200 の整数倍に最も近い値をオクターブ補正量とする。補正量はレポートに明示 |
 | `preprocess.align` | クロマ特徴とピッチで DTW。カラオケ版の構成差を吸収 |
 | `reference` | 原曲を分離 → ピッチ抽出 → 音符化して `references/<曲ID>/` に保存。曲 ID は「タイトル_アーティスト」のスラッグ |
-| `report.pdf` | LRC の行ごとに区間を対応付け、行の下に指摘を書き込む。歌詞本文は利用者提供のファイルを読むだけ |
+| `report.pdf` | LRC の行ごとに区間を対応付け、行の下に指摘を書き込む。歌詞本文は利用者提供のファイルを読むだけ（下記 §5.1 で本文化） |
 | `realtime` | sounddevice のコールバックで 2048 サンプルごとに軽量ピッチ推定。描画は別スレッド |
+
+### 5.1 歌詞PDF（`report.pdf` / FR-FB-05・FR-IN-06、実装済み）
+
+- 入力: `analyze --song` が出力する `basis_notes.json`（音ごと比較。`t`=原曲秒 / `cents` / `onset_dev_ms` / `excluded`）と、利用者提供の LRC（`lyrics.parse_lrc` で `LyricLine(time_s, text)` に）。
+- 対応付け: LRC・基準音符とも**原曲タイムライン**なので、行区間 `[time_s_i, time_s_{i+1})` に入る音を直接集約する。
+- 指摘生成（`build_line_advice`、決定的・LLM 不使用）: 行内の対象音（`excluded is None` かつ `cents` 有）から
+  - 音程傾向（中央値が `[report].line_flat_cents` 以上で「低め/高め」）
+  - 安定性（50c 超が `[report].line_unstable_ratio` 以上で「不安定」）
+  - リズム（onset ずれ平均が `[evaluate.reference_based].onset_tendency_tol_ms` 超で「走り/遅れ」）
+  を重大度順に最大 `[report].max_advice_per_line` 件。各指摘に直し方テンプレートを添える。対象外の音は使わない（NFR-05）。
+- 出力（`write_lyrics_pdf`）: reportlab。日本語は既定で組み込み CID フォント（`[report].font_cid`、ファイル不要）。TrueType を埋め込む場合のみ `[report].font_path`（Hiragino は CFF のため TTFont 不可）。音声は PDF に含めない（NFR-01）。
+- CLI: `singcoach report <session> --lrc <path> [--out]` → `<session>/lyrics_feedback.pdf`。
 
 ---
 
