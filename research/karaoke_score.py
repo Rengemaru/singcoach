@@ -13,8 +13,8 @@ import numpy as np
 
 from singcoach.config import load_config
 from singcoach.evaluate.reference_based import evaluate_reference_based
-from singcoach.io.audio import load
 from singcoach.features.pitch import extract_pitch
+from singcoach.io.audio import load
 from singcoach.preprocess.align import align_to_reference
 from singcoach.preprocess.octave import estimate_key_offset_semitones
 from singcoach.preprocess.separate import separate_vocals
