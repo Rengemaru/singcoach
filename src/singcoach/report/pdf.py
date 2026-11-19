@@ -36,6 +36,8 @@ class LineAdvice:
     time_s: float
     text: str
     advice: tuple[str, ...]
+    # マーカー（歌詞の下に引く線）: (種類, 深刻度0..1)。種類 = "pitch" | "rhythm" | "excluded"
+    marks: tuple[tuple[str, float], ...] = ()
 
 
 def build_line_advice(
@@ -71,16 +73,24 @@ def build_line_advice(
             out.append(LineAdvice(t0, line.text, ()))  # 間奏マーカー等は空行
             continue
         if not cents:
-            out.append(LineAdvice(t0, line.text, ("（この行は評価対象外）",)))
+            out.append(LineAdvice(t0, line.text, ("（この行は評価対象外）",), (("excluded", 1.0),)))
             continue
 
-        candidates: list[tuple[float, str]] = []  # (重大度, 指摘文)
+        # (並べ替え用の重大度, 指摘文, マーカー種類, マーカー深刻度0..1)
+        candidates: list[tuple[float, str, str, float]] = []
 
         median = float(np.median(cents))
         if abs(median) >= rc.line_flat_cents:
             key = "flat" if median < 0 else "sharp"
             word = "低め" if median < 0 else "高め"
-            candidates.append((abs(median), f"全体に{word}（中央値 {median:+.0f}c）。{_FIX[key]}"))
+            candidates.append(
+                (
+                    abs(median),
+                    f"全体に{word}（中央値 {median:+.0f}c）。{_FIX[key]}",
+                    "pitch",
+                    min(1.0, abs(median) / 100.0),
+                )
+            )
 
         unstable = float(np.mean([abs(c) > 50.0 for c in cents]))
         if unstable >= rc.line_unstable_ratio:
@@ -88,6 +98,8 @@ def build_line_advice(
                 (
                     unstable * 100.0,
                     f"音程が不安定（{unstable:.0%}が半音の半分以上ずれ）。{_FIX['unstable']}",
+                    "pitch",
+                    unstable,
                 )
             )
 
@@ -96,15 +108,27 @@ def build_line_advice(
             if abs(md) > rb_tol:
                 key = "drag" if md > 0 else "rush"
                 word = "遅れ気味" if md > 0 else "走り気味"
-                candidates.append((abs(md), f"リズムが{word}（{md:+.0f}ms）。{_FIX[key]}"))
+                candidates.append(
+                    (
+                        abs(md),
+                        f"リズムが{word}（{md:+.0f}ms）。{_FIX[key]}",
+                        "rhythm",
+                        min(1.0, abs(md) / 100.0),
+                    )
+                )
 
         if not candidates:
-            out.append(LineAdvice(t0, line.text, ("ばっちり（大きな問題なし）",)))
+            out.append(LineAdvice(t0, line.text, ("ばっちり（大きな問題なし）",), ()))
             continue
 
         candidates.sort(key=lambda x: x[0], reverse=True)
         advice = tuple(c[1] for c in candidates[: rc.max_advice_per_line])
-        out.append(LineAdvice(t0, line.text, advice))
+        # マーカーは種類ごとに最大深刻度を 1 本にまとめる（pitch と rhythm は別線）。
+        by_kind: dict[str, float] = {}
+        for _, _, kind, sev in candidates:
+            by_kind[kind] = max(by_kind.get(kind, 0.0), sev)
+        marks = tuple(sorted(by_kind.items()))
+        out.append(LineAdvice(t0, line.text, advice, marks))
 
     return out
 
@@ -139,7 +163,7 @@ def write_lyrics_pdf(
             f"font_path={cfg.report.font_path!r}）。config [report] を見直してください。"
         ) from e
 
-    width, height = A4
+    _width, height = A4
     margin = 20 * mm_to_pt()
     line_h = 7 * mm_to_pt()
     advice_h = 5.2 * mm_to_pt()
@@ -148,7 +172,9 @@ def write_lyrics_pdf(
     y = height - margin
     c.setFont(font, 16)
     c.drawString(margin, y, title)
-    y -= line_h * 1.6
+    y -= line_h
+    _draw_legend(c, font, margin, y)
+    y -= line_h * 1.2
 
     for la in line_advices:
         # 改ページ
@@ -158,7 +184,23 @@ def write_lyrics_pdf(
             y = height - margin
         # 歌詞行
         c.setFont(font, 13)
-        c.drawString(margin, y, f"{_mmss(la.time_s)}  {la.text}" if la.text else _mmss(la.time_s))
+        s = f"{_mmss(la.time_s)}  {la.text}" if la.text else _mmss(la.time_s)
+        c.drawString(margin, y, s)
+        # マーカー線（歌詞の下。種類=色、深刻度=太さ）。複数種類は少しずつ下にずらす。
+        if la.marks:
+            text_w = c.stringWidth(s, font, 13)
+            c.setStrokeAlpha(0.5)
+            for j, (kind, sev) in enumerate(la.marks):
+                col = _MARK_COLOR.get(kind, (0.5, 0.5, 0.5))
+                c.setStrokeColorRGB(*col)
+                c.setLineWidth(1.5 + sev * 4.0)
+                if kind == "excluded":
+                    c.setDash(2, 2)
+                yy = y - 2.5 - j * 2.6
+                c.line(margin, yy, margin + text_w, yy)
+                c.setDash()
+            c.setStrokeAlpha(1.0)
+            c.setStrokeColorRGB(0, 0, 0)
         y -= line_h
         # 指摘（インデント・灰色）
         c.setFont(font, 10)
@@ -172,6 +214,33 @@ def write_lyrics_pdf(
     c.showPage()
     c.save()
     return out_path
+
+
+# マーカーの色: 音程=赤 / リズム=青 / 対象外=灰
+_MARK_COLOR = {
+    "pitch": (0.85, 0.2, 0.2),
+    "rhythm": (0.2, 0.45, 0.85),
+    "excluded": (0.6, 0.6, 0.6),
+}
+
+
+def _draw_legend(c: Any, font: str, x: float, y: float) -> None:
+    """凡例（色の意味）を 1 行で描く。"""
+    c.setFont(font, 9)
+    seg = 8 * mm_to_pt()
+    gap = 3 * mm_to_pt()
+    cur = x
+    for kind, label in [("pitch", "音程"), ("rhythm", "リズム"), ("excluded", "対象外")]:
+        c.setStrokeColorRGB(*_MARK_COLOR[kind])
+        c.setLineWidth(3.0)
+        c.setStrokeAlpha(0.5)
+        c.line(cur, y + 2, cur + seg, y + 2)
+        c.setStrokeAlpha(1.0)
+        c.setFillGray(0.2)
+        c.drawString(cur + seg + 2, y, label)
+        cur += seg + 2 + c.stringWidth(label, font, 9) + gap
+    c.setStrokeColorRGB(0, 0, 0)
+    c.setFillGray(0.0)
 
 
 def mm_to_pt() -> float:
