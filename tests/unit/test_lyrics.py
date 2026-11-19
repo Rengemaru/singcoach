@@ -58,3 +58,12 @@ def test_build_line_advice_selects_relevant(tmp_path: Path) -> None:
     assert adv[2].advice == ("（この行は評価対象外）",)
     assert "ばっちり" in adv[3].advice[0]
     assert all(len(a.advice) <= CFG.report.max_advice_per_line for a in adv)
+
+    # マーカー（歌詞下の色線）の種類も正しく出る
+    kinds = [{k for k, _ in a.marks} for a in adv]
+    assert kinds[0] == {"pitch"}  # 低め行 → 音程マーカー
+    assert kinds[1] == {"rhythm"}  # 遅れ行 → リズムマーカー
+    assert kinds[2] == {"excluded"}  # 対象外行
+    assert kinds[3] == set()  # ばっちり行はマーカーなし
+    # 深刻度は 0..1
+    assert all(0.0 <= sev <= 1.0 for a in adv for _, sev in a.marks)
