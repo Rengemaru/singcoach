@@ -16,3 +16,4 @@ db/
 .env
 .DS_Store
 *.lrc
+*.lrc.txt
