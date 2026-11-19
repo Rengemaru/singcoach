@@ -33,11 +33,13 @@ from singcoach.evaluate.reference_free import build_evaluation
 from singcoach.features.pitch import extract_pitch
 from singcoach.io import load, record
 from singcoach.llm import generate_feedback
+from singcoach.lyrics import parse_lrc
 from singcoach.preprocess.align import align_to_reference
 from singcoach.preprocess.octave import estimate_key_offset_semitones
 from singcoach.preprocess.separate import separate_vocals
 from singcoach.reference import list_references, load_reference, register_reference
 from singcoach.report.markdown import render_fallback, render_feedback
+from singcoach.report.pdf import build_line_advice, write_lyrics_pdf
 from singcoach.report.plot import plot_pitch
 from singcoach.store import SessionRecord
 from singcoach.types import Audio, PitchTrack
@@ -296,6 +298,17 @@ def analyze(
         evaluation = integrate_reference(
             evaluation, ref_eval, reference, alignment, offset, separation_applied=separate_applied
         )
+        # 歌詞PDF（report）で行へ対応づけるため、音ごと比較を原曲時刻で保存する。
+        basis_notes = [
+            {
+                "t": c.ref_onset_s,
+                "cents": c.signed_cents,
+                "onset_dev_ms": c.onset_dev_ms,
+                "excluded": c.excluded,
+            }
+            for c in ref_eval.comparisons
+        ]
+        (session_dir / "basis_notes.json").write_text(json.dumps(basis_notes, ensure_ascii=False))
 
     _validate(evaluation, "evaluation.schema.json")
     (session_dir / "evaluation.json").write_text(
@@ -383,6 +396,37 @@ def feedback(
 
     (session / "feedback.md").write_text(md)
     print(f"結果: {session / 'feedback.md'}")
+
+
+@app.command("report")
+def report(
+    session: Path = typer.Argument(..., help="analyze --song が作ったセッションのディレクトリ"),
+    lrc: Path = typer.Option(..., "--lrc", help="歌詞LRCファイル（原曲タイムラインの行時刻）"),
+    out: Path | None = typer.Option(
+        None, "--out", help="出力PDF（既定: <session>/lyrics_feedback.pdf）"
+    ),
+    config: Path | None = typer.Option(None, "--config"),
+) -> None:
+    """歌詞PDFに、行ごとの指摘（どこをどう直すか）を書き込む（FR-FB-05）。"""
+    cfg = load_cli_config(config)
+    basis_path = session / "basis_notes.json"
+    if not basis_path.exists():
+        raise SingcoachError(
+            f"{basis_path} がありません。先に `analyze --song <id>` を実行してください"
+            "（基準あり評価が歌詞PDFの指摘の元になります）。"
+        )
+    basis_notes = json.loads(basis_path.read_text())
+    lines = parse_lrc(lrc)
+    evaluation = json.loads((session / "evaluation.json").read_text())
+    song = evaluation["session"].get("song") or {}
+    title = f"{song.get('title', '')} / {song.get('artist', '')}  歌詞フィードバック".strip()
+
+    advices = build_line_advice(lines, basis_notes, cfg)
+    out_path = out or (session / "lyrics_feedback.pdf")
+    write_lyrics_pdf(advices, out_path, title, cfg)
+
+    n_adv = sum(1 for a in advices if a.advice and a.text)
+    print(f"歌詞PDFを出力しました（{len(lines)}行中 {n_adv}行に指摘）: {out_path}")
 
 
 @app.command("history")
