@@ -15,3 +15,4 @@ db/
 *.aac
 .env
 .DS_Store
+*.lrc
