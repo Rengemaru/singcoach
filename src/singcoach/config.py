@@ -124,6 +124,16 @@ class ReferenceConfig:
 
 
 @dataclass(frozen=True)
+class ReportConfig:
+    font_cid: str  # reportlab 組み込みの日本語 CID フォント名（font_path が空のとき使う）
+    font_path: str  # TrueType を埋め込む場合のパス（空なら font_cid）
+    font_index: int  # ttc 内のサブフォント番号
+    line_flat_cents: float  # 行の中央値セント差がこれ以上で「低め/高め」
+    line_unstable_ratio: float  # 行内で 50c 超がこの割合以上で「不安定」
+    max_advice_per_line: int
+
+
+@dataclass(frozen=True)
 class LLMConfig:
     provider: str  # "ollama"（ローカル）/ "anthropic"（クラウド）
     model: str
@@ -146,6 +156,7 @@ class Config:
     separate: SeparateConfig
     align: AlignConfig
     reference: ReferenceConfig
+    report: ReportConfig
     llm: LLMConfig
     raw: dict[str, Any]  # meta.json に残す設定スナップショット
 
@@ -181,6 +192,7 @@ def _build(data: dict[str, Any]) -> Config:
     separate = SeparateConfig(**data["separate"])
     align = AlignConfig(**data["align"])
     reference = ReferenceConfig(**data["reference"])
+    report = ReportConfig(**data["report"])
     llm = LLMConfig(**data["llm"])
     return Config(
         audio=audio,
@@ -193,6 +205,7 @@ def _build(data: dict[str, Any]) -> Config:
         separate=separate,
         align=align,
         reference=reference,
+        report=report,
         llm=llm,
         raw=data,
     )

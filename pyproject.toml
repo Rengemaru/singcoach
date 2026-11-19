@@ -15,6 +15,7 @@ dependencies = [
     "jsonschema>=4.0",  # 評価 JSON のスキーマ検証（IT-04）
     "demucs>=4.1,<5",   # 音源分離（ADR 0001 で採用。torch/torchaudio を推移的に導入）
     "torch>=2.3",       # numpy 2.x 対応ビルドを明示（demucs 既定の torch 2.2 は numpy1 ABI）
+    "reportlab>=4.0",   # 歌詞PDF（FR-FB-05。日本語フォント埋め込み）
 ]
 
 [project.scripts]
@@ -71,6 +72,7 @@ module = [
     "scipy.*",
     "demucs.*",
     "torch.*",
+    "reportlab.*",
 ]
 ignore_missing_imports = true
 
